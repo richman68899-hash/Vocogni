@@ -1,0 +1,6 @@
+<style>
+.block-container {max-width: 1120px; padding-top: 1.8rem;}
+div[data-testid="stMetric"] {background:#f4f6f8;padding:12px 14px;border-radius:12px;}
+div[data-testid="stMetric"] label {color:#344256;}
+h1,h2,h3 {letter-spacing:-0.02em;}
+</style>
