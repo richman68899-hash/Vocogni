@@ -499,3 +499,182 @@ Kriteria penerimaan:
 - mode yang dipilih tetap dihormati setelah refresh, logout, dan perubahan sesi bersamaan.
 
 Jangan menghapus atau mengubah catatan pelajar yang ada sebagai bagian dari migrasi mode penyimpanan tanpa migrasi yang eksplisit dan teruji serta pemberitahuan pengguna/wali jika diwajibkan.
+
+### Fase 3 — Perlindungan pembuatan profil dalam pembelajaran adaptif
+
+Kemungkinan berkas/modul:
+- diagnostics.py;
+- adaptive_learning.py;
+- state.py;
+- UI kemajuan dan profil;
+- pengujian untuk rekomendasi dan gerbang fitur.
+
+Kriteria penerimaan:
+- hanya fitur pembuatan profil yang disetujui penasihat hukum yang dapat diaktifkan untuk kelompok usia yang disetujui;
+- fitur tidak aktif secara bawaan apabila keputusan hukum mensyaratkan permintaan aktif dan sadar;
+- pelajar menerima penjelasan yang jelas tentang hal yang dievaluasi dan bagaimana rekomendasi berubah;
+- rekomendasi dapat diperiksa, dikoreksi, diatur ulang, atau dinonaktifkan jika diwajibkan;
+- sistem menghindari inferensi sensitif yang tidak didukung;
+- penolakan atau penarikan persetujuan segera mengubah keputusan fitur saat runtime;
+- sistem dapat melanjutkan konten yang tidak menggunakan pembuatan profil apabila hal itu diizinkan secara hukum dan tidak bertentangan dengan pembatasan khusus anak.
+
+### Fase 4 — Alur kerja vendor, keamanan, dan hak data
+
+Kriteria penerimaan:
+- badan hukum penyedia, wilayah, subprosesor, dan kontrak aktual telah diinventarisasi;
+- AI eksternal tetap dinonaktifkan sampai disetujui;
+- pengujian isolasi dua akun berhasil;
+- kunci dengan hak istimewa tidak pernah hadir dalam kode browser atau log;
+- pemulihan cadangan dan penghapusan telah diuji;
+- permintaan akses/koreksi/penghapusan/penarikan persetujuan dapat ditangani dalam tenggat hukum;
+- simulasi respons kebocoran telah diselesaikan;
+- kanal dukungan dan perlindungan anak dipantau.
+
+### Fase 5 — Publikasi final dan persetujuan rilis
+
+Kriteria penerimaan:
+- Ketentuan Penggunaan dan Pemberitahuan Privasi final berbahasa Indonesia disetujui penasihat hukum;
+- versi efektif dipublikasikan sebelum penggunaan;
+- catatan persetujuan dan penerimaan berfungsi sesuai spesifikasi;
+- kolom operator/kontak lengkap dan dipantau;
+- pendaftaran PSE dan persyaratan badan usaha yang berlaku telah dipenuhi;
+- profil usia dan risiko yang disetujui telah diterapkan;
+- seluruh butir bukti rilis telah lengkap;
+- gerbang rilis gagal-tertutup yang sudah ada hanya diubah setelah ada persetujuan tertulis dan bukti pengujian.
+
+## 11. Pengujian yang diwajibkan
+
+Sekurang-kurangnya, tulis pengujian otomatis untuk kasus berikut sebelum menerapkan perilaku persetujuan dan mode penyimpanan produksi:
+
+1. Pengguna anonim tidak dapat membaca atau menulis data pelajar.
+2. Pengguna anak tanpa izin wali yang diwajibkan tidak dapat mengakses fitur pelajar yang dilindungi.
+3. Penolakan wali memblokir layanan/fitur anak yang relevan sebagaimana ditentukan penasihat hukum.
+4. Penarikan persetujuan segera mencabut izin fitur terkait.
+5. Anak tidak dapat mengubah hasil verifikasi wali melalui keadaan sesi atau kolom yang dikirim browser.
+6. Persetujuan ditautkan ke pelajar, tujuan, fitur, dan versi pemberitahuan yang benar.
+7. Catatan persetujuan yang hilang atau tidak sah menyebabkan sistem gagal secara tertutup.
+8. Mode hanya-selama-sesi tidak melakukan penulisan keadaan pelajar persisten ke basis data.
+9. Mode tersinkronisasi-cloud mempertahankan catatan yang sudah ada dan hanya menulis untuk pemilik yang telah diautentikasi.
+10. Pergantian akun tidak pernah menampilkan data pengguna sebelumnya.
+11. AI eksternal tidak menerima permintaan ketika izin fiturnya tidak ada atau telah ditarik.
+12. Tidak ada data identitas sensitif atau data belajar yang muncul dalam log aplikasi atau keluaran pengujian.
+13. Permintaan penghapusan menghapus kumpulan data yang disetujui dan mencatat status penyelesaiannya.
+14. Pemberitahuan privasi yang berubah tidak secara diam-diam mewarisi izin lama ketika izin baru diwajibkan.
+
+Gunakan hanya akun sintetis dan data pelajar sintetis.
+
+## 12. Penghalang rilis yang berada di luar kode
+
+Hal-hal berikut tidak dapat diselesaikan hanya dengan menulis kode atau menambahkan klausul Ketentuan Penggunaan:
+
+- memilih operator/Pengendali Data Pribadi secara hukum yang tepat;
+- memperoleh nasihat hukum Indonesia yang kompeten;
+- menentukan status pembuatan profil anak dan pengecualian hukumnya untuk pembelajaran adaptif;
+- memperoleh profil risiko produk/fitur resmi yang diwajibkan;
+- menentukan kelompok usia yang diizinkan;
+- memvalidasi metode verifikasi orang tua/wali;
+- menandatangani dan meninjau perjanjian penyedia;
+- mengonfirmasi lokasi pemrosesan aktual untuk hosting/basis data/AI;
+- menentukan kewajiban pendaftaran PSE dan badan usaha;
+- menyetujui kebijakan retensi dan respons insiden final; serta
+- memastikan orang dewasa dengan kewenangan hukum yang tepat menerima kewajiban operasional.
+
+Usia pendiri membuat persoalan operator dewasa/badan hukum yang bertanggung jawab menjadi sangat penting. Operator dewasa yang kompeten harus mengendalikan kontrak penyedia, pemberitahuan hukum, tata kelola persetujuan, permintaan privasi, eskalasi perlindungan anak, dan persetujuan rilis.
+
+## 13. Keputusan langsung yang direkomendasikan
+
+**Setujui arsitektur ini hanya untuk peninjauan desain. Jangan dahulu menerapkan alur persetujuan yang ditujukan kepada publik atau membuka kembali akses pelajar.**
+
+Urutan langsung yang disarankan:
+
+1. Minta penasihat hukum Indonesia memutuskan isu pembuatan profil anak menurut Pasal 19 untuk diagnostik dan rekomendasi adaptif Vocogni.
+2. Konfirmasikan kelompok usia anak yang diizinkan dan profil risiko yang berlaku berdasarkan PP 17/2025 serta Permenkomdigi 9/2026.
+3. Konfirmasikan dampak penolakan dan penarikan izin wali terhadap akses berdasarkan Pasal 9 PP 17/2025.
+4. Identifikasi Pengendali Data Pribadi/operator dan selesaikan peta penyedia/aliran data yang sebenarnya.
+5. Baru setelah itu implementasikan mesin status izin dan mode penyimpanan.
+
+Urutan ini menghindari pemborosan waktu rekayasa untuk membangun antarmuka persetujuan yang tidak dapat secara hukum mengotorisasi pemrosesan yang diusulkan.
+
+---
+
+## 14. Referensi hukum utama
+
+Gunakan naskah hukum Indonesia yang telah diundangkan dan minta peninjauan penasihat hukum. Tautan berikut disediakan untuk verifikasi sumber, bukan sebagai pengganti nasihat hukum.
+
+1. **Undang-Undang Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi (UU PDP)** — JDIH Komdigi:
+   https://jdih.komdigi.go.id/produk_hukum/view/id/832/t/undangundang%2Bnomor%2B27%2Btahun%2B2022
+
+2. **Peraturan Pemerintah Nomor 17 Tahun 2025 (PP 17/2025), Pelindungan Anak dalam Sistem Elektronik** — basis data hukum resmi BPK:
+   https://peraturan.bpk.go.id/Details/316698/pp-no-17-tahun-2025
+
+3. **Peraturan Menteri Komunikasi dan Digital Nomor 9 Tahun 2026 (Permenkomdigi 9/2026)** — basis data hukum resmi BPK:
+   https://peraturan.bpk.go.id/Details/346040/permenkomdigi-no-9-tahun-2026
+
+4. **Peraturan Pemerintah Nomor 33 Tahun 2026 (PP 33/2026), pelaksana UU PDP** — naskah yang diundangkan; Pasal 225 menetapkan mulai berlaku enam bulan setelah pengundangan pada 16 Juli 2026:
+   https://pemerintahdigital.id/assets/resources/PP33_2026-PeraturanPelaksanaanUU27_2022_PerlindunganDataPribadi.pdf
+
+5. **PSE Lingkup Privat — FAQ resmi Komdigi**:
+   https://pse.komdigi.go.id/pertanyaan-umum
+
+6. **Peraturan Menteri Komunikasi dan Informatika Nomor 5 Tahun 2020 — JDIH resmi**:
+   https://jdih.komdigi.go.id/produk_hukum/view/id/759/t/peraturan%2Bmenteri%2Bkomunikasi%2Bdan%2Binformatika%2Bnomor%2B5%2Btahun%2B2020
+
+---
+
+**Kontrol dokumen:** Hanya usulan arsitektur. Dokumen ini tidak mengubah Kebijakan Privasi atau Ketentuan Penggunaan yang berlaku, tidak menerapkan mekanisme persetujuan, tidak menetapkan dasar pemrosesan yang sah, tidak menyatakan kepatuhan, dan tidak mengotorisasi rilis publik atau rilis yang ditujukan kepada anak.
+
+## 15. Perlindungan pembuatan profil pembelajaran anak: persetujuan aktif, gagal-tertutup
+
+### Premis dan batasan hukum
+
+Pembuatan profil **nonaktif secara bawaan**. Pelajar harus secara aktif dan sadar meminta fitur tersebut setelah menerima penjelasan dengan bahasa sederhana mengenai kategori data yang digunakan untuk tujuan pembelajaran. Izin yang ditolak, ditarik, tidak tersedia, tidak sah, atau kedaluwarsa berarti **tidak boleh ada pembuatan profil**.
+
+Ini merupakan perlindungan — bukan klaim bahwa persetujuan pelajar saja membuat pembuatan profil anak menjadi sah. Pasal 19 PP 17/2025 melarang pembuatan profil anak, dengan tunduk pada pengecualian yang dirumuskan secara ketat (termasuk justifikasi kepentingan terbaik anak dan fitur inti yang secara aktif serta sadar diminta oleh anak, dengan perlindungan efektif). Jalur hukum yang tepat serta kelayakan fitur/kelompok usia Vocogni harus disetujui secara tertulis oleh penasihat hukum Indonesia sebelum digunakan.
+
+### 15.1 Daftar data untuk tujuan pembelajaran yang ditampilkan kepada pelajar
+
+Daftar izin khusus tujuan yang diusulkan (memerlukan peninjauan hukum/pembelajaran):
+
+| Data | Tujuan pembelajaran | Kontrol |
+|---|---|---|
+| Pengenal/kemajuan mata pelajaran, pelajaran, dan keterampilan | Mengidentifikasi tujuan belajar yang sedang dilatih | Hanya pengenal minimum |
+| Hasil jawaban dan respons yang dipilih pelajar | Mendeteksi kesenjangan dan miskonsepsi | Batasi pada soal/tujuan yang relevan |
+| Percobaan/revisi | Membedakan kesulitan berulang dari kesalahan satu kali | Riwayat/jendela terbatas; jangan menyimpan log peristiwa mentah tanpa batas |
+| Tag miskonsepsi khusus mata pelajaran | Memilih penjelasan atau latihan yang menargetkan kesenjangan | Gunakan bahasa netral; jangan memberi label yang menstigma atau mengunci kemampuan |
+| Tingkat petunjuk/bantuan | Menyesuaikan dukungan bertahap | Catat hanya yang diperlukan |
+| Tujuan/preferensi yang dipilih pelajar (misalnya contoh penyelesaian) | Menyesuaikan penyajian dan langkah berikutnya | Opsional, dapat diedit; jangan menyimpulkan sifat sensitif |
+| Sinyal waktu/urutan (opsional) | Mengevaluasi tempo hanya jika tervalidasi dan diperlukan | Nonaktif secara bawaan; perlu persetujuan terpisah dan minimisasi |
+| Perkiraan penguasaan/tingkat keyakinan sementara | Memilih tujuan latihan berikutnya | Jelas bersifat sementara; dapat dijelaskan, dikoreksi, dan diatur ulang |
+
+**Dikecualikan dari pembuatan profil pembelajaran:** gender atau gender yang disimpulkan, kata ganti, ras/etnis, agama, lokasi presisi, kontak/grafik sosial, pengenal iklan, aktivitas penelusuran yang tidak terkait, informasi kesehatan, data keluarga/keuangan, catatan pribadi, dan riwayat percakapan AI eksternal secara lengkap. Tidak boleh ada iklan, penjualan profil, pemeringkatan pelajar, atau keputusan yang tidak terkait. Kolom data baru memerlukan peninjauan terpisah atas kebutuhan, hukum, keselamatan anak, dan privasi.
+
+### 15.2 Gerbang terpisah: usia, wali, pelajar, hukum, dan infrastruktur
+
+- **Usia/kelompok:** terapkan penjaminan usia dan kelayakan usia/fitur/profil risiko yang disetujui penasihat hukum. Jangan perlakukan tanggal lahir yang diisi sendiri sebagai verifikasi hukum.
+- **Wali:** izin wali dan verifikasi kewenangan yang diwajibkan harus diselesaikan serta divalidasi di sisi server, dengan cakupan tujuan/fitur/pemberitahuan. Pelajar tidak boleh dapat menetapkan Boolean bahwa wali telah diverifikasi.
+- **Permintaan pelajar:** anak secara aktif dan sadar meminta pembuatan profil; tanpa kotak yang sudah dicentang, penggabungan persetujuan, atau pola desain manipulatif.
+- **Persetujuan fitur secara hukum:** pengecualian Pasal 19, penilaian risiko khusus anak/DPIA, dan tinjauan perlindungan disetujui untuk fitur/kelompok usia tersebut.
+- **Infrastruktur:** penyedia langsung, wilayah, subprosesor, kontrak, inventaris skema/payload/log, isolasi akses, penanganan rahasia, enkripsi, retensi/penghapusan/cadangan, respons insiden, dan kanal permintaan ditinjau; penelaah, versi bukti, tanggal, dan kedaluwarsa didokumentasikan.
+
+Jika izin yang diwajibkan ditolak/ditarik, pembuatan profil dihentikan. Penasihat hukum harus menentukan apakah aturan penolakan wali yang berlaku memblokir seluruh layanan dan memicu penghapusan; mode lokal/sesi bukan jalan pintas. Kewajiban usia dan profil risiko berdasarkan Permenkomdigi 9/2026 berlaku untuk produk/layanan/fitur terkait; pengaturan internal bukan bukti kelayakan resmi.
+
+### 15.3 Matriks keputusan gagal-tertutup
+
+| Pilihan pelajar | Izin wali terverifikasi (jika diwajibkan) | Persetujuan usia/kelompok + fitur secara hukum | Pengesahan infrastruktur masih berlaku | Hasil |
+|---|---|---|---|---|
+| Belum ditanya / tidak | Apa pun | Apa pun | Apa pun | Pembuatan profil nonaktif |
+| Ditolak / ditarik | Apa pun | Apa pun | Apa pun | Pembuatan profil nonaktif; cabut/atur ulang/hapus/tangani akses sesuai arahan penasihat hukum |
+| Diminta | Hilang, tertunda, belum diverifikasi | Apa pun | Apa pun | Pembuatan profil nonaktif |
+| Diminta | Diberikan dan terverifikasi | Belum disetujui/tidak diketahui | Apa pun | Pembuatan profil nonaktif |
+| Diminta | Diberikan dan terverifikasi | Disetujui | Gagal/tidak diketahui/kedaluwarsa | Pembuatan profil nonaktif |
+| Diminta | Diberikan dan terverifikasi | Disetujui | Terverifikasi dan masih berlaku | Hanya boleh mengaktifkan cakupan data serta fitur yang disetujui |
+
+Bukti persetujuan dan persetujuan infrastruktur harus dikendalikan server, dapat diaudit, dan ditautkan ke pelajar, fitur, tujuan, versi pemberitahuan, waktu, kedaluwarsa/peninjauan, serta status penarikan. Jangan pernah menerima klaim browser/sesi/parameter URL sebagai bukti.
+
+### 15.4 Respons terhadap pencabutan
+
+Ketika terjadi penolakan, penarikan, kedaluwarsa, atau gerbang apa pun menjadi tidak sah: cabut keputusan segera; cegah pembacaan dan penulisan pembuatan profil; batalkan pekerjaan dalam antrean; invalidasi cache; atur ulang/hapus keadaan turunan profil sebagaimana diwajibkan; dan evaluasi ulang kelayakan layanan anak secara keseluruhan. Jika penolakan wali mengharuskan penghentian layanan, blokir layanannya — bukan hanya fitur pembuatan profil. Peristiwa audit sebaiknya hanya berisi kunci akun pseudonim, cakupan tujuan/fitur, referensi persetujuan/verifikasi, versi pemberitahuan, stempel waktu, dan pelaku/sumber. Jangan sertakan jawaban mentah pelajar atau dokumen wali.
+
+### 15.5 Kontrak kode
+
+Modul kebijakan murni dan pengujian yang diusulkan dalam PR ini hanyalah penjaga yang gagal-tertutup. Modul tersebut tidak menerapkan pengumpulan persetujuan, penjaminan usia, verifikasi identitas wali, verifikasi profil risiko resmi, atau audit infrastruktur langsung. Pemanggil harus memberikan bukti yang telah diverifikasi di sisi server saja. Aplikasi harus tetap tertutup sampai sistem dan bukti tersebut benar-benar diterapkan dan ditinjau.
