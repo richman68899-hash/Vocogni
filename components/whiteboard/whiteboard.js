@@ -8,23 +8,43 @@
   const state = {
     board:null, pageId:null, tool:"select", color:"#273142", width:4, zoom:100, selected:null,
     drawing:null, dragging:null, handStart:null, history:[], future:[],
-    pending:null, pendingRev:0, ack_event_id:null, initialized:false
+    pending:null, pendingRev:0, ack_event_id:null, initialized:false, language:"en"
   };
+
+  const UI_TEXT_ID = window.VOCOGNI_WHITEBOARD_TEXT_ID || {};
+  const t = (value) => state.language === "id" ? (UI_TEXT_ID[value] || value) : value;
+  function applyStaticLocalization() {
+    document.documentElement.lang = state.language === "id" ? "id" : "en";
+    document.title = t("Vocogni Whiteboard");
+    document.querySelectorAll("[aria-label], [title]").forEach((element) => {
+      for (const attribute of ["aria-label", "title"]) {
+        if (!element.hasAttribute(attribute)) continue;
+        const dataKey = attribute === "aria-label" ? "i18nAriaOriginal" : "i18nTitleOriginal";
+        if (!element.dataset[dataKey]) element.dataset[dataKey] = element.getAttribute(attribute);
+        element.setAttribute(attribute, t(element.dataset[dataKey]));
+      }
+    });
+    const statusLabel = $("#status-label");
+    if (statusLabel && !statusLabel.textContent) statusLabel.textContent = t("Ready");
+  }
+
   const clone = value => JSON.parse(JSON.stringify(value));
   const uid = () => (window.crypto && window.crypto.randomUUID) ? window.crypto.randomUUID() : "wb-" + Date.now() + "-" + Math.random().toString(16).slice(2);
   const activePage = () => state.board && state.board.pages.find(p => p.id === state.pageId);
   const objects = () => { const p=activePage(); if (!p) return []; if (!Array.isArray(p.objects)) p.objects=[]; return p.objects; };
   function status(message) {
     const el = $("#status");
-    const lower = String(message || "").toLowerCase();
+    const originalMessage = String(message || "");
+    const lower = originalMessage.toLowerCase();
+    const shownMessage = t(originalMessage);
     const icon = lower.includes("saved to") ? "i-check"
       : lower.includes("saving") || lower.includes("pending") || lower.includes("queued") ? "i-cloud"
       : lower.includes("failed") || lower.includes("cannot") || lower.includes("limit") || lower.includes("allow pop") ? "i-alert"
       : lower.includes("undo") ? "i-undo" : lower.includes("redo") ? "i-redo" : "i-info";
-    el.title = message;
-    el.setAttribute("aria-label", message);
+    el.title = shownMessage;
+    el.setAttribute("aria-label", shownMessage);
     el.dataset.state = icon === "i-check" ? "saved" : icon === "i-alert" ? "warning" : icon === "i-cloud" ? "pending" : "idle";
-    $("#status-label").textContent = message;
+    $("#status-label").textContent = shownMessage;
     $("#status-icon use").setAttribute("href", "#" + icon);
   }
   function currentPageIndex() { return Math.max(0, state.board.pages.findIndex(p=>p.id===state.pageId)); }
@@ -176,14 +196,14 @@
     }parts.push("</svg>");return parts.join("\n");
   }
   function download(blob,name){const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1200);}
-  function pdf(){const popup=window.open("","_blank");if(!popup){status("Allow pop-ups to print or save as PDF.");return;}const url=canvas.toDataURL("image/png");popup.document.write("<!doctype html><html><head><title>Vocogni whiteboard</title><style>@page{size:landscape;margin:10mm}body{margin:0}img{width:100%;height:auto}</style></head><body><img alt='Whiteboard' src='"+url+"'><script>window.onload=()=>window.print()<\/script></body></html>");popup.document.close();}
+  function pdf(){const popup=window.open("","_blank");if(!popup){status("Allow pop-ups to print or save as PDF.");return;}const url=canvas.toDataURL("image/png");popup.document.write("<!doctype html><html><head><title>"+t("Vocogni Whiteboard")+"</title><style>@page{size:landscape;margin:10mm}body{margin:0}img{width:100%;height:auto}</style></head><body><img alt='Whiteboard' src='"+url+"'><script>window.onload=()=>window.print()<\/script></body></html>");popup.document.close();}
   function wireControls(){
     document.querySelectorAll("[data-tool]").forEach(b=>b.addEventListener("click",()=>chooseTool(b.dataset.tool)));
     $("#color").addEventListener("input",e=>state.color=e.target.value);
     $("#width").addEventListener("input",e=>state.width=Number(e.target.value));
     $("#undo").addEventListener("click",undoFn);$("#redo").addEventListener("click",redoFn);
     $("#duplicate").addEventListener("click",duplicateSelected);$("#delete-selected").addEventListener("click",deleteSelected);
-    $("#clear-page").addEventListener("click",()=>{if(!objects().length||!window.confirm("Clear every object from this page?"))return;snapshot();activePage().objects=[];state.selected=null;renderCanvas();changed();});
+    $("#clear-page").addEventListener("click",()=>{if(!objects().length||!window.confirm(t("Clear every object from this page?")))return;snapshot();activePage().objects=[];state.selected=null;renderCanvas();changed();});
     $("#zoom-out").addEventListener("click",()=>setZoom(state.zoom-25));
     $("#zoom-in").addEventListener("click",()=>setZoom(state.zoom+25));
     $("#zoom-reset").addEventListener("click",()=>setZoom(100));
@@ -191,7 +211,7 @@
     $("#previous-page").addEventListener("click",()=>movePage(-1));$("#next-page").addEventListener("click",()=>movePage(1));
     $("#new-page").addEventListener("click",()=>{if(state.board.pages.length>=40){status("Page limit reached");return;}snapshot();const n=state.board.pages.length+1;const page={id:uid(),title:"Page "+n,width:1200,height:800,background:"grid",objects:[]};state.board.pages.push(page);state.pageId=page.id;state.selected=null;renderCanvas();changed();});
     $("#duplicate-page").addEventListener("click",()=>{if(state.board.pages.length>=40){status("Page limit reached");return;}snapshot();const copy=clone(activePage());copy.id=uid();copy.title="Page "+(state.board.pages.length+1);state.board.pages.splice(currentPageIndex()+1,0,copy);state.pageId=copy.id;state.selected=null;renderCanvas();changed();});
-    $("#delete-page").addEventListener("click",()=>{if(state.board.pages.length<=1){status("A board must have at least one page");return;}if(!window.confirm("Delete this page?"))return;snapshot();const idx=currentPageIndex();state.board.pages.splice(idx,1);state.pageId=state.board.pages[Math.max(0,idx-1)].id;state.selected=null;renderCanvas();changed();});
+    $("#delete-page").addEventListener("click",()=>{if(state.board.pages.length<=1){status("A board must have at least one page");return;}if(!window.confirm(t("Delete this page?")))return;snapshot();const idx=currentPageIndex();state.board.pages.splice(idx,1);state.pageId=state.board.pages[Math.max(0,idx-1)].id;state.selected=null;renderCanvas();changed();});
     document.querySelectorAll("[data-background]").forEach(button => {
       button.addEventListener("click",()=>setBackground(button.dataset.background));
     });
@@ -257,6 +277,8 @@
   window.addEventListener("message",event=>{
     const msg=event.data;if(!msg||msg.type!=="streamlit:render"||!msg.args)return;
     const args=msg.args;
+    state.language = args.language === "id" ? "id" : "en";
+    applyStaticLocalization();
     if(state.pending && args.ack_event_id===state.pending.event_id){state.pending=null;state.board=clone(args.board);state.pageId=args.page_id;state.ack_event_id=args.ack_event_id;status("Saved to Vocogni");}
     else if(!state.pending){state.board=clone(args.board);state.pageId=args.page_id;state.ack_event_id=args.ack_event_id||null;}
     if(!state.board||!Array.isArray(state.board.pages)||!state.board.pages.length){status("No board data received");return;}
