@@ -4,8 +4,7 @@ from __future__ import annotations
 
 from collections import defaultdict
 
-import streamlit as st
-
+from i18n import st
 import data
 import revision_sprint as sprint_logic
 import state
