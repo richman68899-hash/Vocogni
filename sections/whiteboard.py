@@ -6,8 +6,7 @@ import json
 import zipfile
 from typing import Any
 
-import streamlit as st
-
+from i18n import st
 import state
 import whiteboards
 from sections import whiteboard_editor
