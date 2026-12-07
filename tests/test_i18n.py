@@ -1,0 +1,49 @@
+"""Tests for stable, presentation-only English / Indonesian localization."""
+import unittest
+
+import i18n
+import settings_model
+
+
+class LocalizationTests(unittest.TestCase):
+    def test_english_is_unchanged(self):
+        source = "Explore courses"
+        self.assertEqual(i18n.translate_text(source, "English"), source)
+
+    def test_indonesian_translates_known_interface_copy(self):
+        self.assertEqual(
+            i18n.translate_text("Explore courses", "Bahasa Indonesia"),
+            "Jelajahi mata pelajaran",
+        )
+
+    def test_unknown_copy_falls_back_to_original(self):
+        source = "New experimental interface notice"
+        self.assertEqual(i18n.translate_text(source, "Bahasa Indonesia"), source)
+
+    def test_markdown_and_html_structure_is_preserved(self):
+        source = "<h4>Your results</h4>"
+        self.assertEqual(
+            i18n.translate_text(source, "Bahasa Indonesia"),
+            "<h4>Hasil Anda</h4>",
+        )
+
+    def test_non_string_values_are_not_mutated(self):
+        self.assertEqual(i18n.translate_text(["English", "Bahasa Indonesia"], "id"),
+                         ["English", "Bahasa Indonesia"])
+        self.assertEqual(i18n.translate_text(None, "id"), None)
+
+    def test_language_setting_is_backward_compatible(self):
+        self.assertEqual(settings_model.DEFAULT_SETTINGS["language"], "English")
+        self.assertEqual(settings_model.safe_value("language", "Bahasa Indonesia"),
+                         "Bahasa Indonesia")
+        self.assertEqual(settings_model.safe_value("language", "unsupported"),
+                         "English")
+
+    def test_legacy_settings_without_language_keep_english_default(self):
+        legacy = {"appearance": "Light", "text_size": "Medium"}
+        self.assertEqual(legacy.get("language", settings_model.DEFAULT_SETTINGS["language"]),
+                         "English")
+
+
+if __name__ == "__main__":
+    unittest.main()
