@@ -167,3 +167,161 @@ Sebelum memuat atau membuat catatan pelajar anak:
 4. Dapatkan dan verifikasi setiap izin orang tua/wali yang diwajibkan.
 5. Catat versi pemberitahuan, cakupan tujuan, hasil/referensi verifikasi, tanggal/waktu, dan status penarikan.
 6. Jika izin yang diwajibkan ditolak, tidak tersedia, tidak sah, atau ditarik, blokir layanan/fitur anak yang terdampak dan terapkan proses penghapusan/retensi yang diwajibkan secara hukum.
+
+Hanya kumpulkan informasi minimum yang diperlukan untuk menyelesaikan tahap ini. Jangan menyimpan dokumen identitas wali hanya sebagai jejak audit yang praktis; gunakan penyedia/referensi verifikasi yang sesuai atau metode bukti lain yang disetujui penasihat hukum jika memungkinkan.
+
+### Tahap B — Jelaskan tujuan pemrosesan secara terpisah
+
+Setelah kelayakan dan izin wali yang diwajibkan dipastikan, tampilkan pilihan yang spesifik untuk setiap tujuan dengan bahasa sederhana.
+
+Kategori tujuan yang diusulkan:
+
+| Tujuan | Pengaturan bawaan yang diusulkan | Aturan desain |
+|---|---|---|
+| Akun, masuk, dan keamanan layanan dasar | Hanya pemrosesan yang diperlukan | Jelaskan informasi minimum dan dasar pemrosesan yang sah. |
+| Kemajuan belajar persisten | Pilihan yang terpisah dan jelas jika bersifat opsional | Jelaskan apa yang disimpan, alasannya, lamanya penyimpanan, dan cara menghapusnya. |
+| Pembelajaran diagnostik/adaptif | Nonaktif sampai peninjauan Pasal 19 selesai | Jelaskan apa yang dievaluasi, bagaimana hal itu mengubah jalur belajar, perlindungan bagi anak, serta mekanisme permintaan/izin yang berlaku. |
+| Bimbingan AI eksternal | Nonaktif | Persetujuan terpisah, identitas penyedia, informasi yang dikirim, pengaturan retensi/pelatihan penyedia, dan detail transfer. |
+| Analitik produk | Nonaktif kecuali memiliki justifikasi terpisah | Utamakan metrik operasional agregat dan terdeidentifikasi; jangan gunakan ulang catatan belajar anak tanpa dasar pemrosesan yang sah. |
+| Pemasaran dan pesan promosi | Nonaktif | Jangan gabungkan persetujuan pemasaran; jangan gunakan profil anak untuk iklan bertarget. |
+| Bentuk sapaan pilihan | Pilihan netral sebagai bawaan; opsional | Jangan menyimpulkan gender atau mewajibkan gender. Simpan preferensi yang paling tidak spesifik dan tetap bermanfaat. |
+
+Operator harus mendokumentasikan dasar pemrosesan yang sah untuk setiap tujuan. Pengaturan pilihan yang spesifik terhadap suatu tujuan tidak otomatis merupakan “persetujuan” dalam pengertian hukum; antarmuka harus mencerminkan dasar yang dipilih oleh penasihat hukum.
+
+### Tahap C — Pilih mode penyimpanan yang diizinkan
+
+Tawarkan mode penyimpanan hanya setelah pengguna dinyatakan memenuhi syarat dan izin wali yang diwajibkan sudah tersedia.
+
+#### Mode 1: Profil pelajar Vocogni yang tersinkronisasi dengan cloud
+
+**Deskripsi untuk pengguna:** “Simpan kemajuan belajar Anda ke akun Vocogni agar dapat dilanjutkan di perangkat lain.”
+
+Data hanya boleh mencakup kolom yang diperlukan untuk tujuan pembelajaran yang telah dinyatakan:
+- kunci akun pseudonim;
+- kemajuan mata pelajaran dan pelajaran;
+- percobaan dan hasil jawaban yang diperlukan oleh fitur pembelajaran;
+- bukti keterampilan dan catatan diagnostik yang terbatas;
+- preferensi aksesibilitas dan pembelajaran yang dipilih pelajar; serta
+- catatan atau target hanya jika pelajar memilih untuk menggunakan fitur tersebut.
+
+Kontrol:
+- ungkapkan Auth0, Supabase, hosting, dan penyedia aktual lainnya;
+- konfirmasikan peran pemrosesan, wilayah, subprosesor, retensi, dan perlindungan transfer;
+- gunakan TLS saat data dikirim dan enkripsi saat tersimpan yang didukung penyedia;
+- batasi kredensial dengan hak istimewa agar hanya digunakan di sisi server;
+- verifikasi isolasi akun dan hak akses minimum;
+- terapkan dan uji penghapusan serta ekspor data; dan
+- terapkan jadwal retensi yang telah disetujui.
+
+Mode ini belum disetujui untuk pengguna anak sampai pengendali, proses wali, analisis pembuatan profil, kontrol keamanan, dan penyedia mendapatkan persetujuan yang diperlukan.
+
+#### Mode 2: Hanya-selama-sesi, tanpa catatan pelajar Vocogni yang persisten
+
+**Deskripsi untuk pengguna:** “Gunakan sesi ini tanpa menyimpan riwayat belajar Anda ke akun Vocogni.”
+
+Perilaku yang mungkin diterapkan:
+- simpan hanya keadaan sementara yang diperlukan untuk menyelesaikan sesi saat ini;
+- jangan membuat atau memperbarui baris kemajuan pelajar di Supabase;
+- jangan menyimpan catatan, target, riwayat profil, atau catatan diagnostik lintas sesi;
+- hapus data pelajar dalam memori saat sesi berakhir atau setelah batas tidak aktif yang ditentukan;
+- sediakan unduhan opsional yang dikendalikan pelajar apabila sah secara hukum dan aman secara teknis; dan
+- jelaskan bahwa log hosting, autentikasi, jaringan, keamanan, dan penyedia masih dapat tersedia.
+
+Mode ini tetap melakukan pemrosesan jarak jauh dalam arsitektur Streamlit saat ini. Mode ini tidak boleh diiklankan sebagai hanya-di-perangkat atau anonim. Mode ini bukan jalan pintas untuk menghindari izin anak yang diwajibkan atau pembatasan pembuatan profil anak.
+
+Jika pengguna menolak tujuan persistensi yang bersifat opsional, pertahankan bagian layanan lainnya apabila memungkinkan secara hukum dan teknis. Jangan jadikan penyimpanan opsional sebagai prasyarat untuk konten mata pelajaran dasar yang tidak terkait. Jika tujuan pemrosesan yang diwajibkan atau aturan khusus anak menghalangi penggunaan, blokir hanya sebagaimana diarahkan oleh penasihat hukum.
+
+#### Mode 3: Brankas pelajar hanya-di-perangkat — rilis mendatang, bukan perilaku saat ini
+
+**Deskripsi untuk pengguna:** “Simpan catatan belajar Anda di perangkat ini. Vocogni tidak menerima riwayat belajar yang Anda simpan.”
+
+Mode ini membutuhkan arsitektur berbeda:
+- penyimpanan sisi klien seperti IndexedDB;
+- enkripsi sisi klien menggunakan kriptografi browser yang telah ditinjau dengan baik;
+- kunci yang dikendalikan pengguna/perangkat dan tidak dikirim ke Vocogni;
+- perhitungan lokal untuk rekomendasi yang bergantung pada profil;
+- tidak ada pengiriman riwayat jawaban atau profil belajar yang dapat diidentifikasi ke server; dan
+- perilaku yang jelas terkait kehilangan perangkat, ekspor, pemulihan, dan penghapusan.
+
+Karena kode Python/Streamlit Vocogni saat ini berjalan di server aplikasi jarak jauh, aplikasi tidak dapat disebut hanya-di-perangkat hanya karena salinan disimpan di penyimpanan browser. Implementasi yang benar-benar hanya-di-perangkat memerlukan mesin pembelajaran sisi klien atau arsitektur frontend yang berbeda.
+
+Jangan membangun kriptografi sendiri. Gunakan kriptografi platform yang mapan dan telah ditinjau, serta minta desainnya dianalisis melalui pemodelan ancaman.
+
+### Tahap D — Pisahkan izin untuk AI eksternal
+
+AI eksternal harus tetap menjadi pilihan fitur terpisah, bukan digabungkan dengan penyimpanan cloud atau pembelajaran adaptif.
+
+Sebelum data anak sungguhan dikirim ke penyedia model, dokumentasikan:
+- penyedia dan badan hukum yang tepat;
+- peran pengendali/prosesor;
+- kolom permintaan dan kategori data yang tepat;
+- apakah riwayat obrolan dikirim;
+- apakah data profil pembelajaran dikirim;
+- lokasi pusat data dan akses dukungan;
+- pengaturan retensi dan penghapusan;
+- penggunaan untuk pelatihan dan status pilihan untuk tidak ikut;
+- subprosesor dan perlindungan transfer data;
+- izin wali dan penjelasan bagi anak, jika diwajibkan; serta
+- cara menonaktifkan fitur dan menghentikan pengiriman data berikutnya.
+
+Konteks AI bawaan harus mengecualikan nama, email, pengenal akun, catatan, tanggal lahir pasti, dan informasi profil yang tidak terkait. Pemberitahuan keselamatan AI saat ini harus sesuai dengan aliran data deployment, bukan aliran data masa depan yang baru direncanakan.
+
+## 5. Minimisasi data dan perancangan ulang profil
+
+### 5.1 Pertahankan sinyal pembelajaran, hapus identitas yang tidak diperlukan
+
+Untuk pembelajaran adaptif, produk mungkin memerlukan bukti seperti:
+- pengenal mata pelajaran dan keterampilan;
+- pengenal soal;
+- kebenaran jawaban dan respons yang dipilih;
+- jumlah percobaan;
+- informasi waktu atau urutan hanya jika dapat dibenarkan;
+- kesimpulan diagnostik dan tingkat keyakinan;
+- tingkat petunjuk/bantuan; serta
+- bukti revisi/retensi.
+
+Secara umum, produk tidak memerlukan nama resmi pelajar, email pribadi, tanggal lahir pasti, lokasi presisi, gender, atau profil sosial untuk menghitung soal matematika berikutnya.
+
+Pisahkan data identitas/autentikasi dari bukti pembelajaran jika memungkinkan. Gunakan kunci pelajar internal pseudonim untuk analitik mata pelajaran dan perhitungan adaptif, dengan pemetaan identitas disimpan secara terpisah dan dilindungi.
+
+### 5.2 Gender dan kata ganti
+
+Jangan wajibkan pilihan gender untuk menggunakan Vocogni dan jangan menyimpulkan gender dari nama, avatar, suara, atau gaya penulisan.
+
+Jika bentuk sapaan benar-benar bermanfaat, sediakan:
+- bahasa netral sebagai pengaturan bawaan;
+- nama atau bentuk sapaan pilihan secara opsional; dan
+- cara untuk mengubah atau menghapus preferensi tersebut.
+
+Jangan gunakan gender sebagai variabel diagnostik pendidikan. Gender tidak memiliki peran yang diperlukan dalam menentukan prasyarat matematika, tingkat kesulitan soal, label miskonsepsi, atau status penguasaan.
+
+### 5.3 Hindari pengumpulan usia yang berlebihan
+
+Gunakan alur penjaminan usia yang proporsional dan disetujui penasihat hukum. Simpan hanya hasil kelayakan minimum atau referensi verifikasi yang diperlukan untuk kepatuhan berkelanjutan. Jika aturan yang berlaku mewajibkan penghapusan informasi yang digunakan untuk verifikasi setelah tujuannya tercapai, terapkan dan uji penghapusan tersebut.
+
+## 6. Catatan persetujuan dan bukti
+
+Persetujuan harus menjadi alur kerja yang dapat diaudit sebagai bagian utama sistem, bukan nilai Boolean yang tersembunyi di dalam JSON profil pelajar.
+
+Catatan yang diusulkan sebaiknya mencakup:
+
+| Kolom | Tujuan |
+|---|---|
+| ID peristiwa persetujuan | Referensi peristiwa yang unik |
+| Kunci akun pelajar | Mengaitkan izin dengan catatan pelajar yang relevan |
+| Referensi verifikasi wali | Bukti bahwa proses verifikasi yang disetujui berhasil, tanpa menyimpan dokumen secara berlebihan |
+| Hasil peran/kewenangan wali | Mencatat jenis kewenangan yang diverifikasi |
+| Cakupan produk/layanan/fitur | Menyatakan hal yang dicakup oleh izin |
+| Pengenal tujuan | Memisahkan penyimpanan, pembuatan profil, AI, analitik, dan sebagainya |
+| Versi pemberitahuan dan persetujuan | Membuktikan teks yang ditampilkan kepada pemohon |
+| Pilihan | Diberikan, ditolak, ditarik, kedaluwarsa, atau digantikan |
+| Stempel waktu | Waktu peristiwa terjadi |
+| Metode dan hasil verifikasi | Menunjukkan bagaimana proses diselesaikan |
+| Stempel waktu penarikan | Mencatat penarikan yang terjadi kemudian |
+| Operator/versi proses | Mendukung audit dan analisis insiden |
+
+Jangan menyimpan gambar dokumen identitas wali, nomor identitas lengkap, alamat pribadi, atau nomor telepon di GitHub atau dalam profil pelajar. Simpan hanya hal yang benar-benar diperlukan untuk proses verifikasi dan pencatatan hukum.
+
+Catatan persetujuan harus cukup tahan terhadap perubahan tanpa izin untuk mendukung akuntabilitas, dibatasi aksesnya, dan memiliki jadwal retensinya sendiri. Penarikan persetujuan harus memperbarui keputusan akses serta memicu alur penghentian pemrosesan/penghapusan yang tepat.
+
+## 7. Persyaratan arsitektur keamanan
