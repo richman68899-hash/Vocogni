@@ -325,3 +325,177 @@ Jangan menyimpan gambar dokumen identitas wali, nomor identitas lengkap, alamat 
 Catatan persetujuan harus cukup tahan terhadap perubahan tanpa izin untuk mendukung akuntabilitas, dibatasi aksesnya, dan memiliki jadwal retensinya sendiri. Penarikan persetujuan harus memperbarui keputusan akses serta memicu alur penghentian pemrosesan/penghapusan yang tepat.
 
 ## 7. Persyaratan arsitektur keamanan
+
+## 7. Persyaratan arsitektur keamanan
+
+Kontrol berikut mengurangi risiko; tidak satu pun menggantikan dasar pemrosesan yang sah atau izin yang diwajibkan.
+
+### 7.1 Autentikasi dan otorisasi
+- Pertahankan Auth0/OIDC terpisah dari Supabase Auth, sesuai arsitektur saat ini.
+- Turunkan kunci akun internal pelajar dari subjek OIDC yang telah diautentikasi di sisi server.
+- Jangan pernah memercayai ID pengguna yang dikirim browser untuk memilih catatan basis data.
+- Verifikasi bahwa setiap operasi baca, tulis, ekspor, dan penghapusan merupakan milik pengguna yang sedang diautentikasi.
+- Uji pergantian akun, keluar akun, sesi kedaluwarsa, permintaan langsung, dan sesi bersamaan.
+
+### 7.2 Basis data dan kredensial
+- Konfirmasikan jenis kunci Supabase yang tepat yang digunakan dalam deployment.
+- Simpan kredensial basis data dengan hak istimewa di sisi server; jangan pernah mengeksposnya dalam kode browser, log, commit, atau dokumentasi publik.
+- Verifikasi grant tabel dan kebijakan RLS yang aktif. Filter pengguna dalam kode sumber bukan bukti isolasi pada tingkat basis data.
+- Jika aplikasi menggunakan kunci service-role dengan hak istimewa, ingat bahwa kunci tersebut dapat melewati RLS; RLS saja tidak melindungi dari kesalahan proses server yang menggunakan kunci itu. Server harus menerapkan identitas dan otorisasi dengan benar.
+- Gunakan peran dengan hak akses minimum dan uji akses tanpa izin menggunakan dua akun sintetis.
+
+### 7.3 Enkripsi
+- Wajibkan TLS untuk seluruh koneksi jaringan.
+- Konfirmasikan enkripsi saat data tersimpan dari penyedia serta cakupan enkripsi cadangan/log yang relevan.
+- Gunakan pengelolaan kunci terkelola dan prosedur rotasi/pemulihan yang terdokumentasi.
+- Pertimbangkan enkripsi kolom pada tingkat aplikasi hanya jika terdapat model ancaman yang jelas dan rencana pengelolaan kunci operasional.
+- Jangan menciptakan algoritma enkripsi sendiri atau menaruh kunci enkripsi di baris basis data yang sama dengan teks sandinya.
+
+### 7.4 Pencatatan log dan pemantauan
+- Jangan pernah mencatat kata sandi, token, dokumen wali, riwayat jawaban lengkap, catatan, atau seluruh percakapan AI secara bawaan.
+- Samarkan atau pseudonimkan pengenal dalam log operasional.
+- Batasi akses dan retensi untuk log serta cadangan.
+- Pantau insiden keamanan dan uji proses eskalasi.
+- Pastikan pemberitahuan privasi kepada pengguna sesuai dengan hal yang benar-benar dicatat oleh penyedia hosting.
+
+## 8. Ketentuan Penggunaan, Pemberitahuan Privasi, dan dokumen persetujuan
+
+Repositori telah memuat draf Ketentuan Penggunaan, Kebijakan Privasi, dan pemberitahuan keselamatan AI. Pertahankan semuanya secara terpisah; masing-masing memiliki fungsi berbeda.
+
+### 8.1 Ketentuan Penggunaan
+
+Ketentuan final harus mencakup hal-hal berikut setelah ditinjau penasihat hukum:
+1. identitas hukum operator yang benar dan detail kontak;
+2. kelayakan, batas usia, peran wali, dan ketentuan penggunaan di sekolah;
+3. ruang lingkup pendidikan serta fakta bahwa umpan balik latihan bukan nilai sekolah resmi atau asesmen klinis;
+4. aturan akun dan penggunaan yang dapat diterima;
+5. kepemilikan/lisensi dan penggunaan yang diizinkan atas konten mata pelajaran serta materi yang dikirim pelajar;
+6. peran dan batasan AI opsional;
+7. ketentuan langganan, pembayaran, perpanjangan, pembatalan, dan pengembalian dana jika monetisasi diperkenalkan;
+8. ketersediaan layanan, dukungan, pengaduan, dan komunikasi insiden;
+9. penutupan akun dan jalur hak data;
+10. perubahan, tanggal efektif, hukum yang mengatur, dan proses sengketa; serta
+11. ketentuan tanggung jawab yang tidak berupaya mengecualikan hak atau kewajiban yang secara hukum tidak dapat dikecualikan.
+
+Persetujuan terhadap Ketentuan Penggunaan tidak sama dengan izin untuk memproses data pribadi, dan keduanya bukan pengganti catatan persetujuan wali yang terverifikasi.
+
+### 8.2 Pemberitahuan Privasi
+
+Pemberitahuan Privasi final harus menjelaskan layanan yang benar-benar di-deploy:
+- identitas dan kontak Pengendali Data Pribadi;
+- kategori dan sumber data;
+- setiap tujuan pemrosesan dan dasar pemrosesan yang sah;
+- apakah setiap kolom wajib atau opsional;
+- penerima, penyedia, dan peran mereka;
+- wilayah hosting, subprosesor, dan transfer lintas negara;
+- periode retensi dan penghapusan;
+- kontrol keamanan, batasannya, dan kontak insiden;
+- hak subjek data dan prosedur respons;
+- pemrosesan khusus anak dan hak wali; serta
+- pemrosesan otomatis/pembuatan profil, jika berlaku, termasuk tujuan dan dampaknya.
+
+Jangan publikasikan klaim mengenai penyedia atau residensi data sebelum dikonfirmasi terhadap konfigurasi langsung dan kontrak.
+
+### 8.3 Informasi dan izin anak/wali
+
+Sediakan penjelasan terpisah yang sesuai usia untuk anak dan pemberitahuan yang lebih lengkap bagi orang tua/wali.
+
+Proses wali harus mengidentifikasi fitur/tujuan spesifik yang diminta, menyediakan pilihan penolakan yang jelas, menyimpan bukti keputusan, mendukung penarikan izin, dan mengarahkan permintaan terkait data anak.
+
+Jangan gunakan pola desain manipulatif (*dark patterns*), kotak yang sudah dicentang sebelumnya, izin pemasaran yang dipaksakan, atau penggabungan izin AI/analitik opsional.
+
+### 8.4 Pengendalian versi
+
+Untuk setiap pemberitahuan final yang dipublikasikan:
+- tetapkan versi dan tanggal efektif yang stabil;
+- simpan teks persis yang ditampilkan kepada setiap pengguna/wali;
+- catat penerimaan atau izin terhadap versi tersebut;
+- beri tahu pengguna mengenai perubahan material sebagaimana diarahkan penasihat hukum; dan
+- peroleh izin ulang ketika perubahan mewajibkannya.
+
+Jangan pernah mencatat penerimaan terhadap dokumen yang masih diberi status draf.
+
+## 9. Hak data, retensi, penarikan, dan penghapusan
+
+Sebelum rilis publik, tetapkan proses yang dimiliki operator untuk:
+- akses dan salinan;
+- koreksi;
+- penarikan persetujuan;
+- penghapusan atau penghentian pemrosesan;
+- penutupan akun;
+- permintaan anak/wali;
+- ekspor/portabilitas jika berlaku;
+- pengaduan dan eskalasi; serta
+- pengecualian hukum terhadap penghapusan.
+
+Tetapkan jadwal retensi per kategori data, bukan satu periode tanpa batas untuk seluruh akun.
+
+Proses penghapusan lengkap harus mempertimbangkan:
+1. catatan pelajar di Supabase dan baris terkait lainnya;
+2. catatan identitas Auth0, jika penghapusan diminta dan diizinkan;
+3. catatan penyedia AI eksternal, jika ada data yang telah dikirim;
+4. log aplikasi dan sistem pemantauan;
+5. cadangan serta replika, dengan mempertimbangkan batasan teknis/hukum yang terdokumentasi; dan
+6. salinan yang disimpan prosesor atau penerima lainnya.
+
+Tombol unduhan bermanfaat, tetapi tidak memenuhi seluruh permintaan akses. Penghapusan satu baris basis data saja tidak membuktikan bahwa log penyedia, cadangan, atau salinan lainnya telah ditangani.
+
+Simpan bukti permintaan dalam sistem manajemen kasus dengan akses terbatas. Jangan gunakan issue GitHub publik untuk permintaan data pribadi dan jangan simpan bukti nyata pelajar/wali di repositori ini.
+
+## 10. Rencana implementasi untuk repositori saat ini
+
+Dokumen ini merupakan keputusan arsitektur, bukan instruksi untuk merilis layar persetujuan sebelum keputusan hukum dibuat.
+
+### Fase 0 — Keputusan hukum dan klasifikasi produk (penghalang rilis)
+
+**Pemilik:** operator dewasa yang bertanggung jawab, penasihat hukum Indonesia yang kompeten, pemimpin teknis.
+
+Hasil yang harus disiapkan:
+- nama Pengendali Data Pribadi/operator dan kontak privasi yang dipantau;
+- keputusan kelompok usia dan penjaminan usia;
+- keputusan mengenai usia serta profil risiko berdasarkan Permenkomdigi yang berlaku;
+- penetapan tertulis pembuatan profil menurut Pasal 19 PP 17/2025 untuk fitur diagnostik/adaptif;
+- penafsiran Pasal 9 mengenai penolakan/penarikan izin wali untuk layanan yang diusulkan;
+- register tujuan data/dasar pemrosesan yang sah;
+- DPIA / penilaian risiko pelindungan anak sesuai ketentuan;
+- peta penyedia, wilayah, dan transfer internasional;
+- keputusan penerapan kewajiban PSE dan badan usaha/operator.
+
+**Gerbang:** Jangan aktifkan data anak sungguhan atau pembuatan profil adaptif sampai keputusan tertulis dan kontrol yang diwajibkan disetujui.
+
+### Fase 1 — Layanan persetujuan dan izin
+
+Kemungkinan berkas/modul:
+- layanan persetujuan dan pengujiannya yang baru;
+- release_gate.py;
+- app.py;
+- legal_notices.py;
+- komponen UI persetujuan/wali yang baru.
+
+Kriteria penerimaan:
+- tidak ada pembacaan atau penulisan data pelajar sebelum pemeriksaan kelayakan dan izin yang diwajibkan;
+- verifikasi wali divalidasi di sisi server, bukan Boolean yang dikendalikan anak;
+- cakupan izin dan versi pemberitahuan dicatat;
+- penolakan, kedaluwarsa, dan penarikan menyebabkan sistem gagal secara tertutup;
+- sesi yang sudah ada diperiksa ulang ketika status izin berubah;
+- wali tidak dapat memberikan persetujuan untuk akun pelajar yang tidak terkait dengan mengubah kolom browser;
+- tidak ada dokumen identitas wali atau catatan pelajar nyata yang di-commit ke kontrol versi.
+
+### Fase 2 — Layanan mode penyimpanan
+
+Kemungkinan berkas/modul:
+- persistence.py;
+- state.py;
+- privacy_export.py;
+- UI Pengaturan;
+- pengujian mode penyimpanan yang baru.
+
+Kriteria penerimaan:
+- mode tersinkronisasi-cloud hanya menyimpan kategori data yang disetujui;
+- mode hanya-selama-sesi tidak membuat atau memperbarui baris kemajuan pelajar yang persisten;
+- beralih dari tersinkronisasi-cloud ke hanya-selama-sesi menonaktifkan penulisan selanjutnya dan menangani data yang sudah tersimpan sesuai aturan retensi/penghapusan yang terdokumentasi;
+- tidak ada klaim hanya-di-perangkat untuk fungsi Streamlit yang dijalankan di server;
+- ekspor/impor lokal transparan, dikendalikan pengguna, dan terlindungi dari masukan berkas yang tidak aman;
+- mode yang dipilih tetap dihormati setelah refresh, logout, dan perubahan sesi bersamaan.
+
+Jangan menghapus atau mengubah catatan pelajar yang ada sebagai bagian dari migrasi mode penyimpanan tanpa migrasi yang eksplisit dan teruji serta pemberitahuan pengguna/wali jika diwajibkan.
