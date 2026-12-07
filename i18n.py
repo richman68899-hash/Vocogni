@@ -20,10 +20,16 @@ _ID.update(json.loads("{\"**Prototype preview only.** Vocogni is not open to gen
 
 _ID.update(json.loads("{\"Terms of Use (prototype draft)\":\"Ketentuan Penggunaan (draf prototipe)\",\"Privacy Policy (prototype draft)\":\"Kebijakan Privasi (draf prototipe)\",\"AI Use and Safety Notes\":\"Catatan Penggunaan AI dan Keamanan\",\"Prototype draft only. These notices are not final public legal terms: the operator identity, monitored contact details, data-retention and deletion processes, and legal review must be completed before public launch.\":\"Hanya draf prototipe. Pemberitahuan ini belum merupakan ketentuan hukum final untuk publik: identitas operator, detail kontak yang dipantau, proses retensi dan penghapusan data, serta peninjauan hukum harus diselesaikan sebelum peluncuran publik.\",\"Open Terms of Use\":\"Buka Ketentuan Penggunaan\",\"Open Privacy Policy\":\"Buka Kebijakan Privasi\",\"Open AI Use and Safety Notes\":\"Buka Catatan Penggunaan AI dan Keamanan\",\"Privacy Policy\":\"Kebijakan Privasi\",\"Terms of Use\":\"Ketentuan Penggunaan\",\"Terms of Service\":\"Ketentuan Layanan\",\"Terms & Conditions\":\"Syarat dan Ketentuan\",\"Help\":\"Bantuan\",\"Need help?\":\"Perlu bantuan?\",\"Account and sign-in options\":\"Opsi akun dan masuk\",\"Privacy notices and AI safety\":\"Pemberitahuan privasi dan keamanan AI\",\"Theme, typography and colours\":\"Tema, tipografi, dan warna\",\"Feedback and hint preferences\":\"Preferensi umpan balik dan petunjuk\",\"Motion and answer sounds\":\"Animasi dan suara jawaban\",\"Text and spacing\":\"Teks dan jarak\",\"Notification preferences\":\"Preferensi notifikasi\",\"Community links and social channels\":\"Tautan komunitas dan kanal media sosial\",\"AI learning support and provider preferences\":\"Dukungan belajar AI dan preferensi penyedia\",\"Plans and premium features\":\"Paket dan fitur premium\",\"About Vocogni and other options\":\"Tentang Vocogni dan opsi lainnya\",\"Quick setups and guided tour\":\"Pengaturan cepat dan panduan\",\"Personalize\":\"Personalisasi\",\"Account & privacy\":\"Akun dan privasi\",\"More\":\"Lainnya\",\"Focused study\":\"Belajar fokus\",\"Reading comfort\":\"Kenyamanan membaca\",\"Gentle practice\":\"Latihan bertahap\",\"Apply setup\":\"Terapkan pengaturan\",\"Language changes apply immediately.\":\"Perubahan bahasa langsung diterapkan.\"}"))
 
-_TRANSLATION_PATTERN = re.compile("|".join(re.escape(key) for key in sorted(_ID, key=len, reverse=True)))
+_TRANSLATION_PATTERN = re.compile(
+    "|".join(
+        r"(?<![A-Za-z0-9_])" + re.escape(key) + r"(?![A-Za-z0-9_])"
+        for key in sorted(_ID, key=len, reverse=True)
+    )
+)
 
 
 def current_language() -> str:
+    """Return the saved display language without changing legacy records."""
     try:
         settings = _streamlit.session_state.get("settings", {})
         if isinstance(settings, Mapping):
@@ -36,6 +42,7 @@ def current_language() -> str:
 
 
 def translate_text(value: Any, language: str | None = None) -> Any:
+    """Translate display copy only; preserve unknown text and non-string data."""
     if not isinstance(value, str):
         return value
     selected = (language or current_language()).strip().casefold()
@@ -44,21 +51,39 @@ def translate_text(value: Any, language: str | None = None) -> Any:
     return _TRANSLATION_PATTERN.sub(lambda match: _ID[match.group(0)], value)
 
 
+def _translate_display_value(value: Any) -> Any:
+    """Translate nested display text without changing keys or non-text values."""
+    if isinstance(value, str):
+        return translate_text(value)
+    if isinstance(value, tuple):
+        return tuple(_translate_display_value(item) for item in value)
+    if isinstance(value, list):
+        return [_translate_display_value(item) for item in value]
+    if isinstance(value, dict):
+        return {key: _translate_display_value(item) for key, item in value.items()}
+    return value
+
+
 _DISPLAY_METHODS = {
     "title", "header", "subheader", "caption", "markdown", "write", "text",
-    "info", "success", "warning", "error", "exception", "toast", "metric",
+    "info", "success", "warning", "error", "exception", "toast", "html",
 }
 _LABEL_METHODS = {
     "button", "download_button", "form_submit_button", "toggle", "checkbox",
-    "radio", "selectbox", "multiselect", "select_slider", "slider", "text_input",
-    "text_area", "number_input", "date_input", "time_input", "file_uploader",
-    "expander", "popover", "chat_input", "page_link", "link_button", "spinner", "status",
+    "radio", "selectbox", "multiselect", "select_slider", "slider",
+    "text_input", "text_area", "number_input", "date_input", "time_input",
+    "file_uploader", "expander", "popover", "chat_input", "link_button",
+    "color_picker",
 }
-_OPTION_METHODS = {"radio", "selectbox", "multiselect"}
+_OPTION_METHODS = {"radio", "selectbox", "multiselect", "select_slider"}
+_CONTEXT_METHODS = {
+    "container", "form", "expander", "empty", "popover", "chat_message",
+    "dialog", "spinner", "status",
+}
 
 
 class _LocalizedStreamlit:
-    """Wrap Streamlit UI calls while preserving values used by application logic."""
+    """Localize presentation arguments while preserving app logic and values."""
 
     def __init__(self, target: Any):
         object.__setattr__(self, "_target", target)
@@ -74,41 +99,65 @@ class _LocalizedStreamlit:
         def localized_call(*args: Any, **kwargs: Any) -> Any:
             call_args = list(args)
             call_kwargs = dict(kwargs)
-            if name in _DISPLAY_METHODS and call_args:
-                if name == "write":
-                    call_args = [translate_text(item) if isinstance(item, str) else item for item in call_args]
-                else:
+
+            if name in _DISPLAY_METHODS:
+                call_args = [_translate_display_value(arg) for arg in call_args]
+                for key in ("body", "help", "label"):
+                    if key in call_kwargs:
+                        call_kwargs[key] = _translate_display_value(call_kwargs[key])
+
+            elif name == "metric":
+                if call_args:
                     call_args[0] = translate_text(call_args[0])
-                if name == "metric" and isinstance(call_kwargs.get("help"), str):
+                elif "label" in call_kwargs:
+                    call_kwargs["label"] = translate_text(call_kwargs["label"])
+                if "help" in call_kwargs:
                     call_kwargs["help"] = translate_text(call_kwargs["help"])
+
+            elif name in {"spinner", "status"}:
+                if call_args:
+                    call_args[0] = translate_text(call_args[0])
+                elif "label" in call_kwargs:
+                    call_kwargs["label"] = translate_text(call_kwargs["label"])
+
+            elif name == "progress":
+                if len(call_args) > 1:
+                    call_args[1] = translate_text(call_args[1])
+                if "text" in call_kwargs:
+                    call_kwargs["text"] = translate_text(call_kwargs["text"])
+
             elif name in _LABEL_METHODS:
                 if call_args:
                     call_args[0] = translate_text(call_args[0])
                 elif "label" in call_kwargs:
                     call_kwargs["label"] = translate_text(call_kwargs["label"])
-                for key in ("help", "placeholder", "text"):
+                for key in ("help", "placeholder"):
                     if isinstance(call_kwargs.get(key), str):
                         call_kwargs[key] = translate_text(call_kwargs[key])
                 if name in _OPTION_METHODS:
                     original_format = call_kwargs.get("format_func")
                     def localized_format(option: Any) -> str:
-                        display_value = original_format(option) if callable(original_format) else option
-                        return str(translate_text(display_value))
+                        shown = original_format(option) if callable(original_format) else option
+                        return str(translate_text(shown))
                     call_kwargs["format_func"] = localized_format
+
             elif name == "tabs" and call_args:
                 call_args[0] = [translate_text(label) for label in call_args[0]]
-            elif name == "set_page_config":
-                if isinstance(call_kwargs.get("page_title"), str):
-                    call_kwargs["page_title"] = translate_text(call_kwargs["page_title"])
-                if "menu_items" in call_kwargs:
-                    call_kwargs["menu_items"] = _translate_value(call_kwargs["menu_items"])
+
+            elif name == "page_link":
+                if len(call_args) > 1:
+                    call_args[1] = translate_text(call_args[1])
+                if "label" in call_kwargs:
+                    call_kwargs["label"] = translate_text(call_kwargs["label"])
 
             result = value(*call_args, **call_kwargs)
+
             if name in {"columns", "tabs"} and isinstance(result, (list, tuple)):
                 return [_LocalizedStreamlit(item) for item in result]
-            if name in {"container", "form", "expander", "empty", "popover", "chat_message", "dialog", "spinner", "status"}:
+            if name in _CONTEXT_METHODS:
                 return _LocalizedStreamlit(result)
             return result
+
         return localized_call
 
     def __enter__(self):
@@ -121,4 +170,5 @@ class _LocalizedStreamlit:
         setattr(self._target, name, value)
 
 
+# UI modules import the shared proxy as "st". Domain/data modules should not use it.
 st = _LocalizedStreamlit(_streamlit)
