@@ -11,8 +11,7 @@ import html
 import os
 from urllib.parse import urlsplit
 
-import streamlit as st
-
+from i18n import st
 import persistence
 import state
 import styles
