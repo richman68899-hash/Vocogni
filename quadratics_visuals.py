@@ -212,8 +212,7 @@ def build_visual(visual_key, a=1.0, symmetry_left=1.0):
 
 def render_lesson_visual(lesson, key_prefix="quadratics"):
     """Render the configured lesson visual, including selected live graph controls."""
-    import streamlit as st
-
+    from i18n import st
     visual_key = lesson.get("visual_key")
     if not visual_key:
         return
