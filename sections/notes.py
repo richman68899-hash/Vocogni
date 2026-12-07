@@ -10,7 +10,7 @@ import datetime
 import html
 from typing import Any
 
-import streamlit as st
+from i18n import st
 import state
 import milestones as milestone_logic
 from . import whiteboard as whiteboard_section
