@@ -10,7 +10,7 @@ from __future__ import annotations
 import re
 from typing import Any
 
-import streamlit as st
+from i18n import st
 import styles
 import onboarding
 from legal_notices import render_legal_notices
