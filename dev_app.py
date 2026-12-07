@@ -1,4 +1,8 @@
-"""Dedicated entry point for Vocogni's loopback-only developer workspace."""
+"""Dedicated entry point for Vocogni's isolated developer workspace.
+
+LAN access remains disabled unless VOCogni_MOBILE_DEV_PREVIEW=true is set
+and a server-side access token is configured in .streamlit/secrets.toml.
+"""
 from __future__ import annotations
 
 import os
