@@ -20,6 +20,39 @@ DRAFT_NOTICE = (
     "processes, and legal review must be completed before public launch."
 )
 
+DRAFT_NOTICE_ID = (
+    "Draf prototipe saja. Pemberitahuan ini bukan ketentuan hukum publik final: "
+    "identitas operator, detail kontak yang dipantau, proses retensi dan penghapusan data, "
+    "serta peninjauan hukum harus diselesaikan sebelum peluncuran publik."
+)
+
+NOTICE_SUMMARIES_ID = {
+    "terms": (
+        "**Ringkasan singkat**\n\n"
+        "- Vocogni adalah prototipe pembelajaran, bukan asesmen sekolah resmi.\n"
+        "- Periksa jawaban penting dengan guru atau materi pelajaran Anda.\n"
+        "- Ketentuan dan detail kontak masih dalam proses penyelesaian.\n"
+        "- Jangan menganggap draf ini sebagai izin final atau bukti kepatuhan hukum."
+    ),
+    "privacy": (
+        "**Ringkasan singkat**\n\n"
+        "- Vocogni menyimpan kemajuan belajar dan informasi yang Anda pilih untuk dimasukkan.\n"
+        "- Bimbingan AI opsional mengirimkan pesan Anda saat ini hanya setelah operator mengaktifkan fitur dan Anda menyetujuinya untuk sesi tersebut. Riwayat percakapan AI sebelumnya dan ringkasan pembelajaran tersimpan merupakan pilihan berbagi terpisah; keduanya nonaktif secara bawaan.\n"
+        "- Nama, email, catatan tersimpan, target, dan ID akun Anda tidak ditambahkan ke ringkasan konteks AI.\n"
+        "- Retensi penyedia, penggunaan data untuk pelatihan, dan lokasi data bergantung pada penyedia dan harus ditinjau.\n"
+        "- Penggunaan oleh anak belum disetujui sampai peninjauan dan perlindungan yang diwajibkan selesai."
+    ),
+    "ai_safety": (
+        "**Ringkasan singkat**\n\n"
+        "- Perintah Panduan Belajar lokal berfungsi tanpa AI generatif.\n"
+        "- Bimbingan AI terbuka bersifat opsional, nonaktif secara bawaan, dan memerlukan persetujuan khusus sesi.\n"
+        "- Pesan Anda saat ini dikirim hanya setelah operator mengaktifkan bimbingan AI eksternal dan Anda menyetujuinya untuk sesi tersebut. Hingga delapan pesan bimbingan AI sebelumnya dan ringkasan belajar tersimpan hanya disertakan jika pilihan berbagi terpisahnya diaktifkan.\n"
+        "- AI dapat melakukan kesalahan. Periksa jawaban penting dengan materi pelajaran tepercaya atau guru.\n"
+        "- Jangan masukkan kata sandi, detail kontak, lokasi presisi, atau informasi sensitif.\n"
+        "- Aplikasi tidak dipantau secara langsung; kontak keselamatan yang dipantau dan peninjauan keselamatan anak masih belum tersedia."
+    ),
+}
+
 NOTICE_SUMMARIES = {
     "terms": (
         "**Quick read**\n\n"
@@ -70,14 +103,17 @@ def load_notice(name: str) -> str:
 
 def render_legal_notices(st: Any, compact: bool = False) -> None:
     """Render collapsed notices for easy access from login and Settings."""
+    is_indonesian = current_language() == "id"
+    draft_notice = DRAFT_NOTICE_ID if is_indonesian else DRAFT_NOTICE
     if compact:
-        st.caption(DRAFT_NOTICE)
+        st.caption(draft_notice)
     else:
-        st.info(DRAFT_NOTICE)
+        st.info(draft_notice)
 
+    summaries = NOTICE_SUMMARIES_ID if is_indonesian else NOTICE_SUMMARIES
     for name in ("terms", "privacy", "ai_safety"):
         title, _path = NOTICE_FILES[name]
         with st.expander(title, expanded=False):
-            st.markdown(NOTICE_SUMMARIES[name])
+            st.markdown(summaries[name])
             st.markdown("---")
             st.markdown(load_notice(name))
