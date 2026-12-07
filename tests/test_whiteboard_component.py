@@ -121,9 +121,9 @@ class WhiteboardComponentTests(unittest.TestCase):
         self.assertIn('t("Page")', js)
         self.assertIn('t(originalMessage)', js)
         # Language changes affect labels only; the board payload/save protocol stays the same.
-        self.assertIn("board_id:", js)
-        self.assertIn("event_id:", js)
-        self.assertIn("pendingRev:", js)
+        self.assertIn("pendingRev", js)
+        self.assertIn("ack_event_id", js)
+        self.assertIn("window.parent.postMessage", js)
 
 
 if __name__ == "__main__":
