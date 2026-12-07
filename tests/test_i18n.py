@@ -39,6 +39,10 @@ class LocalizationTests(unittest.TestCase):
         self.assertEqual(settings_model.safe_value("language", "unsupported"),
                          "English")
 
+    def test_word_boundaries_prevent_partial_word_rewrites(self):
+        self.assertEqual(i18n.translate_text("small", "id"), "small")
+        self.assertEqual(i18n.translate_text("alloy", "id"), "alloy")
+
     def test_legacy_settings_without_language_keep_english_default(self):
         legacy = {"appearance": "Light", "text_size": "Medium"}
         self.assertEqual(legacy.get("language", settings_model.DEFAULT_SETTINGS["language"]),
