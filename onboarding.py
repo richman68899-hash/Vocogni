@@ -151,8 +151,7 @@ def get_tutorial_step(value: Any) -> dict[str, str]:
 
 def _set_tutorial_step(value: int) -> None:
     """Streamlit callback: move the guide and the underlying page together."""
-    import streamlit as st
-
+    from i18n import st
     index = normalize_step_index(value)
     st.session_state["tutorial_step"] = index
     st.session_state["nav"] = TUTORIAL_STEPS[index]["route"]
@@ -160,7 +159,7 @@ def _set_tutorial_step(value: int) -> None:
 
 def start_tutorial() -> None:
     """Streamlit callback: restart the guide without touching learning progress."""
-    import streamlit as st
+    from i18n import st
     import state
 
     settings = st.session_state.get("settings")
@@ -176,7 +175,7 @@ def start_tutorial() -> None:
 
 def _complete_tutorial() -> None:
     """Streamlit callback: save completion through the existing autosave flow."""
-    import streamlit as st
+    from i18n import st
     import state
 
     settings = st.session_state.get("settings")
