@@ -39,8 +39,7 @@ from __future__ import annotations
 from datetime import datetime, timezone
 from uuid import uuid4
 
-import streamlit as st
-
+from i18n import st
 import data
 import diagnostics
 import chemistry_grading
