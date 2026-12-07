@@ -31,11 +31,14 @@ _TRANSLATION_PATTERN = re.compile(
 def current_language() -> str:
     """Return the saved display language without changing legacy records."""
     try:
-        settings = _streamlit.session_state.get("settings", {})
+        session_state = _streamlit.session_state
+        settings = session_state.get("settings")
         if isinstance(settings, Mapping):
             selected = str(settings.get("language", DEFAULT_LANGUAGE)).strip().casefold()
-            if selected in {"bahasa indonesia", "indonesian", "id", "id-id"}:
-                return "id"
+            return "id" if selected in {"bahasa indonesia", "indonesian", "id", "id-id"} else "en"
+        preauth = str(session_state.get("_preauth_language", DEFAULT_LANGUAGE)).strip().casefold()
+        if preauth in {"bahasa indonesia", "indonesian", "id", "id-id"}:
+            return "id"
     except Exception:
         pass
     return "en"
