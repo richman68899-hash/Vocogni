@@ -4,6 +4,8 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
+from i18n import current_language
+
 
 _ROOT = Path(__file__).resolve().parent
 NOTICE_FILES = {
@@ -51,6 +53,15 @@ def load_notice(name: str) -> str:
     if name not in NOTICE_FILES:
         raise KeyError(f"Unknown legal notice: {name}")
     _title, path = NOTICE_FILES[name]
+    if current_language() == "id":
+        translated_paths = {
+            "terms": _ROOT / "docs" / "legal" / "id" / "terms-of-service.md",
+            "privacy": _ROOT / "docs" / "legal" / "id" / "PRIVACY_POLICY.md",
+            "ai_safety": _ROOT / "docs" / "legal" / "id" / "ai-use-and-safety.md",
+        }
+        translated_path = translated_paths.get(name)
+        if translated_path is not None and translated_path.is_file():
+            path = translated_path
     try:
         return path.read_text(encoding="utf-8")
     except OSError as exc:
