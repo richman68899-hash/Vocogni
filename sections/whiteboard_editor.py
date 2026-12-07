@@ -8,7 +8,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
-import streamlit as st
+from i18n import st
 import streamlit.components.v1 as components
 
 import state
