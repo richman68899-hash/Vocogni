@@ -2,8 +2,7 @@
 
 import html
 
-import streamlit as st
-
+from i18n import st
 import data
 import logic
 import coach
