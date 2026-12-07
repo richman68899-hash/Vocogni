@@ -2,8 +2,7 @@
 
 from __future__ import annotations
 
-import streamlit as st
-
+from i18n import st
 import data
 import learning_maintenance
 import state
