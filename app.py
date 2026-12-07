@@ -46,8 +46,29 @@ SECTION_RENDERERS = {
 }
 
 
+
+
+def _render_preauth_language_control() -> None:
+    """Allow visitors to choose a temporary language before signing in."""
+    options = ["English", "Bahasa Indonesia"]
+    current = st.session_state.get("_preauth_language", "English")
+    try:
+        index = options.index(current)
+    except ValueError:
+        index = 0
+    selected = st.selectbox(
+        "Display language",
+        options,
+        index=index,
+        key="preauth_language_selector",
+        help="This temporary choice applies before sign-in. Your saved account language takes over after sign-in.",
+    )
+    st.session_state["_preauth_language"] = selected
+
+
 def _render_login() -> None:
     """Render the authentication entry screen."""
+    _render_preauth_language_control()
     _left, hero, _right = st.columns([1, 2, 1], gap="small")
     with hero:
         st.markdown(
@@ -494,6 +515,8 @@ def main() -> None:
             authenticated_subject=authenticated_subject,
         )
         if block_reason:
+            if not is_logged_in:
+                _render_preauth_language_control()
             st.title("Vocogni is not open to learners yet")
             st.warning(block_reason)
             st.caption(
