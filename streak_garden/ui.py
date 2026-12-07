@@ -5,8 +5,7 @@ import base64
 from datetime import datetime
 from pathlib import Path
 
-import streamlit as st
-
+from i18n import st
 import learning_maintenance
 import milestones as milestone_logic
 import state
