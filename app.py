@@ -216,6 +216,53 @@ def _load_persistent_state_safely() -> bool:
     return True
 
 
+def _mobile_dev_preview_enabled() -> bool:
+    """Return whether the operator explicitly enabled private LAN preview."""
+    return os.environ.get("VOCogni_MOBILE_DEV_PREVIEW", "").strip().casefold() in {
+        "1", "true", "yes", "on"
+    }
+
+
+def _mobile_dev_access_token() -> str:
+    """Read the LAN-preview token from server-side Streamlit secrets."""
+    try:
+        token = str(st.secrets["mobile_dev"]["access_token"]).strip()
+    except Exception:
+        return ""
+    return token if len(token) >= 32 else ""
+
+
+def _require_mobile_dev_access() -> None:
+    """Require a server-side token before rendering the LAN developer workspace."""
+    import hmac
+
+    expected_token = _mobile_dev_access_token()
+    if not expected_token:
+        st.error(
+            "Mobile developer preview is not configured safely. "
+            "Add a token of at least 32 characters to "
+            ".streamlit/secrets.toml under [mobile_dev]."
+        )
+        st.stop()
+
+    if st.session_state.get("_mobile_dev_access_granted") is True:
+        return
+
+    st.title("Vocogni Mobile Developer Preview")
+    st.caption("Enter the private access code configured by the operator.")
+    with st.form("vocogni_mobile_dev_access"):
+        supplied_token = st.text_input("Access code", type="password")
+        submitted = st.form_submit_button("Unlock developer preview")
+
+    if submitted:
+        if hmac.compare_digest(supplied_token, expected_token):
+            st.session_state["_mobile_dev_access_granted"] = True
+            st.rerun()
+        else:
+            st.error("Incorrect access code.")
+    st.stop()
+
+
 def _request_uses_loopback_host() -> bool:
     """Allow the local developer entry point only through a loopback URL."""
     try:
@@ -409,13 +456,15 @@ def main() -> None:
     local_developer_mode = persistence.local_developer_mode_enabled()
     if local_developer_mode:
         # The dedicated dev_app.py entry point sets this process-local flag.
-        # Refuse it when requests arrive through a non-loopback host.
+        # LAN access is opt-in and requires a server-side access token.
         if not _request_uses_loopback_host():
-            st.error(
-                "Local Developer Mode is available only at http://localhost "
-                "or http://127.0.0.1. Start it with the documented loopback command."
-            )
-            st.stop()
+            if not _mobile_dev_preview_enabled():
+                st.error(
+                    "Remote access to Local Developer Mode is disabled. "
+                    "Enable the protected mobile preview explicitly to use LAN access."
+                )
+                st.stop()
+            _require_mobile_dev_access()
         is_logged_in = True
     else:
         # Fail closed for learner-facing access until the operator has completed

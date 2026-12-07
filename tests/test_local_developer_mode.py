@@ -13,6 +13,43 @@ import app
 from developer_mode import build_synthetic_learner_state
 
 
+class MobileDeveloperPreviewAccessTests(unittest.TestCase):
+    def test_mobile_preview_is_disabled_by_default(self):
+        with patch.dict(os.environ, {}, clear=True):
+            self.assertFalse(app._mobile_dev_preview_enabled())
+
+    def test_mobile_preview_requires_explicit_true_value(self):
+        for value in ("1", "true", "YES", "on"):
+            with self.subTest(value=value), patch.dict(
+                os.environ, {"VOCogni_MOBILE_DEV_PREVIEW": value}, clear=True
+            ):
+                self.assertTrue(app._mobile_dev_preview_enabled())
+
+        for value in ("", "false", "0", "enabled"):
+            with self.subTest(value=value), patch.dict(
+                os.environ, {"VOCogni_MOBILE_DEV_PREVIEW": value}, clear=True
+            ):
+                self.assertFalse(app._mobile_dev_preview_enabled())
+
+    def test_mobile_access_token_must_be_at_least_32_characters(self):
+        class FakeSecrets:
+            def __getitem__(self, key):
+                return {"access_token": "short"} if key == "mobile_dev" else {}
+
+        with patch.object(app.st, "secrets", FakeSecrets()):
+            self.assertEqual(app._mobile_dev_access_token(), "")
+
+    def test_mobile_access_token_is_read_from_server_secrets(self):
+        expected = "x" * 40
+
+        class FakeSecrets:
+            def __getitem__(self, key):
+                return {"access_token": expected} if key == "mobile_dev" else {}
+
+        with patch.object(app.st, "secrets", FakeSecrets()):
+            self.assertEqual(app._mobile_dev_access_token(), expected)
+
+
 class LocalDeveloperPersistenceTests(unittest.TestCase):
     def test_app_binds_the_persistence_module_used_by_main(self):
         self.assertIs(app.persistence, persistence)
