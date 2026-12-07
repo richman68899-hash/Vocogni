@@ -232,8 +232,19 @@ def render() -> None:
     st.divider()
 
     if active_section == "General":
-        # Quick setups are just shortcuts over existing controls. Learners can
-        # change any individual setting afterwards.
+        with st.container(border=True):
+            st.subheader("Language")
+            st.caption("Choose the language used for Vocogni's interface. Your choice is saved to your learner settings.")
+            st.selectbox(
+                "Display language",
+                SETTING_OPTIONS["language"],
+                key=SETTING_WIDGET_KEYS["language"],
+                on_change=_persist_setting_widget,
+                args=("language",),
+                help="Language changes apply immediately.",
+            )
+
+        # Quick setups are just shortcuts over existing controls. Learners can        # change any individual setting afterwards.
         with st.container(border=True):
             st.subheader("Quick setups")
             st.caption("Start with a preset, then fine-tune individual preferences.")
