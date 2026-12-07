@@ -1,5 +1,6 @@
 """Tests for stable, presentation-only English / Indonesian localization."""
 import unittest
+from unittest.mock import patch
 
 import i18n
 import settings_model
@@ -47,6 +48,41 @@ class LocalizationTests(unittest.TestCase):
         legacy = {"appearance": "Light", "text_size": "Medium"}
         self.assertEqual(legacy.get("language", settings_model.DEFAULT_SETTINGS["language"]),
                          "English")
+
+
+    def test_course_catalogue_is_loaded_without_mutating_math_content(self):
+        source = "A fraction represents an amount relative to one whole (or a group treated as the whole)."
+        self.assertEqual(
+            i18n.translate_text(source, "Bahasa Indonesia"),
+            "Pecahan menyatakan suatu jumlah dibandingkan dengan satu keseluruhan (atau kelompok yang dianggap sebagai keseluruhan).",
+        )
+        self.assertEqual(
+            i18n.translate_text("Chemical Formulae and Equations", "Bahasa Indonesia"),
+            "Rumus Kimia dan Persamaan Reaksi",
+        )
+
+    def test_choice_labels_are_translated_but_returned_option_values_are_unchanged(self):
+        class FakeStreamlit:
+            def selectbox(self, label, options, **kwargs):
+                self.label = label
+                self.options = options
+                formatter = kwargs.get("format_func", str)
+                self.visible_options = [formatter(value) for value in options]
+                return options[1]
+
+        fake = FakeStreamlit()
+        with patch("i18n.current_language", return_value="id"):
+            wrapped = i18n._LocalizedStreamlit(fake)
+            selected = wrapped.selectbox(
+                "Language",
+                ["English", "Bahasa Indonesia"],
+                key="internal-language-key",
+            )
+
+        self.assertEqual(fake.label, "Bahasa")
+        self.assertEqual(fake.options, ["English", "Bahasa Indonesia"])
+        self.assertEqual(fake.visible_options, ["Bahasa Inggris", "Bahasa Indonesia"])
+        self.assertEqual(selected, "Bahasa Indonesia")
 
 
 if __name__ == "__main__":
