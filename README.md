@@ -180,9 +180,63 @@ pip install -r requirements.txt
 python -m streamlit run dev_app.py --server.address 127.0.0.1 --server.port 8501
 ```
 
-Open `http://localhost:8501`. The developer entry point refuses requests whose
-Host header is not `localhost`, `127.0.0.1`, or `::1`; bind Streamlit to
-`127.0.0.1` as shown above. Do not deploy `dev_app.py` to a hosted service.
+Open `http://localhost:8501`. By default, the developer entry point refuses
+requests whose Host header is not `localhost`, `127.0.0.1`, or `::1`.
+Do not deploy `dev_app.py` to a hosted service.
+
+#### Optional protected mobile preview (private LAN only)
+
+This mode lets a phone on the same trusted private Wi-Fi network access the
+developer workspace. It is disabled by default and is not an internet deployment.
+
+1. Keep the computer and phone on the same trusted private Wi-Fi network.
+2. Create a strong random token (at least 32 characters), for example:
+   `python -c "import secrets; print(secrets.token_urlsafe(32))"`
+3. Put it in the ignored local file `.streamlit/secrets.toml`:
+
+   ```toml
+   [mobile_dev]
+   access_token = "PASTE_A_RANDOM_TOKEN_HERE"
+   ```
+
+4. Add your computer's LAN IP address to Streamlit's `server.allowedHosts`
+   setting in your local `.streamlit/config.toml`, while retaining the
+   existing theme and browser settings. For example:
+
+   ```toml
+   [server]
+   enableCORS = true
+   enableXsrfProtection = true
+   allowedHosts = ["localhost", "127.0.0.1", "::1", "192.168.1.42"]
+   ```
+
+   Replace `192.168.1.42` with the computer's actual private Wi-Fi IP.
+   Do not commit a machine-specific LAN address or secrets file.
+
+5. Enable the preview only in the terminal session used to start Streamlit:
+
+   Windows PowerShell:
+   ```powershell
+   $env:VOCogni_MOBILE_DEV_PREVIEW = "true"
+   python -m streamlit run dev_app.py --server.address 0.0.0.0 --server.port 8501
+   ```
+
+   macOS/Linux:
+   ```bash
+   export VOCogni_MOBILE_DEV_PREVIEW=true
+   python -m streamlit run dev_app.py --server.address 0.0.0.0 --server.port 8501
+   ```
+
+6. On the phone, open `http://COMPUTER_LAN_IP:8501` and enter the token.
+7. Allow inbound TCP port 8501 only on the computer's private network profile
+   and local subnet. Do not create router port forwarding, expose the port to
+   the internet, disable CORS/XSRF, or use public Wi-Fi.
+
+The access token is checked server-side and is never placed in the URL. The
+mobile-preview flag is off by default; without it, non-loopback requests remain
+blocked. Stop the server and unset the environment variable when finished.
+Use synthetic data only. This preview is a developer convenience, not a
+production security boundary or approval to process real learner data.
 
 Local Developer Mode never calls Auth0 or Supabase. It stores the complete
 learner-state bundle in the ignored file
