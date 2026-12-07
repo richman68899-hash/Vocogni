@@ -51,7 +51,7 @@
   function updatePageLabel() {
     const count = currentPageIndex()+1;
     $("#page-label").textContent = count + " / " + state.board.pages.length;
-    $("#page-label").setAttribute("aria-label", "Page " + count + " of " + state.board.pages.length);
+    $("#page-label").setAttribute("aria-label", t("Page") + " " + count + " " + (state.language === "id" ? "dari" : "of") + " " + state.board.pages.length);
   }
   function setZoom(value) {
     state.zoom = Math.max(50, Math.min(150, value));
