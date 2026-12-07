@@ -1,4 +1,6 @@
-# Vocogni — Learning Prototype
+# Vocogni
+
+**Bahasa Indonesia:** [Baca README dalam Bahasa Indonesia](README.id.md) · **Interface language:** Choose English or Bahasa Indonesia before sign-in or in Settings → General. — Learning Prototype
 
 Vocogni is an applied-learning prototype built around the loop:
 
