@@ -7,6 +7,8 @@ import re
 
 DEFAULT_SETTINGS: dict[str, Any] = {
     "appearance": "Light",
+    # Display language is a presentation preference; internal values remain English.
+    "language": "English",
     "text_size": "Medium",
     "animations": True,
     "sound": False,
@@ -61,6 +63,7 @@ AI_PREFERENCE_DEFAULTS = {
 }
 
 SETTING_WIDGET_KEYS = {
+    "language": "settings_language",
     "appearance": "settings_appearance",
     "text_size": "settings_text_size",
     "feedback_timing": "settings_feedback_timing",
@@ -79,6 +82,7 @@ SETTING_WIDGET_KEYS = {
 }
 
 SETTING_OPTIONS = {
+    "language": ["English", "Bahasa Indonesia"],
     "appearance": ["Light", "Dark"],
     "text_size": ["Small", "Medium", "Large"],
     "feedback_timing": ["Immediate", "After submission"],
