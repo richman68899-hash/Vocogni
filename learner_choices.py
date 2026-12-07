@@ -67,7 +67,7 @@ def _persist_choice(choice_key: str) -> None:
     if choice_key not in CHOICE_WIDGET_KEYS:
         return
 
-    import streamlit as st
+    from i18n import st
     import state
 
     settings = st.session_state.get("settings")
@@ -87,7 +87,7 @@ def _persist_choice(choice_key: str) -> None:
 
 def _complete_first_run_choices(skip_optional: bool = False) -> None:
     """Record that the preference screen was reviewed; never create consent."""
-    import streamlit as st
+    from i18n import st
     import state
 
     settings = st.session_state.get("settings")
