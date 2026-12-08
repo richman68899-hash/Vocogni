@@ -61,6 +61,27 @@ class LocalizationTests(unittest.TestCase):
             "Rumus Kimia dan Persamaan Reaksi",
         )
 
+
+    def test_expanded_interface_catalogue_is_loaded(self):
+        self.assertEqual(
+            i18n.translate_text("Review your practice, spot recurring mistakes, and choose a useful next step.", "id"),
+            "Tinjau latihan Anda, kenali kesalahan yang sering berulang, lalu tentukan langkah belajar berikutnya.",
+        )
+        self.assertEqual(
+            i18n.translate_text("Learning Rhythm", "id"),
+            "Ritme Belajar",
+        )
+
+    def test_interface_catalogue_is_valid_and_nonempty(self):
+        from pathlib import Path
+        import json
+
+        catalogue = json.loads(
+            (Path(i18n.__file__).resolve().parent / "interface_locales" / "id.json").read_text(encoding="utf-8")
+        )
+        self.assertGreaterEqual(len(catalogue), 300)
+        self.assertTrue(all(isinstance(k, str) and isinstance(v, str) and v for k, v in catalogue.items()))
+
     def test_choice_labels_are_translated_but_returned_option_values_are_unchanged(self):
         class FakeStreamlit:
             def selectbox(self, label, options, **kwargs):
