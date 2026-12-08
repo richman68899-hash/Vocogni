@@ -1,5 +1,8 @@
 # Vocogni — Prototipe Pembelajaran
 
+**Dokumen untuk pengacara:** [Laporan Ruang Lingkup Peninjauan Hukum (Bahasa Indonesia)](docs/legal/id/laporan-ruang-lingkup-peninjauan-hukum.md) · [English companion report](docs/legal/en/lawyer-legal-review-scoping-report.md)
+
+
 Vocogni adalah prototipe pembelajaran terapan yang dibangun berdasarkan siklus:
 
 **Diagnosis → Pahami → Latihan → Terapkan / Transfer → Ukur → Perbarui**
