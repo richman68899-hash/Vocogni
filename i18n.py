@@ -21,6 +21,18 @@ _ID.update(json.loads("{\"**Prototype preview only.** Vocogni is not open to gen
 
 _ID.update(json.loads("{\"Terms of Use (prototype draft)\":\"Ketentuan Penggunaan (draf prototipe)\",\"Privacy Policy (prototype draft)\":\"Kebijakan Privasi (draf prototipe)\",\"AI Use and Safety Notes\":\"Catatan Penggunaan AI dan Keamanan\",\"Prototype draft only. These notices are not final public legal terms: the operator identity, monitored contact details, data-retention and deletion processes, and legal review must be completed before public launch.\":\"Hanya draf prototipe. Pemberitahuan ini belum merupakan ketentuan hukum final untuk publik: identitas operator, detail kontak yang dipantau, proses retensi dan penghapusan data, serta peninjauan hukum harus diselesaikan sebelum peluncuran publik.\",\"Open Terms of Use\":\"Buka Ketentuan Penggunaan\",\"Open Privacy Policy\":\"Buka Kebijakan Privasi\",\"Open AI Use and Safety Notes\":\"Buka Catatan Penggunaan AI dan Keamanan\",\"Privacy Policy\":\"Kebijakan Privasi\",\"Terms of Use\":\"Ketentuan Penggunaan\",\"Terms of Service\":\"Ketentuan Layanan\",\"Terms & Conditions\":\"Syarat dan Ketentuan\",\"Help\":\"Bantuan\",\"Need help?\":\"Perlu bantuan?\",\"Account and sign-in options\":\"Opsi akun dan masuk\",\"Privacy notices and AI safety\":\"Pemberitahuan privasi dan keamanan AI\",\"Theme, typography and colours\":\"Tema, tipografi, dan warna\",\"Feedback and hint preferences\":\"Preferensi umpan balik dan petunjuk\",\"Motion and answer sounds\":\"Animasi dan suara jawaban\",\"Text and spacing\":\"Teks dan jarak\",\"Notification preferences\":\"Preferensi notifikasi\",\"Community links and social channels\":\"Tautan komunitas dan kanal media sosial\",\"AI learning support and provider preferences\":\"Dukungan belajar AI dan preferensi penyedia\",\"Plans and premium features\":\"Paket dan fitur premium\",\"About Vocogni and other options\":\"Tentang Vocogni dan opsi lainnya\",\"Quick setups and guided tour\":\"Pengaturan cepat dan panduan\",\"Personalize\":\"Personalisasi\",\"Account & privacy\":\"Akun dan privasi\",\"More\":\"Lainnya\",\"Focused study\":\"Belajar fokus\",\"Reading comfort\":\"Kenyamanan membaca\",\"Gentle practice\":\"Latihan bertahap\",\"Apply setup\":\"Terapkan pengaturan\",\"Language changes apply immediately.\":\"Perubahan bahasa langsung diterapkan.\"}"))
 
+# Shared interface copy is loaded separately to keep the translation catalogue
+# readable and maintainable. Exact source strings are preserved for grading and
+# application logic; only text shown to users is translated.
+try:
+    _INTERFACE_TRANSLATIONS = json.loads(
+        (Path(__file__).resolve().parent / "interface_locales" / "id.json").read_text(encoding="utf-8")
+    )
+    if isinstance(_INTERFACE_TRANSLATIONS, dict):
+        _ID.update(_INTERFACE_TRANSLATIONS)
+except (OSError, ValueError):
+    _INTERFACE_TRANSLATIONS = {}
+
 # Course copy is kept separately from interface labels so translations can be
 # expanded without touching grading data or the original English course source.
 try:
