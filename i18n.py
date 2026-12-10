@@ -197,6 +197,9 @@ class _LocalizedStreamlit:
     def __setattr__(self, name: str, value: Any) -> None:
         setattr(self._target, name, value)
 
+    def __delattr__(self, name: str) -> None:
+        delattr(self._target, name)
+
 
 # UI modules import the shared proxy as "st". Domain/data modules should not use it.
 st = _LocalizedStreamlit(_streamlit)
