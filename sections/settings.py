@@ -285,7 +285,7 @@ def render() -> None:
         # half-width column. Group the controls by what they change.
         with st.container(border=True):
             st.subheader("Appearance")
-            st.caption("Personalize the typeface, colour mood, and shape of your workspace.")
+            st.caption("Personalize the typeface, color mood, and shape of your workspace.")
             theme_col, style_col, accent_col = st.columns([1, 1, 1.05], gap="large")
 
             with theme_col:
@@ -334,19 +334,19 @@ def render() -> None:
 
             with accent_col:
                 st.toggle(
-                    "Use a custom accent colour",
+                    "Use a custom accent color",
                     key=SETTING_WIDGET_KEYS["use_custom_accent"],
                     on_change=_persist_setting_widget,
                     args=("use_custom_accent",),
                     help="Customize buttons, links, progress indicators, and active navigation.",
                 )
                 st.color_picker(
-                    "Accent colour",
+                    "Accent color",
                     key=SETTING_WIDGET_KEYS["custom_accent_color"],
                     on_change=_persist_setting_widget,
                     args=("custom_accent_color",),
                     disabled=not st.session_state[SETTING_WIDGET_KEYS["use_custom_accent"]],
-                    help="Low-contrast colours are adjusted automatically to keep controls readable.",
+                    help="Low-contrast colors are adjusted automatically to keep controls readable.",
                 )
 
             st.caption("Your choices apply across Vocogni and save automatically.")
@@ -483,7 +483,7 @@ def render() -> None:
                     args=("high_readability",),
                     help="Increases line spacing to make longer text blocks easier to track.",
                 )
-                st.caption("These options change display and motion only, not lesson content. Typography, colour, and card shape are controlled above.")
+                st.caption("These options change display and motion only, not lesson content. Typography, color, and card shape are controlled above.")
 
 
 

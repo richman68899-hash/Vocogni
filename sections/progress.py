@@ -173,6 +173,7 @@ def _stat_block(label, value):
 
 
 def _render_overview(progress):
+    st.caption("A snapshot of courses, completed lessons, practice attempts, and recorded results.")
     st.caption("Start with the key learning measures. Open additional details when you need them.")
     stats = logic.overall_stats(progress)
     attempted = max(0, int(stats.get("questions_attempted", 0) or 0))

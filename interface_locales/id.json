@@ -29,7 +29,7 @@
   "Review your practice, spot recurring mistakes, and choose a useful next step.": "Tinjau latihan Anda, kenali kesalahan yang sering berulang, lalu tentukan langkah belajar berikutnya.",
   "Your learning progress will appear here": "Kemajuan belajar Anda akan ditampilkan di sini",
   "You haven't recorded any course activity yet. Start a mathematics course to begin tracking your progress.": "Belum ada aktivitas belajar yang tercatat. Mulailah mata pelajaran matematika untuk melihat perkembangan belajar Anda.",
-  "A snapshot of courses, completed lessons, practice attempts, and recorded results.": "Ringkasan mata pelajaran, pelajaran yang telah diselesaikan, percobaan latihan, dan hasil yang tercatat.",
+  "A snapshot of courses, completed lessons, practice attempts, and recorded results.": "Ringkasan mata pelajaran, pelajaran yang diselesaikan, percobaan latihan, dan hasil yang tercatat.",
   "Entry diagnostics and practice are reported separately. Score changes are descriptive only; they do not establish learning gain.": "Asesmen awal dan hasil latihan ditampilkan secara terpisah. Perubahan skor hanya menggambarkan hasil yang tercatat dan belum membuktikan peningkatan kemampuan belajar.",
   "Choose a course to review lesson progress, answer accuracy, and recurring mistakes.": "Pilih mata pelajaran untuk meninjau kemajuan setiap pelajaran, ketepatan jawaban, dan kesalahan yang sering berulang.",
   "Select a topic": "Pilih topik",
@@ -382,5 +382,6 @@
   "When on, the Progress page uses recorded practice, diagnostics, and teaching-support history to show Learning Intelligence recommendations, skill trends, and an intervention timeline. When off, that personalized recommendation panel is hidden. Basic account saving, course feedback, and ordinary progress records still work.": "Saat diaktifkan, halaman Kemajuan menggunakan catatan latihan, asesmen awal, dan dukungan pembelajaran untuk menampilkan rekomendasi, tren keterampilan, serta riwayat intervensi. Saat dinonaktifkan, panel rekomendasi tersebut disembunyikan. Penyimpanan akun, umpan balik mata pelajaran, dan catatan kemajuan biasa tetap berfungsi.",
   "Showing": "Menampilkan",
   "out of": "dari",
-  "Personalized Progress recommendations are off. Your ordinary course progress remains available.": "Rekomendasi personal pada halaman Kemajuan sedang dinonaktifkan. Ringkasan kemajuan mata pelajaran tetap tersedia."
+  "Personalized Progress recommendations are off. Your ordinary course progress remains available.": "Rekomendasi personal pada halaman Kemajuan sedang dinonaktifkan. Ringkasan kemajuan mata pelajaran tetap tersedia.",
+  "Accent color": "Warna aksen"
 }
