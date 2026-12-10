@@ -105,7 +105,7 @@ def _render_grid():
             target_id = coach["available_course_ids"][0]
             target = data.get_course(target_id)
             if st.button(
-                f"Practise in {target['title']}",
+                f"Practice in {target['title']}",
                 key=f"mistake_coach_open_{target_id}",
             ):
                 st.session_state.current_course = target_id
