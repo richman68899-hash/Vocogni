@@ -147,3 +147,11 @@ class VocogniAssistantTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class StudyGuideAmericanEnglishTests(unittest.TestCase):
+    def test_visible_study_guide_copy_uses_us_english(self):
+        source = (ROOT / "vocogni_assistant.py").read_text(encoding="utf-8")
+        self.assertIn('("Favorite subjects", "favorite_subjects")', source)
+        self.assertIn("Summarize profile", source)
+        self.assertNotIn("Summarise profile", source)

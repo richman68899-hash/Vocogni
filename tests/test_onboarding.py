@@ -47,3 +47,10 @@ class OnboardingTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class OnboardingAmericanEnglishTests(unittest.TestCase):
+    def test_user_facing_tour_copy_uses_summarize(self):
+        source = (ROOT / "onboarding.py").read_text(encoding="utf-8")
+        self.assertIn("summarize information already recorded", source)
+        self.assertNotIn("summarise information already recorded", source)

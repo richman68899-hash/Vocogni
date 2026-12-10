@@ -103,7 +103,7 @@ TUTORIAL_STEPS: tuple[dict[str, str], ...] = (
         "title": "Ask for help from the Learn area.",
         "body": (
             "The Vocogni Study Guide can help you navigate supported features and "
-            "summarise information already recorded in your learning data."
+            "summarize information already recorded in your learning data."
         ),
         "detail": (
             "Try requests such as “show my progress”, “list courses”, or “show my "

@@ -1089,7 +1089,7 @@ _SUMMARY_COPY = {
         "scoped": "Keep this next action within {course}: {step}",
         "adaptive_low": "Mastery adjustment: consolidate the underlying skill before increasing difficulty; the current accuracy is below 60%.",
         "adaptive_high": "Mastery adjustment: with at least five attempts and accuracy of 85% or higher, try a harder application while checking retention.",
-        "adaptive_mid": "Mastery adjustment: keep practising at the current level and collect more evidence before changing difficulty.",
+        "adaptive_mid": "Mastery adjustment: keep practicing at the current level and collect more evidence before changing difficulty.",
         "steady": "Progression: use a steady sequence of review, independent practice, and one application question; difficulty is not adjusted automatically.",
         "confidence": "Practice focus: choose one manageable skill, use short practice sets, and build consistency.",
         "standard": "Practice focus: use a balanced set of familiar questions and a few new applications.",

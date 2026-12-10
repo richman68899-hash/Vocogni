@@ -58,7 +58,7 @@ def _profile_summary(profile: dict[str, Any] | None) -> str:
         ("Age", "age"),
         ("Country", "country"),
         ("Learning goals", "learning_goals"),
-        ("Favourite subjects", "favorite_subjects"),
+        ("Favorite subjects", "favorite_subjects"),
         ("Subjects you feel strongest in", "strong_subjects"),
         ("Subjects you want to improve", "weak_subjects"),
         ("Interests", "interests"),
@@ -388,12 +388,12 @@ def answer_request(
     if _has_any(normalized, ("help", "what can you do", "commands", "supported requests", "how can you help")):
         return (
             "**What I can help with**\n\n"
-            "- Summarise your learning profile.\n"
+            "- Summarize your learning profile.\n"
             "- Show recent recorded mistakes (or aggregate mistake themes when timestamps aren't available).\n"
-            "- Summarise your progress and practice accuracy.\n"
+            "- Summarize your progress and practice accuracy.\n"
             "- Recommend a next learning step from recorded activity.\n"
             "- List courses in your library.\n"
-            "- Summarise your notes and learning milestones.\n"
+            "- Summarize your notes and learning milestones.\n"
             "- Show your learning settings.\n"
             "- Open Profile, Progress, Learn, Notes, or Settings.\n"
             "- Open Settings to read the Terms, Privacy Notice, and AI Use & Safety Notes.\n\n"
@@ -417,7 +417,7 @@ def answer_request(
 
     return (
         "The Study Guide does not support that request yet. Try **Help** or one of these requests: "
-        "**summarise my profile**, **show my latest mistakes**, **summarise my progress**, "
+        "**summarize my profile**, **show my latest mistakes**, **summarize my progress**, "
         "**recommend my next step**, or **list courses**.\n\n"
         "For explanations of a subject, open the related lesson and use its worked examples and practice feedback.",
         None,
@@ -538,13 +538,13 @@ def render_assistant(
             st.caption("These shortcuts stay available while you chat. Choose one any time, or write your own message below.")
             quick_col1, quick_col2 = st.columns(2, gap="small")
             with quick_col1:
-                if st.button("Summarise profile", key="vocogni_assistant_quick_profile", use_container_width=True):
-                    quick_request = "summarise my profile"
+                if st.button("Summarize profile", key="vocogni_assistant_quick_profile", use_container_width=True):
+                    quick_request = "summarize my profile"
                 if st.button("Latest mistakes", key="vocogni_assistant_quick_mistakes", use_container_width=True):
                     quick_request = "show my latest mistakes"
             with quick_col2:
                 if st.button("My progress", key="vocogni_assistant_quick_progress", use_container_width=True):
-                    quick_request = "summarise my progress"
+                    quick_request = "summarize my progress"
                 if st.button("Next step", key="vocogni_assistant_quick_next", use_container_width=True):
                     quick_request = "recommend my next step"
 
