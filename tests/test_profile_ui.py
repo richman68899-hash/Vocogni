@@ -26,19 +26,17 @@ class ProfileUiTests(unittest.TestCase):
         self.assertIn("state.mark_persistent_dirty()", source)
         self.assertIn("Remove profile picture", source)
 
-    def test_profile_header_has_shop_button_and_vocoins_balance(self):
+    def test_vocoins_balance_is_read_only_until_the_shop_is_available(self):
         source = (ROOT / "sections" / "profile.py").read_text(encoding="utf-8")
         state_source = (ROOT / "state.py").read_text(encoding="utf-8")
-        self.assertIn('key="profile_shop_button"', source)
-        self.assertIn("profile_shop_open", source)
         self.assertIn("Vocoins", source)
         self.assertIn('profile.get("vocoins", 0)', source)
         self.assertIn('"vocoins": 0', state_source)
         self.assertIn("max(0, int(raw_vocoins))", source)
-        self.assertIn("M7.2 7.1 12 17l4.8-9.9", source)
-        self.assertIn("justify-content: flex-end", source)
-        self.assertIn("width: max-content", source)
-        self.assertIn("width: 12px", source)
+        self.assertIn("role='group'", source)
+        self.assertIn("Rewards shop is not available in this preview yet.", source)
+        self.assertNotIn("profile_shop_button", source)
+        self.assertNotIn("profile_shop_open", source)
 
     def test_description_is_in_default_durable_profile_schema(self):
         source = (ROOT / "state.py").read_text(encoding="utf-8")
