@@ -12,8 +12,7 @@ import html
 import hashlib
 from typing import Any
 
-import streamlit as st
-
+from i18n import st
 import data
 from . import learning_rhythm
 import state

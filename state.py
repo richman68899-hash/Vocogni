@@ -70,8 +70,7 @@ from copy import deepcopy
 from datetime import datetime, timezone
 from typing import Any
 
-import streamlit as st
-
+from i18n import st
 import data
 import milestones as milestone_logic
 import whiteboard_data

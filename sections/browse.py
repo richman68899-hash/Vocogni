@@ -8,8 +8,7 @@ under a single sidebar nav slot rather than three separate ones.
 
 import html
 
-import streamlit as st
-
+from i18n import st
 import data
 import logic
 import course_catalog

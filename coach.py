@@ -4,8 +4,7 @@ from __future__ import annotations
 import random
 from datetime import datetime, timezone
 
-import streamlit as st
-
+from i18n import st
 import data
 import logic
 import learning_contracts

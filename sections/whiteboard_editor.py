@@ -8,7 +8,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
-import streamlit as st
+from i18n import current_language, st
 import streamlit.components.v1 as components
 
 import state
@@ -106,6 +106,7 @@ def render_editor(board: dict[str, Any]) -> None:
     result = whiteboard_canvas(
         board=board,
         page_id=page_id,
+        language=current_language(),
         ack_event_id=st.session_state.get("whiteboard_ack_event_id"),
         key=f"whiteboard_component_{board['id']}",
         default=None,

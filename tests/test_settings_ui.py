@@ -41,6 +41,7 @@ class SettingsPageTests(unittest.TestCase):
         self.assertEqual(
             set(settings_model.SETTING_WIDGET_KEYS),
             {
+                "language",
                 "appearance",
                 "text_size",
                 "feedback_timing",

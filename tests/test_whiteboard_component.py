@@ -107,5 +107,24 @@ class WhiteboardComponentTests(unittest.TestCase):
         self.assertIn("event_id", editor)
 
 
+    def test_indonesian_localization_is_passed_to_the_canvas_and_preserves_board_values(self):
+        html = (COMPONENT / "index.html").read_text(encoding="utf-8")
+        js = (COMPONENT / "whiteboard.js").read_text(encoding="utf-8")
+        editor = (ROOT / "sections" / "whiteboard_editor.py").read_text(encoding="utf-8")
+
+        self.assertIn("VOCOGNI_WHITEBOARD_TEXT_ID", html)
+        self.assertIn('"Select and move": "Pilih dan pindahkan"', html)
+        self.assertIn('"Page": "Halaman"', html)
+        self.assertIn('language=current_language(),', editor)
+        self.assertIn('state.language = args.language === "id" ? "id" : "en";', js)
+        self.assertIn("applyStaticLocalization();", js)
+        self.assertIn('t("Page")', js)
+        self.assertIn('t(originalMessage)', js)
+        # Language changes affect labels only; the board payload/save protocol stays the same.
+        self.assertIn("pendingRev", js)
+        self.assertIn("ack_event_id", js)
+        self.assertIn("window.parent.postMessage", js)
+
+
 if __name__ == "__main__":
     unittest.main()
