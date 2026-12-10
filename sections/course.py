@@ -586,6 +586,10 @@ def render_lesson_flow() -> None:
     """Render a predictable hub -> diagnostic -> pathway -> practice flow."""
     flow = st.session_state.lesson_flow
     if not isinstance(flow, dict):
+        current_course = st.session_state.get("current_course")
+        current_lesson = st.session_state.get("current_lesson")
+        if current_course and current_lesson:
+            state.clear_active_lesson_resume(current_course, current_lesson)
         st.session_state.current_lesson = None
         st.session_state.lesson_flow = None
         st.rerun()
@@ -595,6 +599,8 @@ def render_lesson_flow() -> None:
     course = data.get_course(course_id)
     lesson, _ = data.get_lesson(course_id, lesson_id)
     if course is None or lesson is None:
+        if course_id and lesson_id:
+            state.clear_active_lesson_resume(course_id, lesson_id)
         st.session_state.current_lesson = None
         st.session_state.lesson_flow = None
         st.rerun()
@@ -609,7 +615,9 @@ def render_lesson_flow() -> None:
     already_done = lesson_id in prog.get("completed_lessons", [])
 
     if st.button("← Back to course", key=f"back_to_course_{lesson_id}"):
-        state.flush_persistent_save()
+        if not state.clear_active_lesson_resume(course_id, lesson_id):
+            st.error("Your lesson is still open because its latest changes could not be saved. Retry saving before leaving.")
+            return
         st.session_state.current_lesson = None
         st.session_state.lesson_flow = None
         st.rerun()
@@ -994,6 +1002,9 @@ def _render_course_diagnostic_result(lesson, result) -> None:
         type="primary",
         key=f"diagnostic_result_continue_{lesson.get('id', 'course')}",
     ):
+        if not state.clear_active_lesson_resume(course_id, lesson.get("id")):
+            st.error("Your diagnostic is saved, but Vocogni could not save the navigation change yet.")
+            return
         st.session_state.current_lesson = None
         st.session_state.lesson_flow = None
         st.rerun()
@@ -1334,7 +1345,9 @@ def _render_attempt_complete(course, lesson, flow, diagnostic_result, attempts) 
         with back_col:
             if st.button("Course overview", use_container_width=True,
                          key=f"structured_back_{lesson['id']}"):
-                state.flush_persistent_save()
+                if not state.clear_active_lesson_resume(course_id, lesson["id"]):
+                    st.error("Your lesson is still open because its latest changes could not be saved. Retry saving before leaving.")
+                    return
                 st.session_state.current_lesson = None
                 st.session_state.lesson_flow = None
                 st.rerun()
@@ -1353,7 +1366,9 @@ def _render_attempt_complete(course, lesson, flow, diagnostic_result, attempts) 
         flow["active_questions"] = []
         st.rerun()
     if st.button("Back to course", key=f"attempt_back_{lesson['id']}"):
-        state.flush_persistent_save()
+        if not state.clear_active_lesson_resume(course_id, lesson["id"]):
+            st.error("Your lesson is still open because its latest changes could not be saved. Retry saving before leaving.")
+            return
         st.session_state.current_lesson = None
         st.session_state.lesson_flow = None
         st.rerun()
@@ -1418,6 +1433,10 @@ def _render_already_completed(
             use_container_width=True,
             key="completed_back_to_course",
         ):
+            course_id = st.session_state.get("current_course")
+            if course_id and not state.clear_active_lesson_resume(course_id, lesson.get("id")):
+                st.error("Your lesson is still open because its latest changes could not be saved. Retry saving before leaving.")
+                return
             st.session_state.current_lesson = None
             st.session_state.lesson_flow = None
             st.rerun()
@@ -2721,8 +2740,10 @@ def _render_complete(
             key="complete_back_to_course",
         ):
 
-            # Defensive flush before leaving the completed lesson.
-            state.flush_persistent_save()
+            # Clear the resume pointer and flush all pending progress before leaving.
+            if not state.clear_active_lesson_resume(course_id, lesson["id"]):
+                st.error("Your lesson is still open because its latest changes could not be saved. Retry saving before leaving.")
+                return
 
             st.session_state.current_lesson = None
             st.session_state.lesson_flow = None
