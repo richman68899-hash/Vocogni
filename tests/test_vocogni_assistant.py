@@ -1,8 +1,12 @@
 """Tests for the framework-free Vocogni Assistant request handler."""
 import unittest
+from pathlib import Path
 
 import data
 from vocogni_assistant import answer_request, _recent_mistakes, _ASSISTANT_CSS
+
+
+ROOT = Path(__file__).resolve().parents[1]
 
 
 class VocogniAssistantTests(unittest.TestCase):

@@ -1,5 +1,6 @@
 """Regression tests for the first-run guided tutorial."""
 import unittest
+from pathlib import Path
 
 from onboarding import (
     TUTORIAL_STEPS,
@@ -7,6 +8,9 @@ from onboarding import (
     is_tutorial_complete,
     normalize_step_index,
 )
+
+
+ROOT = Path(__file__).resolve().parents[1]
 
 
 class OnboardingTests(unittest.TestCase):
