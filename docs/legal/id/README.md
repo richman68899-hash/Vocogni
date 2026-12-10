@@ -4,11 +4,12 @@
 
 ## Mulai dari sini
 
-1. **[Laporan Ruang Lingkup Peninjauan Hukum untuk Pengacara](laporan-ruang-lingkup-peninjauan-hukum.md)** — dokumen utama. Menjelaskan produk tanpa meminta pengacara memeriksa kode, menyusun pertanyaan hukum, dan meminta pendapat tertulis serta keputusan go/no-go.
-2. **[English companion report](../en/lawyer-legal-review-scoping-report.md)** — terjemahan pendamping untuk catatan proyek. Versi Bahasa Indonesia ditujukan kepada pengacara.
-3. **[Kebijakan Privasi](PRIVACY_POLICY.md)** — draf pemberitahuan mengenai data, tujuan, vendor, retensi, hak, dan anak.
-4. **[Ketentuan Penggunaan](terms-of-service.md)** — draf hubungan layanan dan ketentuan penggunaan.
-5. **[Catatan Penggunaan AI dan Keamanan](ai-use-and-safety.md)** — perbedaan perintah lokal dan bimbingan AI eksternal.
+1. **[PORTAL PENGACARA — panduan akses dan walkthrough](PORTAL_PENGACARA.md)** — titik masuk utama untuk mengakses versi aplikasi berbahasa Indonesia dengan aman, memahami batas demo, dan mengikuti agenda walkthrough.
+2. **[Laporan Ruang Lingkup Peninjauan Hukum untuk Pengacara](laporan-ruang-lingkup-peninjauan-hukum.md)** — dokumen utama. Menjelaskan produk tanpa meminta pengacara memeriksa kode, menyusun pertanyaan hukum, dan meminta pendapat tertulis serta keputusan go/no-go.
+3. **[English companion report](../en/lawyer-legal-review-scoping-report.md)** — terjemahan pendamping untuk catatan proyek. Versi Bahasa Indonesia ditujukan kepada pengacara.
+4. **[Kebijakan Privasi](PRIVACY_POLICY.md)** — draf pemberitahuan mengenai data, tujuan, vendor, retensi, hak, dan anak.
+5. **[Ketentuan Penggunaan](terms-of-service.md)** — draf hubungan layanan dan ketentuan penggunaan.
+6. **[Catatan Penggunaan AI dan Keamanan](ai-use-and-safety.md)** — perbedaan perintah lokal dan bimbingan AI eksternal.
 
 ## Prosedur dan templat pendukung
 
@@ -26,7 +27,7 @@
 
 ## Petunjuk untuk pengacara
 
-- Mulailah dengan laporan utama; gunakan dokumen lain sebagai bahan pendukung, bukan sebagai kesimpulan hukum.
+- Mulailah dengan portal dan laporan utama; gunakan dokumen lain sebagai bahan pendukung, bukan sebagai kesimpulan hukum.
 - Tandai pasal yang perlu koreksi, penafsiran, atau konfirmasi terhadap naskah resmi.
 - Berikan pendapat tertulis untuk setiap pertanyaan dan sebutkan fakta tambahan yang diperlukan.
 - Tentukan apa yang harus diselesaikan oleh operator, pengembang, vendor, dan penelaah keamanan.
