@@ -131,6 +131,8 @@ def _default_course_progress() -> dict[str, Any]:
         "practice_attempts": {},
         "skill_confirmation_attempts": [],
         "lesson_screen_progress": {},
+        # Last lesson opened in this course, used to restore the workspace after refresh.
+        "active_lesson_id": None,
     }
 
 
@@ -250,9 +252,12 @@ def new_lesson_flow(
     """
     Return a fresh in-progress state for opening a lesson.
 
-    lesson_flow is deliberately session-only in v1.2.0.
+    The interactive flow remains session-only, but the active lesson pointer is
+    saved so a browser refresh can reopen the lesson and restore its durable
+    answer drafts/checkpoints.
     """
 
+    _set_active_lesson_resume(course_id, lesson_id)
     return {
         "course_id": course_id,
         "lesson_id": lesson_id,
@@ -263,6 +268,157 @@ def new_lesson_flow(
         "results": [],
     }
 
+
+
+def _set_active_lesson_resume(course_id: str, lesson_id: str) -> bool:
+    """Persist the single active lesson pointer without saving on every keystroke."""
+    progress = st.session_state.get("progress")
+    if not isinstance(progress, dict):
+        return False
+
+    changed = False
+    for saved_course_id, course_progress in progress.items():
+        if not isinstance(course_progress, dict):
+            continue
+        desired = lesson_id if saved_course_id == course_id else None
+        if course_progress.get("active_lesson_id") != desired:
+            course_progress["active_lesson_id"] = desired
+            changed = True
+
+    if course_id not in progress:
+        progress[course_id] = _default_course_progress()
+        progress[course_id]["active_lesson_id"] = lesson_id
+        changed = True
+
+    if not changed:
+        return True
+
+    mark_persistent_dirty()
+    if st.session_state.get("_persistent_state_loaded", False):
+        return flush_persistent_save()
+    return True
+
+
+def clear_active_lesson_resume(course_id: str, lesson_id: str | None = None) -> bool:
+    """Clear the active lesson pointer only after the change is safely persisted."""
+    progress = st.session_state.get("progress")
+    if not isinstance(progress, dict):
+        return True
+    course_progress = progress.get(course_id)
+    if not isinstance(course_progress, dict):
+        return True
+
+    active_id = course_progress.get("active_lesson_id")
+    if not active_id or (lesson_id is not None and active_id != lesson_id):
+        return True
+
+    course_progress["active_lesson_id"] = None
+    mark_persistent_dirty()
+    if st.session_state.get("_persistent_state_loaded", False):
+        return flush_persistent_save()
+    return True
+
+
+def restore_active_lesson_session() -> bool:
+    """Reopen the learner's last lesson and reconstruct the view from saved evidence."""
+    if st.session_state.get("current_lesson"):
+        return False
+
+    progress = st.session_state.get("progress")
+    if not isinstance(progress, dict):
+        return False
+
+    active = [
+        (course_id, course_progress.get("active_lesson_id"))
+        for course_id, course_progress in progress.items()
+        if isinstance(course_progress, dict)
+        and isinstance(course_progress.get("active_lesson_id"), str)
+        and course_progress.get("active_lesson_id").strip()
+    ]
+    if not active:
+        return False
+
+    # Only one active lesson should exist. Prefer the first valid pointer and
+    # clear malformed/stale duplicates to avoid reopening the wrong course.
+    for course_id, lesson_id in active:
+        course = data.get_course(course_id)
+        lesson, _ = data.get_lesson(course_id, lesson_id)
+        if course is None or lesson is None:
+            clear_active_lesson_resume(course_id, lesson_id)
+            continue
+
+        st.session_state.nav = "Browse"
+        st.session_state.current_course = course_id
+        st.session_state.current_lesson = lesson_id
+        flow = new_lesson_flow(course_id, lesson_id)
+
+        # Course-entry diagnostics have their own renderer and saved drafts.
+        import logic
+        if logic.course_diagnostic_lesson_id(course_id) == lesson_id:
+            flow["launch_mode"] = "course_diagnostic"
+        else:
+            course_progress = progress.get(course_id, {})
+            diagnostic_result = (
+                course_progress.get("diagnostics", {}).get(lesson_id)
+                if isinstance(course_progress, dict)
+                else None
+            )
+            is_structured = bool(
+                lesson.get("worked_example")
+                and (lesson.get("interactive_question") or lesson.get("practice_questions"))
+            )
+            if not is_structured:
+                drafts = (
+                    course_progress.get("lesson_drafts", {}).get(lesson_id, {})
+                    if isinstance(course_progress, dict)
+                    else {}
+                )
+                questions = (
+                    diagnostics.get_pathway_questions(lesson, diagnostic_result.get("selected_pathway", "level_1"))
+                    if diagnostic_result and lesson.get("diagnostic")
+                    else lesson.get("questions", [])
+                )
+                questions = [item for item in questions if isinstance(item, dict)]
+                draft_candidates = []
+                if isinstance(drafts, dict):
+                    for draft_key, draft in drafts.items():
+                        if not isinstance(draft_key, str) or draft_key.startswith("diagnostic:"):
+                            continue
+                        try:
+                            question_id, attempt_text = draft_key.rsplit(":", 1)
+                            attempt_number = int(attempt_text)
+                        except (ValueError, TypeError):
+                            continue
+                        question_index = next(
+                            (index for index, question in enumerate(questions)
+                             if str(question.get("id")) == question_id),
+                            None,
+                        )
+                        if question_index is not None and isinstance(draft, dict) and "value" in draft:
+                            draft_candidates.append((
+                                str(draft.get("updated_at") or ""),
+                                attempt_number,
+                                question_index,
+                            ))
+                if draft_candidates:
+                    _, attempt_number, question_index = max(draft_candidates)
+                    flow.update({
+                        "view": "practice",
+                        "stage": "question",
+                        "q_index": question_index,
+                        "active_questions": questions,
+                        "attempt_number": attempt_number,
+                        "selected_pathway": (
+                            diagnostic_result.get("selected_pathway", "level_1")
+                            if diagnostic_result else "standard"
+                        ),
+                    })
+                elif diagnostic_result is not None and lesson.get("diagnostic"):
+                    flow["view"] = "hub"
+        st.session_state.lesson_flow = flow
+        return True
+
+    return False
 
 def get_course_progress(
     course_id: str,
@@ -340,6 +496,9 @@ def _merge_progress(
             course_progress["skill_confirmation_attempts"] = []
         if not isinstance(course_progress.get("lesson_screen_progress"), dict):
             course_progress["lesson_screen_progress"] = {}
+        active_lesson_id = course_progress.get("active_lesson_id")
+        if not isinstance(active_lesson_id, str) or not active_lesson_id.strip():
+            course_progress["active_lesson_id"] = None
 
         progress[course_id] = course_progress
 
