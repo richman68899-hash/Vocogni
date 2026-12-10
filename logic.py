@@ -263,7 +263,7 @@ def mastery_receipt_for_course(progress, course_id):
 
     Status rules:
     - Needs review: practice performance is below 60%, the latest recorded
-      item is below 60%, an unpractised diagnostic flagged a gap, or only a
+      item is below 60%, an unpracticed diagnostic flagged a gap, or only a
       legacy aggregate mistake count is available.
     - Developing: practice evidence exists but the stronger threshold below
       has not been met.
@@ -596,7 +596,7 @@ def mastery_receipt_for_course(progress, course_id):
         elif status == "Not tested":
             if lead_lesson:
                 next_action = (
-                    f'Practise {record["skill"]} in "{lead_lesson}" so Vocogni can '
+                    f'Practice {record["skill"]} in "{lead_lesson}" so Vocogni can '
                     "collect question-level evidence."
                 )
             else:
@@ -1100,8 +1100,8 @@ _SUMMARY_COPY = {
         "hint_guided": "Hint strategy: work through what is known, what is required, and which relationship connects them.",
         "hint_example": "Hint strategy: study one worked example, then solve a similar question without looking.",
         "socratic": "Understanding check: which step feels least secure, and what makes it difficult?",
-        "direct": "Priority: review the weakest area, practise its next incomplete lesson, and check the result.",
-        "detailed": "How to use this report: treat accuracy as a snapshot of recorded attempts. Review the underlying method, practise it independently, and then test it with a different question.",
+        "direct": "Priority: review the weakest area, practice its next incomplete lesson, and check the result.",
+        "detailed": "How to use this report: treat accuracy as a snapshot of recorded attempts. Review the underlying method, practice it independently, and then test it with a different question.",
         "brief": "Keep the next session focused on one lesson and one review target.",
         "everyday": "Where useful, connect the next question to a familiar real-world situation.",
         "reasoning": "Reasoning check: explain why the chosen method fits the question before calculating.",
@@ -1117,7 +1117,7 @@ _SUMMARY_COPY = {
         "safety": "Learner-appropriate safeguards remain active regardless of the age-appropriateness preference.",
         "limits": "Local capability boundary: model selection, response-speed tiers, web research, and image/worksheet analysis are not active in this offline summary.",
         "course_breakdown": "Course-by-course recorded performance:",
-        "interpret": "Interpretation: accuracy describes the questions recorded so far. A small or uneven sample can change quickly, so use it to choose what to practise rather than as a final judgement.",
+        "interpret": "Interpretation: accuracy describes the questions recorded so far. A small or uneven sample can change quickly, so use it to choose what to practice rather than as a final judgement.",
         "settings": "Settings applied:",
         "teaching": "Teaching approach",
         "depth": "Explanation depth",

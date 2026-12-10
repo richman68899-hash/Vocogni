@@ -107,6 +107,7 @@ def render_editor(board: dict[str, Any]) -> None:
         board=board,
         page_id=page_id,
         language=current_language(),
+        appearance=st.session_state.get("settings", {}).get("appearance", "Light"),
         ack_event_id=st.session_state.get("whiteboard_ack_event_id"),
         key=f"whiteboard_component_{board['id']}",
         default=None,

@@ -110,9 +110,9 @@ def render():
         with st.container(border=True):
             st.subheader("Your learning progress will appear here")
             st.write(
-                "You haven't recorded any course activity yet. Start a mathematics "
-                "course to build your first progress record. Your dashboard will update "
-                "as you complete lessons and answer practice questions."
+                "You haven't recorded any course activity yet. Start a course to build "
+                "your first progress record. Your dashboard will update as you complete "
+                "lessons and answer practice questions."
             )
             if st.button(
                 "Explore courses",
@@ -145,7 +145,7 @@ def render():
     with _progress_section("lesson_diagnostics", "Lesson diagnostics"):
         _render_lesson_diagnostics(progress)
 
-    with _progress_section("ai_summary", "AI progress summary"):
+    with _progress_section("ai_summary", "Learning summary"):
         _render_ai_summary(profile, progress)
 
 
@@ -173,55 +173,79 @@ def _stat_block(label, value):
 
 
 def _render_overview(progress):
-    st.caption("A snapshot of courses, completed lessons, practice attempts, and recorded results.")
+    st.caption("Start with the key learning measures. Open additional details when you need them.")
     stats = logic.overall_stats(progress)
+    attempted = max(0, int(stats.get("questions_attempted", 0) or 0))
+    correct = max(0, int(stats.get("correct_answers", 0) or 0))
+    accuracy = f"{round(correct / attempted * 100)}%" if attempted else "—"
 
-    row1 = st.columns(3)
-    with row1[0]:
-        _stat_block("Courses attempted", stats["courses_attempted"])
-    with row1[1]:
-        _stat_block("Courses completed", stats["courses_completed"])
-    with row1[2]:
-        _stat_block("Lessons completed", stats["lessons_completed"])
-
-    row2 = st.columns(3)
-    with row2[0]:
-        _stat_block("Questions attempted", stats["questions_attempted"])
-    with row2[1]:
-        _stat_block("Correct answers", stats["correct_answers"])
-    with row2[2]:
-        _stat_block("Total mistakes", stats["total_mistakes"])
-
-    diagnostic_records = [
-        record
-        for course_progress in progress.values()
-        if isinstance(course_progress, dict)
-        for record in course_progress.get("diagnostics", {}).values()
-        if isinstance(record, dict)
-    ]
-    lesson_assessments = [
-        record
-        for course_progress in progress.values()
-        if isinstance(course_progress, dict)
-        for record in course_progress.get("lesson_assessments", {}).values()
-        if isinstance(record, dict)
-    ]
-    avg_baseline = (
-        round(sum(item.get("percent", 0) for item in diagnostic_records) / len(diagnostic_records))
-        if diagnostic_records else "—"
+    measures = (
+        ("Courses started", stats.get("courses_attempted", 0)),
+        ("Lessons completed", stats.get("lessons_completed", 0)),
+        ("Questions attempted", attempted),
+        ("Practice accuracy", accuracy),
     )
-    avg_post = (
-        round(sum(item.get("post_practice_percent", 0) for item in lesson_assessments) / len(lesson_assessments))
-        if lesson_assessments else "—"
-    )
-    row3 = st.columns(3)
-    with row3[0]:
-        _stat_block("Diagnostics completed", len(diagnostic_records))
-    with row3[1]:
-        _stat_block("Average baseline", f"{avg_baseline}%" if diagnostic_records else "—")
-    with row3[2]:
-        _stat_block("Average post-lesson practice", f"{avg_post}%" if lesson_assessments else "—")
-    st.caption("Entry diagnostics and practice are reported separately. Score changes are descriptive only; they do not establish learning gain.")
+    # Two-column rows stay legible on narrow screens and retain visual balance on desktop.
+    for start in range(0, len(measures), 2):
+        columns = st.columns(2, gap="medium")
+        for column, (label, value) in zip(columns, measures[start:start + 2]):
+            with column:
+                _stat_block(label, value)
+
+    if st.checkbox("Show more activity details", key="progress_show_more_stats"):
+        details = (
+            ("Courses completed", stats.get("courses_completed", 0)),
+            ("Correct answers", correct),
+            ("Mistakes recorded", stats.get("total_mistakes", 0)),
+        )
+        for start in range(0, len(details), 2):
+            columns = st.columns(2, gap="medium")
+            for column, (label, value) in zip(columns, details[start:start + 2]):
+                with column:
+                    _stat_block(label, value)
+
+        diagnostic_records = [
+            record
+            for course_progress in progress.values()
+            if isinstance(course_progress, dict)
+            for record in course_progress.get("diagnostics", {}).values()
+            if isinstance(record, dict)
+        ]
+        lesson_assessments = [
+            record
+            for course_progress in progress.values()
+            if isinstance(course_progress, dict)
+            for record in course_progress.get("lesson_assessments", {}).values()
+            if isinstance(record, dict)
+        ]
+        avg_baseline = (
+            round(sum(item.get("percent", 0) for item in diagnostic_records) / len(diagnostic_records))
+            if diagnostic_records else "—"
+        )
+        avg_post = (
+            round(sum(item.get("post_practice_percent", 0) for item in lesson_assessments) / len(lesson_assessments))
+            if lesson_assessments else "—"
+        )
+        checkpoints = (
+            ("Diagnostics completed", len(diagnostic_records)),
+            ("Average baseline", f"{avg_baseline}%" if diagnostic_records else "—"),
+            ("Average post-lesson practice", f"{avg_post}%" if lesson_assessments else "—"),
+        )
+        for start in range(0, len(checkpoints), 2):
+            columns = st.columns(2, gap="medium")
+            for column, (label, value) in zip(columns, checkpoints[start:start + 2]):
+                with column:
+                    _stat_block(label, value)
+        st.caption(
+            "Practice accuracy uses recorded practice questions only. Entry diagnostics and "
+            "post-lesson checks are shown separately; comparisons are descriptive and do not "
+            "establish learning gain."
+        )
+    else:
+        st.caption(
+            "Practice accuracy uses recorded practice questions only. Entry diagnostics are "
+            "separate and can be reviewed in the additional activity details."
+        )
 
 
 _STRENGTH_BADGE_CLASS = {"Strength": "vc-badge--success", "Weakness": "vc-badge--warn", "Developing": ""}
@@ -584,7 +608,7 @@ def _render_recommendations(progress):
         settings, "personalized_progress_recommendations"
     ):
         st.info(
-            "Personalised Progress recommendations are off. Your ordinary course "
+            "Personalized Progress recommendations are off. Your ordinary course "
             "progress and feedback still work. You can enable this panel later in "
             "Settings → Privacy & safety."
         )
@@ -596,7 +620,7 @@ def _render_recommendations(progress):
         )
         return
 
-    st.caption("Turns saved activity into suggested next actions, so you know what to practise next.")
+    st.caption("Turns saved activity into suggested next actions, so you know what to practice next.")
     recs = logic.generate_recommendations(progress)
     if recs:
         chips = "".join(f"<span class='vc-recommend-chip'>{r}</span>" for r in recs)
@@ -832,9 +856,9 @@ def _render_ai_summary(profile, progress):
     has_summary = bool(st.session_state.get("ai_summary_text"))
     previous_signature = st.session_state.get("ai_summary_signature")
     manual_refresh = st.button(
-        "Generate Summary" if not has_summary else "Refresh Summary",
+        "Generate summary" if not has_summary else "Refresh summary",
         type="primary",
-        key="generate_ai_progress_summary",
+        key="generate_learning_summary",
     )
     automatic_refresh = has_summary and previous_signature != current_signature
 
@@ -846,7 +870,7 @@ def _render_ai_summary(profile, progress):
         )
         st.session_state.ai_summary_signature = current_signature
         if automatic_refresh and not manual_refresh:
-            st.caption("Summary automatically updated to match your current AI preferences and saved learning data.")
+            st.caption("Summary automatically updated to match your current preferences and saved learning data.")
 
     summary = st.session_state.get("ai_summary_text")
     if summary:

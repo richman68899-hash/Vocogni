@@ -141,13 +141,16 @@ class SettingsPageTests(unittest.TestCase):
         self.assertIn("Incorrect cue off", summary)
         self.assertIn("Wrong-answer shake off", summary)
 
-    def test_socials_ai_upgrade_and_misc_sections_are_available(self):
+    def test_settings_exposes_only_real_destinations_and_keeps_about(self):
         source = (ROOT / "sections" / "settings.py").read_text(encoding="utf-8")
-        for section in ("Socials", "AI", "Upgrade", "Misc"):
+        for section in ("AI", "About"):
             self.assertIn(f'("{section}",', source)
             self.assertIn(f'if active_section == "{section}":', source)
-        self.assertIn("Only verified official links will be listed.", source)
-        self.assertIn("No paid plans or upgrade actions are currently available.", source)
+        for placeholder in ("Notifications", "Socials", "Upgrade", "Misc"):
+            self.assertNotIn(f'if active_section == "{placeholder}":', source)
+        self.assertNotIn("Notification controls will be added here", source)
+        self.assertNotIn("Social links are not configured yet", source)
+        self.assertNotIn("No paid plans or upgrade actions are currently available", source)
 
     def test_settings_page_is_grouped_and_has_no_unrelated_medical_disclaimer(self):
         source = (ROOT / "sections" / "settings.py").read_text(encoding="utf-8")
@@ -163,7 +166,7 @@ class SettingsPageTests(unittest.TestCase):
         self.assertIn("Background tone", source)
         self.assertIn("Corner style", source)
         self.assertIn("st.color_picker(", source)
-        self.assertIn("Use a custom accent colour", source)
+        self.assertIn("Use a custom accent color", source)
         lowered = source.lower()
         self.assertNotIn("neurodivergence", lowered)
         self.assertNotIn("adhd", lowered)
@@ -177,7 +180,6 @@ class SettingsPageTests(unittest.TestCase):
             "Learning",
             "Focus & sound",
             "Reading comfort",
-            "Notifications",
             "Account",
             "Privacy & safety",
         ):
@@ -186,7 +188,6 @@ class SettingsPageTests(unittest.TestCase):
                 self.assertIn('active_section == "' + section + '"', source)
         self.assertIn("settings_active_section", source)
         self.assertIn("on_click=_select_settings_section", source)
-        self.assertIn("Notification controls will be added here in a future update.", source)
         self.assertIn("Download my Vocogni data (JSON)", source)
         self.assertIn("state.build_learner_data_export_json()", source)
         self.assertIn("Full account deletion and external-provider data requests", source)
@@ -218,7 +219,8 @@ class SettingsPageTests(unittest.TestCase):
         for key in required_controls:
             with self.subTest(control=key):
                 self.assertIn(key, source)
-        self.assertIn("These preferences are saved to your learner settings", source)
+        self.assertIn("These preferences shape the local, rule-based Learning summary", source)
+        self.assertIn("preview preferences only", source)
         self.assertIn('settings["ai_preferences"] = ai_preferences', source)
         self.assertIn("AI_PREFERENCE_DEFAULTS", source)
         self.assertNotIn("ai_preview_", "\n".join(settings_model.DEFAULT_SETTINGS.keys()))
@@ -230,7 +232,6 @@ class SettingsPageTests(unittest.TestCase):
         self.assertIn('("Personalize",', source)
         self.assertIn('("Learning",', source)
         self.assertIn('("Account & privacy",', source)
-        self.assertIn('("More",', source)
         for label in (
             "01 · Teaching approach",
             "02 · Adaptation & challenge",
@@ -242,8 +243,10 @@ class SettingsPageTests(unittest.TestCase):
             with self.subTest(group=label):
                 self.assertIn(f'st.expander("{label}"', source)
         self.assertIn('Currently viewing **{active_section}**', source)
-        self.assertIn("rule-based progress summary", source)
-        self.assertIn("No LLM or external AI provider is used here.", source)
+        self.assertIn("rule-based Learning summary", source)
+        self.assertIn("external AI Study Guide", source)
+        self.assertIn("preview preferences only", source)
+        self.assertIn("group_cols = st.columns(3, gap=\"medium\")", source)
 
     def test_wrong_answer_shake_and_sound_are_opt_in_and_respect_motion_preferences(self):
         source = (ROOT / "sections" / "course.py").read_text(encoding="utf-8")

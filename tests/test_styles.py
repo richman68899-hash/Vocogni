@@ -100,7 +100,8 @@ def _contrast_ratio(foreground: str, background: str) -> float:
 def _theme_color(css: str, token: str) -> str:
     import re
 
-    match = re.search(rf"--vc-{token}: (#[0-9A-Fa-f]{{6}});", css)
+    css_token = token.replace("_", "-")
+    match = re.search(rf"--vc-{css_token}: (#[0-9A-Fa-f]{{6}});", css)
     assert match, f"Missing colour token: {token}"
     return match.group(1)
 
@@ -269,6 +270,12 @@ def test_secondary_buttons_are_ghost_controls_and_icon_hitboxes_are_precise():
     assert 'button[kind="secondary"]' in css
     assert "background: transparent !important;" in css
     assert ".st-key-vocogni_assistant_close button" in css
-    assert "width: 2.5rem !important;" in css
-    assert "height: 2.5rem !important;" in css
+    assert "width: 2.75rem !important;" in css
+    assert "height: 2.75rem !important;" in css
 
+
+
+def test_mobile_interactive_controls_have_a_44px_minimum_target():
+    css = styles.build_css({"appearance": "Light"})
+    assert "@media (max-width: 760px)" in css
+    assert "min-height: 2.75rem !important;" in css

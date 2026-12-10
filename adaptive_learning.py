@@ -919,7 +919,7 @@ def build_learning_plan(progress: dict[str, Any], limit: int = 3) -> dict[str, A
                 f"{item['attempts']} recorded answers average "
                 f"{round(item['accuracy'] * 100)}%; recurring error: {common_error}."
             )
-            action = f"Revisit {target['skill']} and practise identifying the step where {common_error.lower()} occurs."
+            action = f"Revisit {target['skill']} and practice identifying the step where {common_error.lower()} occurs."
         else:
             reason = (
                 f"{item['attempts']} recorded answers average "
@@ -990,7 +990,7 @@ def build_learning_plan(progress: dict[str, Any], limit: int = 3) -> dict[str, A
             break
 
     # Include transparent status counts so the UI can explain when evidence is
-    # too sparse to make a confident personalised recommendation.
+    # too sparse to make a confident personalized recommendation.
     tested = sum(item["accuracy"] is not None for item in evidence.values())
     diagnostically_tested = sum(item["diagnostic_accuracy"] is not None for item in evidence.values())
     return {

@@ -8,7 +8,7 @@ under a single sidebar nav slot rather than three separate ones.
 
 import html
 
-from i18n import st
+from i18n import st, translate_text
 import data
 import logic
 import course_catalog
@@ -105,7 +105,7 @@ def _render_grid():
             target_id = coach["available_course_ids"][0]
             target = data.get_course(target_id)
             if st.button(
-                f"Practise in {target['title']}",
+                f"Practice in {target['title']}",
                 key=f"mistake_coach_open_{target_id}",
             ):
                 st.session_state.current_course = target_id
@@ -241,7 +241,11 @@ def _render_grid():
         category_filter=category_filter,
         subject_filter=subject_filter,
     )
-    st.caption(f"Showing {len(filtered)} of {len(courses)} courses")
+    st.caption(
+        f"{translate_text('Showing')} {len(filtered)} "
+        f"{translate_text('out of')} {len(courses)} "
+        f"{translate_text('Courses').lower()}"
+    )
 
     if not filtered:
         st.markdown(
