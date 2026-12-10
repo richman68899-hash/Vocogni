@@ -1,5 +1,6 @@
 # Vocogni — Prototipe Pembelajaran
 
+**Portal pengacara:** [Buka panduan akses dan walkthrough Bahasa Indonesia](docs/legal/id/PORTAL_PENGACARA.md) · [Indeks dokumen hukum](docs/legal/id/README.md)
 **Dokumen untuk pengacara:** [Laporan Ruang Lingkup Peninjauan Hukum (Bahasa Indonesia)](docs/legal/id/laporan-ruang-lingkup-peninjauan-hukum.md) · [English companion report](docs/legal/en/lawyer-legal-review-scoping-report.md)
 
 
