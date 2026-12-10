@@ -116,7 +116,7 @@ def _render_logo() -> None:
             unsafe_allow_html=True,
         )
     st.sidebar.markdown(
-        "<div class='vc-sidebar-tagline'>Understand <span>·</span> Practise <span>·</span> Progress</div>",
+        "<div class='vc-sidebar-tagline'>Understand <span>·</span> Practice <span>·</span> Progress</div>",
         unsafe_allow_html=True,
     )
     st.sidebar.markdown("<hr class='vc-sidebar-divider'>", unsafe_allow_html=True)
