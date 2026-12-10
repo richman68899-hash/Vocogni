@@ -1790,7 +1790,7 @@ def build_css(settings: dict) -> str:
         "Atkinson Hyperlegible": "'Atkinson Hyperlegible', 'Inter', sans-serif",
         "Source Serif 4": "'Source Serif 4', Georgia, serif",
     }
-    font_family = font_choices.get(settings.get("font_family", "Inter"), font_choices["Inter"])
+    font_family = font_choices.get(settings.get("font_family", "Space Grotesk"), font_choices["Space Grotesk"])
     background_tone = settings.get("background_tone", "Neutral")
     corner_style = settings.get("corner_style", "Standard")
     radius_choices = {
