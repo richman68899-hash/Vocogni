@@ -267,7 +267,7 @@ def _next_step_summary(progress: dict[str, Any] | None) -> str:
             f"**Focus:** {coach.get('skill', 'Review a recent error')}",
             f"**Evidence:** {coach.get('evidence_label', 'Saved practice history')}",
             f"**Why it matters:** {coach.get('why', 'Review the underlying method.')}",
-            f"**Try this:** {coach.get('action', 'Revisit the related lesson and practise again.')}",
+            f"**Try this:** {coach.get('action', 'Revisit the related lesson and practice again.')}",
         ]
         destinations = coach.get("available_course_ids", [])
         if destinations:
