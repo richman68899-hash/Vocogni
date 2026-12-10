@@ -1668,11 +1668,11 @@ section[data-testid="stSidebar"] button[data-testid^="stBaseButton-"] {
     display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
-    width: 2.5rem !important;
-    min-width: 2.5rem !important;
-    max-width: 2.5rem !important;
-    height: 2.5rem !important;
-    min-height: 2.5rem !important;
+    width: 2.75rem !important;
+    min-width: 2.75rem !important;
+    max-width: 2.75rem !important;
+    height: 2.75rem !important;
+    min-height: 2.75rem !important;
     padding: 0 !important;
     line-height: 1 !important;
     border: 1px solid transparent !important;
@@ -1686,6 +1686,16 @@ section[data-testid="stSidebar"] button[data-testid^="stBaseButton-"] {
     outline-offset: 2px !important;
 }
 
+
+/* Keep the mobile interaction surface comfortable without enlarging decorative icons. */
+@media (max-width: 760px) {
+    .stApp .stButton > button,
+    .stApp .stFormSubmitButton > button,
+    .stApp [data-testid="stDownloadButton"] > button,
+    .stApp [data-testid="stLinkButton"] > a {
+        min-height: 2.75rem !important;
+    }
+}
 </style>
 """)
 

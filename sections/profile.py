@@ -350,15 +350,15 @@ def _render_save_control(profile: dict[str, Any]) -> None:
         """
         <style>
         div[class*="st-key-save_profile"] button {
-            background: #e5e7eb !important;
-            color: #6b7280 !important;
-            border: 1px solid #d1d5db !important;
+            background: var(--vc-surface-alt) !important;
+            color: var(--vc-subtext) !important;
+            border: 1px solid var(--vc-border) !important;
             opacity: 1 !important;
         }
         div[class*="st-key-save_profile"] button[kind="primary"] {
-            background: #16803c !important;
-            color: #ffffff !important;
-            border-color: #16803c !important;
+            background: var(--vc-accent) !important;
+            color: var(--vc-on-accent) !important;
+            border-color: var(--vc-accent) !important;
         }
         div[class*="st-key-save_profile"] button:disabled {
             cursor: not-allowed !important;
@@ -416,92 +416,27 @@ def _render_profile_section(section: dict[str, Any], profile: dict[str, Any]) ->
 
 
 def render() -> None:
-    """Render an inline-editable profile with a clear, stateful save action."""
-    heading_col, shop_col = st.columns([5, 1.45], vertical_alignment="center")
-    with heading_col:
-        st.markdown(
-            "<div class='vc-profile-page-heading'>"
-            "<div class='vc-eyebrow'>YOUR SPACE</div>"
-            "<h1>Your learning profile</h1>"
-            "<p class='vc-page-intro'>Click Edit section to change only the details you need. "
-            "Save Profile turns green when your changes are ready to save. Every field is optional.</p>"
-            "</div>",
-            unsafe_allow_html=True,
-        )
+    """Render an editable learner profile without advertising unfinished rewards."""
+    st.markdown(
+        "<div class='vc-profile-page-heading'>"
+        "<div class='vc-eyebrow'>YOUR SPACE</div>"
+        "<h1>Your learning profile</h1>"
+        "<p class='vc-page-intro'>Edit only the sections you want to update, then select Save Profile. All fields are optional.</p>"
+        "</div>",
+        unsafe_allow_html=True,
+    )
 
     profile = st.session_state.profile
-    raw_vocoins = profile.get("vocoins", 0)
-    try:
-        vocoins = max(0, int(raw_vocoins))
-    except (TypeError, ValueError, OverflowError):
-        vocoins = 0
-
-    with shop_col:
-        if st.button("🛍️", key="profile_shop_button", help="Open the Vocoins shop", use_container_width=True):
-            st.session_state.profile_shop_open = not st.session_state.get("profile_shop_open", False)
-
-            st.markdown(
-                """
-                <style>
-                .vc-profile-vocoins {
-                    display: flex;
-                    align-items: center;
-                    justify-content: flex-end;
-                    gap: .28rem;
-                    width: max-content;
-                    max-width: 100%;
-                    margin-left: auto;
-                    white-space: nowrap;
-                    color: var(--vc-text);
-                    line-height: 1.2;
-                }
-                .vc-profile-vocoins svg {
-                    width: 12px;
-                    height: 12px;
-                    flex: 0 0 12px;
-                }
-                .vc-profile-vocoins strong {
-                    font-size: .82rem;
-                    font-weight: 700;
-                    font-variant-numeric: tabular-nums;
-                }
-                .vc-profile-vocoins span {
-                    margin-left: .16rem;
-                    font-size: .72rem;
-                    color: var(--vc-subtext);
-                }
-                </style>
-                """,
-                unsafe_allow_html=True,
-            )
-        st.markdown(
-            "<div class='vc-profile-vocoins' title='Your Vocoins'>"
-            "<svg viewBox='0 0 24 24' aria-hidden='true' focusable='false'>"
-            "<circle cx='12' cy='12' r='9' fill='none' stroke='currentColor' stroke-width='1.7'/>"
-            "<path d='M7.2 7.1 12 17l4.8-9.9' fill='none' stroke='currentColor' "
-            "stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/>"
-            "</svg>"
-            f"<strong>{vocoins:,}</strong><span>Vocoins</span></div>",
-            unsafe_allow_html=True,
-        )
-
-    if st.session_state.get("profile_shop_open", False):
-        with st.container(border=True):
-            st.subheader("Vocoins Shop")
-            st.caption("The shop is being prepared. Your Vocoins balance is displayed here; earning and spending will be enabled when the shop launches.")
-
-
-
-    # Handle the save action before drawing the identity card and sections,
-    # so the new name and values are visible in the very same run.
     _render_identity_card(profile)
+
+    # Keep the save action near the top; profile sections can be long on mobile.
+    save_col, _spacer = st.columns([1.5, 5])
+    with save_col:
+        _render_save_control(profile)
 
     for section in _SECTIONS:
         _render_profile_section(section, profile)
 
     st.divider()
-    save_col, _spacer = st.columns([1.5, 5])
-    with save_col:
-        _render_save_control(profile)
-    st.caption("Save Profile is grey when there are no unsaved edits and green when a change is detected.")
+    st.caption("Save Profile is available when a change is detected.")
     learning_rhythm.render(st.session_state.progress, profile)

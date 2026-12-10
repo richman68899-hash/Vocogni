@@ -267,7 +267,7 @@ def _next_step_summary(progress: dict[str, Any] | None) -> str:
             f"**Focus:** {coach.get('skill', 'Review a recent error')}",
             f"**Evidence:** {coach.get('evidence_label', 'Saved practice history')}",
             f"**Why it matters:** {coach.get('why', 'Review the underlying method.')}",
-            f"**Try this:** {coach.get('action', 'Revisit the related lesson and practise again.')}",
+            f"**Try this:** {coach.get('action', 'Revisit the related lesson and practice again.')}",
         ]
         destinations = coach.get("available_course_ids", [])
         if destinations:
@@ -406,7 +406,7 @@ def answer_request(
         return _mistakes_summary(progress), None
     if _has_any(normalized, ("progress", "how am i doing", "my stats", "statistics", "performance", "learning snapshot")):
         return _progress_summary(progress), None
-    if _has_any(normalized, ("next step", "what should i study", "what to study", "recommend", "recommendation", "what next", "practise next", "practice next")):
+    if _has_any(normalized, ("next step", "what should i study", "what to study", "recommend", "recommendation", "what next", "practice next")):
         return _next_step_summary(progress), None
     if _has_any(normalized, ("available courses", "list courses", "show courses", "course library", "what courses")):
         return _courses_summary(), None

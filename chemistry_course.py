@@ -66,7 +66,7 @@ COURSE_DIAGNOSTIC = {
     "version": 1,
     "prerequisite_review": (
         "Review the difference between element symbols, subscripts, "
-        "coefficients, and ionic charges. Then practise balancing charge "
+        "coefficients, and ionic charges. Then practice balancing charge "
         "before moving on to compound naming and equations."
     ),
     "questions": [

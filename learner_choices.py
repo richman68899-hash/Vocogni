@@ -26,11 +26,11 @@ CHOICE_WIDGET_KEYS = {
 
 CHOICE_DETAILS = {
     "personalized_progress_recommendations": {
-        "label": "Use my saved learning results for personalised recommendations",
+        "label": "Use my saved learning results for personalized recommendations",
         "description": (
             "When on, the Progress page uses recorded practice, diagnostics, and "
             "teaching-support history to show Learning Intelligence recommendations, "
-            "skill trends, and an intervention timeline. When off, that personalised "
+            "skill trends, and an intervention timeline. When off, that personalized "
             "recommendation panel is hidden. Basic account saving, course feedback, "
             "and ordinary progress records still work."
         ),
@@ -131,7 +131,7 @@ def render_first_run_choices(st: Any) -> bool:
         st.session_state.settings = settings
 
     if developer_sandbox_enabled():
-        # Enable only personalised Progress; external AI context sharing stays off.
+        # Enable only personalized Progress; external AI context sharing stays off.
         updated = dict(settings)
         updated["personalized_progress_recommendations"] = True
         updated["ai_share_learning_summary"] = False

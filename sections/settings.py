@@ -47,7 +47,7 @@ def _ensure_widget_state(settings: dict[str, Any]) -> None:
             st.session_state[widget_key] = valid_value
             continue
 
-        # Normalize malformed saved/widget values (notably custom hex colours),
+        # Normalize malformed saved/widget values (notably custom hex colors),
         # while preserving valid choices already made in the current rerun.
         normalized = _safe_value(setting_key, current_value)
         if normalized != current_value:
@@ -184,18 +184,15 @@ def render() -> None:
     st.markdown(f"<div class='vc-muted'>{_current_summary(_current_widget_values(settings))}</div>", unsafe_allow_html=True)
 
     sections = [
-        ("General", "Quick setups and guided tour"),
-        ("Appearance", "Theme, typography and colours"),
+        ("General", "Language, quick setups, and guided tour"),
+        ("Appearance", "Theme, typography, and colors"),
         ("Learning", "Feedback and hint preferences"),
         ("Focus & sound", "Motion and answer sounds"),
         ("Reading comfort", "Text and spacing"),
-        ("Notifications", "Notification preferences"),
-        ("Account", "Account and sign-in options"),
+        ("Account", "Learner data and account options"),
         ("Privacy & safety", "Privacy notices and AI safety"),
-        ("Socials", "Community links and social channels"),
-        ("AI", "AI learning support and provider information"),
-        ("Upgrade", "Plans and premium features"),
-        ("Misc", "About Vocogni and other options"),
+        ("AI", "Learning-summary preferences and future AI options"),
+        ("About", "Vocogni version and product information"),
     ]
     active_section = st.session_state.get("settings_active_section", "General")
     if active_section not in {item[0] for item in sections}:
@@ -203,18 +200,17 @@ def render() -> None:
         st.session_state.settings_active_section = active_section
 
     # Group the settings destinations by task so the page is scannable
-    # without presenting twelve equally weighted buttons in one grid.
+    # without presenting every destination as an equally weighted button grid.
     st.markdown("### Settings categories")
     st.caption(f"Currently viewing **{active_section}**")
     category_groups = [
-        ("Personalize", [("General", "Quick setups and guided tour"), ("Appearance", "Theme, typography and colours"), ("Focus & sound", "Motion and answer sounds"), ("Reading comfort", "Text and spacing")]),
-        ("Learning", [("Learning", "Feedback and hint preferences"), ("AI", "AI learning support and provider preferences")]),
-        ("Account & privacy", [("Account", "Account and sign-in options"), ("Privacy & safety", "Privacy notices and AI safety")]),
-        ("More", [("Notifications", "Notification preferences"), ("Socials", "Community links and social channels"), ("Upgrade", "Plans and premium features"), ("Misc", "About Vocogni and other options")]),
+        ("Personalize", [("General", "Language, quick setups, and guided tour"), ("Appearance", "Theme, typography, and colors"), ("Focus & sound", "Motion and answer sounds"), ("Reading comfort", "Text and spacing")]),
+        ("Learning", [("Learning", "Feedback and hint preferences"), ("AI", "Learning-summary preferences and future AI options")]),
+        ("Account & privacy", [("Account", "Learner data and account options"), ("Privacy & safety", "Privacy notices and AI safety"), ("About", "Vocogni version and product information")]),
     ]
-    group_cols = st.columns(2, gap="medium")
+    group_cols = st.columns(3, gap="medium")
     for group_index, (group_name, destinations) in enumerate(category_groups):
-        with group_cols[group_index % 2]:
+        with group_cols[group_index % 3]:
             with st.container(border=True):
                 st.markdown(f"**{group_name}**")
                 button_cols = st.columns(2, gap="small")
@@ -504,12 +500,6 @@ def render() -> None:
         with info_col:
             st.caption("Your preferences save automatically. A brief confirmation appears after a successful save; any save error stays visible in the sidebar.")
 
-    if active_section == "Notifications":
-        with st.container(border=True):
-            st.subheader("Notifications")
-            st.caption("Notification controls will be added here in a future update.")
-            st.info("No notification preferences are available yet.")
-
     if active_section == "Account":
         with st.container(border=True):
             st.subheader("Your learner data")
@@ -543,12 +533,6 @@ def render() -> None:
                 "are not yet available in this prototype."
             )
 
-    if active_section == "Socials":
-        with st.container(border=True):
-            st.subheader("Vocogni Socials")
-            st.caption("Official community and social channels will appear here.")
-            st.info("Social links are not configured yet. Only verified official links will be listed.")
-
     if active_section == "AI":
         st.subheader("AI preferences")
         st.caption(
@@ -556,9 +540,10 @@ def render() -> None:
             "The controls below are grouped by purpose so you can scan them quickly."
         )
         st.info(
-            "These preferences are saved to your learner settings and shape the offline "
-            "rule-based progress summary. No LLM or external AI provider is used here. "
-            "Options requiring web access, image understanding, or a hosted model do not run in this prototype."
+            "These preferences shape the local, rule-based Learning summary. They do not change "
+            "lesson content, diagnostic scoring, answer marking, or responses from the optional "
+            "external AI Study Guide. Model, web-research, and image-input options are saved as "
+            "preview preferences only; they do not activate those capabilities."
         )
 
         with st.expander("01 · Teaching approach", expanded=True):
@@ -787,18 +772,12 @@ def render() -> None:
             "hosted-model capabilities are stored for future use but have no effect on this offline summary."
         )
 
-    if active_section == "Upgrade":
+    if active_section == "About":
         with st.container(border=True):
-            st.subheader("Upgrade Vocogni")
-            st.caption("Plan information and premium feature comparisons will be shown here.")
-            st.info("No paid plans or upgrade actions are currently available.")
-
-    if active_section == "Misc":
-        with st.container(border=True):
-            st.subheader("More")
-            st.caption("Additional product information and small utilities.")
+            st.subheader("About Vocogni")
+            st.caption("Product and prototype information.")
             st.markdown(f"**Vocogni version:** {APP_VERSION}")
-            st.caption("Thanks for learning with Vocogni.")
+            st.caption("Vocogni is an educational learning prototype.")
 
     ai_preferences = {
         key: st.session_state.get(key, default)

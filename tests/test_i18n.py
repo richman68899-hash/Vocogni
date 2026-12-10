@@ -71,6 +71,34 @@ class LocalizationTests(unittest.TestCase):
             i18n.translate_text("Learning Rhythm", "id"),
             "Ritme Belajar",
         )
+        self.assertEqual(
+            i18n.translate_text("Understand · Practice · Progress", "id"),
+            "Pahami · Latih · Pantau kemajuan",
+        )
+        self.assertEqual(
+            i18n.translate_text("Show more activity details", "id"),
+            "Tampilkan detail aktivitas lainnya",
+        )
+        self.assertEqual(
+            i18n.translate_text("Practice accuracy", "id"),
+            "Akurasi latihan",
+        )
+        self.assertEqual(
+            i18n.translate_text("No courses found", "id"),
+            "Tidak ada mata pelajaran yang ditemukan.",
+        )
+        self.assertEqual(
+            i18n.translate_text("Clear a filter or try a different search.", "id"),
+            "Hapus salah satu filter atau coba kata pencarian lain.",
+        )
+        self.assertEqual(
+            i18n.translate_text("02 · PRACTICE", "id"),
+            "02 · LATIHAN",
+        )
+        self.assertEqual(
+            i18n.translate_text("Personalized Progress recommendations are off. Your ordinary course progress remains available.", "id"),
+            "Rekomendasi personal pada halaman Kemajuan sedang dinonaktifkan. Ringkasan kemajuan mata pelajaran tetap tersedia.",
+        )
 
     def test_interface_catalogue_is_valid_and_nonempty(self):
         from pathlib import Path

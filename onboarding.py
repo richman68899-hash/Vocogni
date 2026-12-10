@@ -41,7 +41,7 @@ TUTORIAL_STEPS: tuple[dict[str, str], ...] = (
         "route": "Browse",
     },
     {
-        "eyebrow": "02 · PRACTISE",
+        "eyebrow": "02 · PRACTICE",
         "short_title": "Practice",
         "title": "Turn practice into a useful next action.",
         "body": (
@@ -74,7 +74,7 @@ TUTORIAL_STEPS: tuple[dict[str, str], ...] = (
         "short_title": "Notes",
         "title": "Keep the ideas worth revisiting.",
         "body": (
-            "Create notes, organise them into folders, and use milestones with "
+            "Create notes, organize them into folders, and use milestones with "
             "checklists to keep a learning goal manageable."
         ),
         "detail": (
@@ -117,7 +117,7 @@ TUTORIAL_STEPS: tuple[dict[str, str], ...] = (
         "title": "Make the workspace work for you.",
         "body": (
             "Settings lets you adjust appearance, text size, interface font, "
-            "colour, feedback timing, hint assistance, and motion preferences."
+            "color, feedback timing, hint assistance, and motion preferences."
         ),
         "detail": (
             "You can replay this guided tour from Settings at any time, including "
