@@ -353,6 +353,7 @@ def restore_active_lesson_session() -> bool:
         flow = new_lesson_flow(course_id, lesson_id)
 
         # Course-entry diagnostics have their own renderer and saved drafts.
+        import diagnostics as diagnostic_logic
         import logic
         if logic.course_diagnostic_lesson_id(course_id) == lesson_id:
             flow["launch_mode"] = "course_diagnostic"
@@ -374,7 +375,7 @@ def restore_active_lesson_session() -> bool:
                     else {}
                 )
                 questions = (
-                    diagnostics.get_pathway_questions(lesson, diagnostic_result.get("selected_pathway", "level_1"))
+                    diagnostic_logic.get_pathway_questions(lesson, diagnostic_result.get("selected_pathway", "level_1"))
                     if diagnostic_result and lesson.get("diagnostic")
                     else lesson.get("questions", [])
                 )
