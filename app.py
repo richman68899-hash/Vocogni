@@ -73,8 +73,8 @@ def _render_login() -> None:
     with hero:
         st.markdown(
             "<div class='vc-login-hero'>"
-            "<h1>Vocogni is a prototype.</h1>"
-            "<p class='vc-page-intro'>An early version of our learning platform is being tested and improved.</p>"
+            "<h1>Make every learning session count.</h1>"
+            "<p class='vc-page-intro'>Explore clear explanations, focused practice, and progress you can track. Vocogni is currently in a limited prototype preview.</p>"
             "</div>",
             unsafe_allow_html=True,
         )
