@@ -54,7 +54,7 @@ class LocalizationTests(unittest.TestCase):
         source = "A fraction represents an amount relative to one whole (or a group treated as the whole)."
         self.assertEqual(
             i18n.translate_text(source, "Bahasa Indonesia"),
-            "Pecahan menyatakan suatu jumlah dibandingkan dengan satu keseluruhan (atau kelompok yang dianggap sebagai keseluruhan).",
+            "Pecahan menyatakan suatu jumlah dibandingkan dengan satu keseluruhan (atau suatu kelompok yang dianggap sebagai keseluruhan).",
         )
         self.assertEqual(
             i18n.translate_text("Chemical Formulae and Equations", "Bahasa Indonesia"),
