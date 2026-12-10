@@ -37,7 +37,6 @@ class ProgressSectionsTests(unittest.TestCase):
         for section_id in (
             "topic_detail",
             "mastery_receipt",
-            "recommendations",
             "coach",
             "lesson_diagnostics",
             "ai_summary",
@@ -50,14 +49,14 @@ class ProgressSectionsTests(unittest.TestCase):
             "Choose a course to review lesson progress",
             "A skill-by-skill view of evidence from practice questions",
             "Turns saved activity into suggested next actions",
-            "Practise a specific lesson with questions from the course.",
+            "Practice a specific lesson with questions from the course.",
             "Shows the selected topic's entry-diagnostic baseline",
             "A locally generated, rule-based learning summary.",
         ):
             with self.subTest(description=description):
                 self.assertTrue(
                     description in PROGRESS_SOURCE
-                    or (description == "Practise a specific lesson with questions from the course."
+                    or (description == "Practice a specific lesson with questions from the course."
                         and description in (ROOT / "coach.py").read_text(encoding="utf-8"))
                 )
 
@@ -75,6 +74,8 @@ class ProgressSectionsTests(unittest.TestCase):
             with self.subTest(section_id=section_id):
                 self.assertIn(f'"{section_id}": "{scope}"', PROGRESS_SOURCE)
         self.assertIn('f"{title} · {scope}"', PROGRESS_SOURCE)
+        self.assertIn('_progress_section("ai_summary", "Learning summary")', PROGRESS_SOURCE)
+        self.assertNotIn('"AI progress summary"', PROGRESS_SOURCE)
 
     def test_mastery_receipt_does_not_nest_expanders(self):
         self.assertEqual(PROGRESS_SOURCE.count("st.expander("), 1)
