@@ -21,12 +21,12 @@ MESSAGE_BANK = {
     "low": [
         "A few errors point to a step worth reviewing. Focus on that step in the next questions.",
         "Most steps are working. Focused practice can help make the method more consistent.",
-        "Review the step that caused an error, then practise it in a fresh example.",
+        "Review the step that caused an error, then practice it in a fresh example.",
     ],
     "medium": [
         "Some steps need more practice. Work carefully and check each part of the method.",
         "Review the step where errors occurred, then check each part of the method.",
-        "Errors help identify what to practise next. Use these questions to reinforce that step.",
+        "Errors help identify what to practice next. Use these questions to reinforce that step.",
     ],
     "high": [
         "This skill may need a more gradual review. Start with the core method and build from there.",
@@ -230,11 +230,11 @@ def render(progress, show_heading=True):
     diagnostic_records = course_progress.get("diagnostics", {})
     lesson_options = [(lesson["id"], lesson["title"]) for lesson in course.get("lessons", [])]
     if not lesson_options:
-        st.info("This course has no lessons to practise yet.")
+        st.info("This course has no lessons to practice yet.")
         return
 
     lesson_titles = {title: lesson_id for lesson_id, title in lesson_options}
-    selected_title = st.selectbox("Lesson to practise", list(lesson_titles), key="coach_lesson")
+    selected_title = st.selectbox("Lesson to practice", list(lesson_titles), key="coach_lesson")
     lesson_id = lesson_titles[selected_title]
 
     lesson_record = diagnostic_records.get(lesson_id, {}) if isinstance(diagnostic_records, dict) else {}
