@@ -312,12 +312,12 @@ def render() -> None:
 
             with style_col:
                 st.selectbox(
-                    "Interface font",
+                    "Typography",
                     SETTING_OPTIONS["font_family"],
                     key=SETTING_WIDGET_KEYS["font_family"],
                     on_change=_persist_setting_widget,
                     args=("font_family",),
-                    help="Changes the typeface throughout lessons, navigation, and settings.",
+                    help="Sets the typeface used across lessons, navigation, and settings.",
                 )
                 st.selectbox(
                     "Background tone",
