@@ -9,7 +9,7 @@
 
 The main application already had a coherent visual direction: Space Grotesk, a restrained green accent, light/dark themes, and reusable theme tokens. The most visible inconsistencies were at the boundaries between screens and components: the whiteboard was effectively a separate design system, several settings and shop controls advertised unfinished features, the Progress overview presented too much information at once, and the English interface mixed US and UK spelling.
 
-This review found and addressed the high-confidence issues listed below. It is a **source-level audit of the inspected surfaces**, not a claim that every screen has been visually validated at every viewport.
+This review found and addressed the high-confidence issues listed below. It is a **source-level audit of the inspected surfaces**, not a claim that every screen has been visually validated at every viewport. High-visibility interface and Study Guide copy in the inspected modules uses US English; British spelling in Cambridge-aligned lesson prose and retained legacy localization keys is not automatically a defect.
 
 ## Confirmed findings
 
