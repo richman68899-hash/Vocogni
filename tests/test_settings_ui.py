@@ -141,13 +141,15 @@ class SettingsPageTests(unittest.TestCase):
         self.assertIn("Incorrect cue off", summary)
         self.assertIn("Wrong-answer shake off", summary)
 
-    def test_socials_ai_upgrade_and_misc_sections_are_available(self):
+    def test_settings_navigation_does_not_expose_unavailable_destinations(self):
         source = (ROOT / "sections" / "settings.py").read_text(encoding="utf-8")
-        for section in ("Socials", "AI", "Upgrade", "Misc"):
+        for section in ("AI", "Misc"):
             self.assertIn(f'("{section}",', source)
             self.assertIn(f'if active_section == "{section}":', source)
-        self.assertIn("Only verified official links will be listed.", source)
-        self.assertIn("No paid plans or upgrade actions are currently available.", source)
+        for unavailable in ("Notifications", "Socials", "Upgrade"):
+            self.assertNotIn(f'("{unavailable}",', source)
+            self.assertNotIn(f'if active_section == "{unavailable}":', source)
+        self.assertIn("Notifications, community channels, and paid plans will appear here only when they are ready.", source)
 
     def test_settings_page_is_grouped_and_has_no_unrelated_medical_disclaimer(self):
         source = (ROOT / "sections" / "settings.py").read_text(encoding="utf-8")
@@ -177,7 +179,6 @@ class SettingsPageTests(unittest.TestCase):
             "Learning",
             "Focus & sound",
             "Reading comfort",
-            "Notifications",
             "Account",
             "Privacy & safety",
         ):
@@ -186,7 +187,7 @@ class SettingsPageTests(unittest.TestCase):
                 self.assertIn('active_section == "' + section + '"', source)
         self.assertIn("settings_active_section", source)
         self.assertIn("on_click=_select_settings_section", source)
-        self.assertIn("Notification controls will be added here in a future update.", source)
+        self.assertNotIn("Notification controls will be added here in a future update.", source)
         self.assertIn("Download my Vocogni data (JSON)", source)
         self.assertIn("state.build_learner_data_export_json()", source)
         self.assertIn("Full account deletion and external-provider data requests", source)
