@@ -47,7 +47,7 @@ def _ensure_widget_state(settings: dict[str, Any]) -> None:
             st.session_state[widget_key] = valid_value
             continue
 
-        # Normalize malformed saved/widget values (notably custom hex colours),
+        # Normalize malformed saved/widget values (notably custom hex colors),
         # while preserving valid choices already made in the current rerun.
         normalized = _safe_value(setting_key, current_value)
         if normalized != current_value:
@@ -185,7 +185,7 @@ def render() -> None:
 
     sections = [
         ("General", "Quick setups and guided tour"),
-        ("Appearance", "Theme, typography and colours"),
+        ("Appearance", "Theme, typography and colors"),
         ("Learning", "Feedback and hint preferences"),
         ("Focus & sound", "Motion and answer sounds"),
         ("Reading comfort", "Text and spacing"),
@@ -207,7 +207,7 @@ def render() -> None:
     st.markdown("### Settings categories")
     st.caption(f"Currently viewing **{active_section}**")
     category_groups = [
-        ("Personalize", [("General", "Quick setups and guided tour"), ("Appearance", "Theme, typography and colours"), ("Focus & sound", "Motion and answer sounds"), ("Reading comfort", "Text and spacing")]),
+        ("Personalize", [("General", "Quick setups and guided tour"), ("Appearance", "Theme, typography and colors"), ("Focus & sound", "Motion and answer sounds"), ("Reading comfort", "Text and spacing")]),
         ("Learning", [("Learning", "Feedback and hint preferences"), ("AI", "AI learning support and provider preferences")]),
         ("Account & privacy", [("Account", "Account and sign-in options"), ("Privacy & safety", "Privacy notices and AI safety")]),
         ("More", [("Notifications", "Notification preferences"), ("Socials", "Community links and social channels"), ("Upgrade", "Plans and premium features"), ("Misc", "About Vocogni and other options")]),
@@ -289,7 +289,7 @@ def render() -> None:
         # half-width column. Group the controls by what they change.
         with st.container(border=True):
             st.subheader("Appearance")
-            st.caption("Personalize the typeface, colour mood, and shape of your workspace.")
+            st.caption("Personalize the typeface, color mood, and shape of your workspace.")
             theme_col, style_col, accent_col = st.columns([1, 1, 1.05], gap="large")
 
             with theme_col:
@@ -338,19 +338,19 @@ def render() -> None:
 
             with accent_col:
                 st.toggle(
-                    "Use a custom accent colour",
+                    "Use a custom accent color",
                     key=SETTING_WIDGET_KEYS["use_custom_accent"],
                     on_change=_persist_setting_widget,
                     args=("use_custom_accent",),
                     help="Customize buttons, links, progress indicators, and active navigation.",
                 )
                 st.color_picker(
-                    "Accent colour",
+                    "Accent color",
                     key=SETTING_WIDGET_KEYS["custom_accent_color"],
                     on_change=_persist_setting_widget,
                     args=("custom_accent_color",),
                     disabled=not st.session_state[SETTING_WIDGET_KEYS["use_custom_accent"]],
-                    help="Low-contrast colours are adjusted automatically to keep controls readable.",
+                    help="Low-contrast colors are adjusted automatically to keep controls readable.",
                 )
 
             st.caption("Your choices apply across Vocogni and save automatically.")
@@ -487,7 +487,7 @@ def render() -> None:
                     args=("high_readability",),
                     help="Increases line spacing to make longer text blocks easier to track.",
                 )
-                st.caption("These options change display and motion only, not lesson content. Typography, colour, and card shape are controlled above.")
+                st.caption("These options change display and motion only, not lesson content. Typography, color, and card shape are controlled above.")
 
 
 
