@@ -1359,5 +1359,11 @@
   "Sign out of this account": "Keluar dari akun ini",
   "This temporary choice applies before sign-in. Your saved account language takes over after sign-in.": "Pilihan sementara ini berlaku sebelum masuk. Bahasa yang tersimpan pada akun Anda akan digunakan setelah masuk.",
   "Continue to prototype preview": "Lanjutkan ke pratinjau prototipe",
-  "Terms, privacy & AI safety": "Ketentuan, privasi, dan keamanan AI"
+  "Terms, privacy & AI safety": "Ketentuan, privasi, dan keamanan AI",
+  "Settings lets you adjust appearance, text size, interface font, color, feedback timing, hint assistance, and motion preferences.": "Pengaturan memungkinkan Anda menyesuaikan tampilan, ukuran teks, jenis huruf antarmuka, warna, waktu umpan balik, bantuan petunjuk, dan preferensi animasi.",
+  "Personalized Progress recommendations are off. Your ordinary course and lesson records remain available.": "Rekomendasi Kemajuan yang dipersonalisasi sedang nonaktif. Catatan mata pelajaran dan pelajaran biasa tetap tersedia.",
+  "Turns saved activity into suggested next actions, so you know what to practice next.": "Mengubah aktivitas tersimpan menjadi saran tindakan berikutnya agar Anda tahu hal yang perlu dilatih.",
+  "For registered math skills, compares the latest three recorded answers with the preceding three. This is a short-term trend, not a validated mastery or retention measure.": "Untuk keterampilan matematika yang terdaftar, sistem membandingkan tiga jawaban terbaru dengan tiga jawaban sebelumnya. Ini merupakan tren jangka pendek, bukan ukuran penguasaan atau retensi yang telah divalidasi.",
+  "Personalize the typeface, color mood, and shape of your workspace.": "Sesuaikan jenis huruf, nuansa warna, dan bentuk ruang belajar Anda.",
+  "These options change display and motion only, not lesson content. Typography, color, and card shape are controlled above.": "Opsi ini hanya mengubah tampilan dan animasi, bukan isi pelajaran. Jenis huruf, warna, dan bentuk kartu diatur di atas."
 }
