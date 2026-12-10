@@ -20,7 +20,7 @@ DEFAULT_SETTINGS: dict[str, Any] = {
     "larger_text": False,
     "high_readability": False,
     # Decorative preferences are saved in the same backward-compatible bundle.
-    "font_family": "Inter",
+    "font_family": "Space Grotesk",
     "background_tone": "Neutral",
     "corner_style": "Standard",
     "use_custom_accent": False,
@@ -87,7 +87,7 @@ SETTING_OPTIONS = {
     "text_size": ["Small", "Medium", "Large"],
     "feedback_timing": ["Immediate", "After submission"],
     "difficulty": ["Adaptive", "Easy", "Hard"],
-    "font_family": ["Inter", "Manrope", "Atkinson Hyperlegible", "Source Serif 4"],
+    "font_family": ["Space Grotesk", "Inter", "Manrope", "Atkinson Hyperlegible", "Source Serif 4"],
     "background_tone": ["Neutral", "Warm", "Cool"],
     "corner_style": ["Standard", "Rounded", "Square"],
 }
@@ -172,7 +172,7 @@ def current_summary(settings: dict[str, Any]) -> str:
     correct_sound = "Correct cue on" if settings.get("sound", False) else "Correct cue off"
     wrong_sound = "Incorrect cue on" if settings.get("wrong_answer_sound", False) else "Incorrect cue off"
     shake = "Wrong-answer shake on" if settings.get("answer_shake", False) else "Wrong-answer shake off"
-    font = settings.get("font_family", "Inter")
+    font = settings.get("font_family", "Space Grotesk")
     tone = settings.get("background_tone", "Neutral")
     corners = settings.get("corner_style", "Standard")
     accent = "custom accent" if settings.get("use_custom_accent", False) else "theme accent"
