@@ -1842,6 +1842,12 @@ def _render_question(
     answer_key = (
         f"answer_{lesson['id']}_{flow.get('attempt_number', 1)}_{question['id']}"
     )
+    # Restore a server-saved unfinished response before creating the widget.
+    saved_draft = state.get_lesson_input_draft(
+        st.session_state.progress, course_id, lesson["id"], str(question["id"])
+    )
+    if answer_key not in st.session_state and "value" in saved_draft:
+        st.session_state[answer_key] = saved_draft["value"]
 
     # -----------------------------------------------------------------------
     # Answer input
@@ -1854,6 +1860,8 @@ def _render_question(
             question["options"],
             index=None,
             key=answer_key,
+            on_change=state.save_lesson_input_draft,
+            args=(course_id, lesson["id"], str(question["id"]), answer_key, "single_choice"),
         )
 
         user_answer = choice
@@ -1872,6 +1880,8 @@ def _render_question(
             key=answer_key,
             height=160,
             placeholder="Write your answer, including reasoning and units where relevant.",
+            on_change=state.save_lesson_input_draft,
+            args=(course_id, lesson["id"], str(question["id"]), answer_key, "text"),
         )
         can_submit = bool(user_answer and user_answer.strip())
 
@@ -1926,6 +1936,8 @@ def _render_question(
             step=step,
             format=fmt,
             key=answer_key,
+            on_change=state.save_lesson_input_draft,
+            args=(course_id, lesson["id"], str(question["id"]), answer_key, "numeric"),
         )
 
         can_submit = True
