@@ -200,7 +200,7 @@ def render() -> None:
         st.session_state.settings_active_section = active_section
 
     # Group the settings destinations by task so the page is scannable
-    # without presenting twelve equally weighted buttons in one grid.
+    # without presenting every available destination as an equally weighted button.
     st.markdown("### Settings categories")
     st.caption(f"Currently viewing **{active_section}**")
     category_groups = [
