@@ -171,7 +171,7 @@ class SettingsPageTests(unittest.TestCase):
         self.assertNotIn("adhd", lowered)
         self.assertNotIn("medical condition", lowered)
 
-    def test_settings_page_has_clickable_future_ready_categories(self):
+    def test_settings_navigation_uses_only_available_destinations(self):
         source = (ROOT / "sections" / "settings.py").read_text(encoding="utf-8")
         for section in (
             "General",
