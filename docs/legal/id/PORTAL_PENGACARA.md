@@ -10,6 +10,14 @@
 2. Buka **[Indeks seluruh dokumen hukum Indonesia](README.md)** untuk kebijakan dan prosedur pendukung.
 3. Setelah operator memberikan alamat deployment dan akses undangan, buka aplikasi Vocogni dan pilih **Bahasa Indonesia** pada pilihan bahasa di layar masuk. Pilihan bahasa juga tersedia di **Pengaturan → Umum → Bahasa tampilan** setelah masuk.
 
+## Tautan untuk peninjauan
+
+- **Prototipe Vocogni yang tercatat sebagai deployment:** https://vocogniprototypev1.streamlit.app
+- **Perubahan kode dan portal peninjauan pada PR #211:** https://github.com/richman68899-hash/Vocogni/pull/211
+- **Dokumen portal ini di branch PR:** https://github.com/richman68899-hash/Vocogni/blob/i18n/indonesian-language-support/docs/legal/id/PORTAL_PENGACARA.md
+
+**Penting:** alamat Streamlit di atas tercatat dalam handoff repositori sebagai deployment dari branch `main`; ketersediaan saat ini dan commit yang sedang dilayani belum dapat diverifikasi secara independen. PR #211 masih draft dan belum digabungkan, sehingga jangan menganggap deployment tersebut sudah memuat perubahan Bahasa Indonesia dan portal terbaru dari PR ini. Operator dewasa harus menguji URL, mengonfirmasi commit deployment, dan menyiapkan akses terbatas sebelum mengirimkannya sebagai demo final kepada pengacara. Jangan masukkan data pribadi atau data pelajar ke deployment ini.
+
 > **Alamat aplikasi:** diberikan langsung oleh operator yang bertanggung jawab. Jangan menganggap tautan repositori ini sebagai alamat aplikasi yang sedang berjalan.
 
 ## Cara mengakses versi aplikasi untuk peninjauan
