@@ -163,7 +163,7 @@ class SettingsPageTests(unittest.TestCase):
         self.assertIn("Background tone", source)
         self.assertIn("Corner style", source)
         self.assertIn("st.color_picker(", source)
-        self.assertIn("Use a custom accent colour", source)
+        self.assertIn("Use a custom accent color", source)
         lowered = source.lower()
         self.assertNotIn("neurodivergence", lowered)
         self.assertNotIn("adhd", lowered)
