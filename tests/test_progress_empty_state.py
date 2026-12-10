@@ -1,6 +1,10 @@
 """Tests for the Progress page's first-use empty state."""
 
-from pathlib import Path\n\nfrom sections.progress import _has_learning_activity\n\nROOT = Path(__file__).resolve().parents[1]
+from pathlib import Path
+
+from sections.progress import _has_learning_activity
+
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_empty_progress_has_no_learning_activity():

@@ -406,7 +406,7 @@ def answer_request(
         return _mistakes_summary(progress), None
     if _has_any(normalized, ("progress", "how am i doing", "my stats", "statistics", "performance", "learning snapshot")):
         return _progress_summary(progress), None
-    if _has_any(normalized, ("next step", "what should i study", "what to study", "recommend", "recommendation", "what next", "practice next", "practice next")):
+    if _has_any(normalized, ("next step", "what should i study", "what to study", "recommend", "recommendation", "what next", "practice next")):
         return _next_step_summary(progress), None
     if _has_any(normalized, ("available courses", "list courses", "show courses", "course library", "what courses")):
         return _courses_summary(), None
