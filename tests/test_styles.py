@@ -257,3 +257,18 @@ def test_sidebar_tagline_and_navigation_have_deliberate_spacing():
     assert "hr.vc-sidebar-divider" in css
     assert "margin-bottom: 0.2rem !important;" in css
     assert "$" not in css
+
+def test_space_grotesk_is_the_default_and_available_font():
+    css = styles.build_css({})
+    assert "--vc-font-family: 'Space Grotesk', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;" in css
+    assert "family=Space+Grotesk" in css
+
+
+def test_secondary_buttons_are_ghost_controls_and_icon_hitboxes_are_precise():
+    css = styles.build_css({})
+    assert 'button[kind="secondary"]' in css
+    assert "background: transparent !important;" in css
+    assert ".st-key-vocogni_assistant_close button" in css
+    assert "width: 2.5rem !important;" in css
+    assert "height: 2.5rem !important;" in css
+
