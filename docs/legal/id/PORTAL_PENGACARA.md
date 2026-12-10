@@ -4,25 +4,27 @@
 
 **Status:** panduan akses dan bahan konsultasi. Ini bukan pendapat hukum, sertifikat kepatuhan, atau persetujuan untuk menguji anak.
 
-## Mulai di sini
+## Mulai cepat — dokumen yang disarankan
 
-1. Baca **[Laporan Ruang Lingkup Peninjauan Hukum](laporan-ruang-lingkup-peninjauan-hukum.md)** terlebih dahulu. Laporan ini adalah dokumen utama dan memuat ringkasan produk, arsitektur yang diketahui, kekurangan/bukti yang belum diverifikasi, pertanyaan hukum, dan hasil tertulis yang diminta.
-2. Buka **[Indeks seluruh dokumen hukum Indonesia](README.md)** untuk kebijakan dan prosedur pendukung.
-3. Setelah operator memberikan alamat deployment dan akses undangan, buka aplikasi Vocogni dan pilih **Bahasa Indonesia** pada pilihan bahasa di layar masuk. Pilihan bahasa juga tersedia di **Pengaturan → Umum → Bahasa tampilan** setelah masuk.
+1. Baca **[Paket Ringkas untuk Peninjauan Pengacara](PAKET-RINGKAS-PENGACARA.md)** terlebih dahulu. Dokumen singkat ini merangkum produk, status pemeriksaan otomatis, tautan, dan batas demo.
+2. Baca **[Laporan Ruang Lingkup Peninjauan Hukum](laporan-ruang-lingkup-peninjauan-hukum.md)** sebagai dokumen utama. Laporan ini memuat arsitektur yang diketahui, kekurangan/bukti yang belum diverifikasi, pertanyaan hukum, dan hasil tertulis yang diminta.
+3. Buka **[Indeks seluruh dokumen hukum Indonesia](README.md)** untuk kebijakan dan prosedur pendukung.
+4. Hanya setelah operator dewasa memberikan alamat deployment yang telah diverifikasi dan akses undangan, buka aplikasi Vocogni dan pilih **Bahasa Indonesia** pada pilihan bahasa di layar masuk. Pilihan bahasa juga tersedia di **Pengaturan → Umum → Bahasa tampilan** setelah masuk.
 
 ## Tautan untuk peninjauan
 
 - **Prototipe Vocogni yang tercatat sebagai deployment:** https://vocogniprototypev1.streamlit.app
+- **Paket ringkas pengacara:** https://github.com/richman68899-hash/Vocogni/blob/i18n/indonesian-language-support/docs/legal/id/PAKET-RINGKAS-PENGACARA.md
 - **Perubahan kode dan portal peninjauan pada PR #211:** https://github.com/richman68899-hash/Vocogni/pull/211
 - **Dokumen portal ini di branch PR:** https://github.com/richman68899-hash/Vocogni/blob/i18n/indonesian-language-support/docs/legal/id/PORTAL_PENGACARA.md
 
 **Penting:** alamat Streamlit di atas tercatat dalam handoff repositori sebagai deployment dari branch `main`; ketersediaan saat ini dan commit yang sedang dilayani belum dapat diverifikasi secara independen. PR #211 masih draft dan belum digabungkan, sehingga jangan menganggap deployment tersebut sudah memuat perubahan Bahasa Indonesia dan portal terbaru dari PR ini. Operator dewasa harus menguji URL, mengonfirmasi commit deployment, dan menyiapkan akses terbatas sebelum mengirimkannya sebagai demo final kepada pengacara. Jangan masukkan data pribadi atau data pelajar ke deployment ini.
 
-> **Alamat aplikasi:** diberikan langsung oleh operator yang bertanggung jawab. Jangan menganggap tautan repositori ini sebagai alamat aplikasi yang sedang berjalan.
+> **Alamat aplikasi untuk walkthrough:** diberikan langsung oleh operator yang bertanggung jawab setelah URL, versi deployment, dan akun undangan diverifikasi. Jangan menganggap tautan repositori atau URL Streamlit yang belum diverifikasi sebagai aplikasi final yang siap dipakai.
 
 ## Cara mengakses versi aplikasi untuk peninjauan
 
-Aplikasi saat ini memiliki pilihan Bahasa Indonesia sebelum masuk dan pengaturan bahasa setelah masuk. Namun, akses aplikasi bukan akses publik:
+Aplikasi pada branch peninjauan memiliki pilihan Bahasa Indonesia sebelum masuk dan pengaturan bahasa setelah masuk. Namun, akses aplikasi bukan akses publik:
 
 1. Minta operator dewasa yang bertanggung jawab menyiapkan akun undangan khusus untuk peninjauan pengacara.
 2. Operator harus memastikan akun tersebut hanya berisi data sintetis/contoh dan tidak terhubung dengan data pelajar sungguhan.
@@ -35,6 +37,12 @@ Aplikasi saat ini memiliki pilihan Bahasa Indonesia sebelum masuk dan pengaturan
 - `VOCogni_INTERNAL_PREVIEW_ALLOWED_SUBJECTS` berisi OIDC subject ID yang diundang secara tepat.
 
 Jangan memasukkan subject ID, email, token, kata sandi, API key, atau rahasia deployment ke repositori. Jangan menonaktifkan gerbang akses atau memakai akun pelajar sungguhan untuk mempermudah demonstrasi. Bila konfigurasi belum siap, jangan membuka akses; berikan dokumen peninjauan secara offline terlebih dahulu.
+
+## Hasil pemeriksaan otomatis terbaru
+
+Untuk commit `0ff6690e10878c2fbad0ee31f297d8bc74ac3106`, tiga workflow lulus (Python tests, AI prototype checks, dan diagnostics checks). Satu workflow gagal: course quality audit. Dua temuan berada pada pelajaran **Adding Fractions** (`fractions/fractions_l2`): belum ada minimal dua pertanyaan verified dan belum ada minimal dua pertanyaan latihan verified. Tiga soal AI-reviewed tidak memenuhi persyaratan verifikasi manusia. Temuan ini adalah gerbang mutu konten, bukan kesimpulan hukum. Jangan mengubah status menjadi verified tanpa penelaahan manusia yang benar-benar dilakukan.
+
+Laporan audit: https://github.com/richman68899-hash/Vocogni/actions/runs/48537911937
 
 ## Apa yang dapat dan tidak dapat dibuktikan oleh demo
 
@@ -64,6 +72,7 @@ Tidak perlu menguji dengan pelajar atau menggunakan data nyata untuk walkthrough
 
 ## Dokumen utama dan pendukung
 
+- [Paket Ringkas untuk Peninjauan Pengacara](PAKET-RINGKAS-PENGACARA.md)
 - [Laporan Ruang Lingkup Peninjauan Hukum](laporan-ruang-lingkup-peninjauan-hukum.md)
 - [Indeks dokumen hukum Indonesia](README.md)
 - [Catatan Penggunaan AI dan Keamanan](ai-use-and-safety.md)
@@ -88,4 +97,3 @@ Untuk setiap isu, mohon nyatakan kesimpulan, dasar hukum, fakta tambahan yang di
 ## Batas akses dan keputusan rilis
 
 **NO-GO untuk uji coba dengan anak sungguhan dan peluncuran publik.** Pengujian internal terbatas hanya boleh menggunakan akun serta data sintetis dan harus tetap berada di bawah kendali operator dewasa yang bertanggung jawab. Perubahan bahasa, demo, dokumen, atau checklist tidak mengubah keputusan ini.
-
