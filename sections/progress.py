@@ -20,7 +20,7 @@ _PROGRESS_SECTION_DEFAULTS = {
     "overview": True,
     "topic_detail": False,
     "mastery_receipt": False,
-    "recommendations": False,
+    "recommendations": True,
     "coach": False,
     "lesson_diagnostics": False,
     "ai_summary": False,
@@ -130,14 +130,15 @@ def render():
     with _progress_section("overview", "Overview"):
         _render_overview(progress)
 
+    # Surface the next useful action directly after the overview.
+    with _progress_section("recommendations", "Recommended next steps"):
+        _render_recommendations(progress)
+
     with _progress_section("topic_detail", "Topic progress"):
         _render_topic_detail(progress)
 
     with _progress_section("mastery_receipt", "Mastery Receipt"):
         _render_mastery_receipt(progress)
-
-    with _progress_section("recommendations", "Recommended next steps"):
-        _render_recommendations(progress)
 
     with _progress_section("coach", "Coach"):
         coach.render(progress, show_heading=False)
@@ -145,7 +146,7 @@ def render():
     with _progress_section("lesson_diagnostics", "Lesson diagnostics"):
         _render_lesson_diagnostics(progress)
 
-    with _progress_section("ai_summary", "AI progress summary"):
+    with _progress_section("ai_summary", "Learning summary"):
         _render_ai_summary(profile, progress)
 
 
@@ -584,7 +585,7 @@ def _render_recommendations(progress):
         settings, "personalized_progress_recommendations"
     ):
         st.info(
-            "Personalised Progress recommendations are off. Your ordinary course "
+            "Personalized Progress recommendations are off. Your ordinary course "
             "progress and feedback still work. You can enable this panel later in "
             "Settings → Privacy & safety."
         )
@@ -596,7 +597,7 @@ def _render_recommendations(progress):
         )
         return
 
-    st.caption("Turns saved activity into suggested next actions, so you know what to practise next.")
+    st.caption("Turns saved activity into suggested next actions, so you know what to practice next.")
     recs = logic.generate_recommendations(progress)
     if recs:
         chips = "".join(f"<span class='vc-recommend-chip'>{r}</span>" for r in recs)
@@ -619,7 +620,7 @@ def _render_recommendations(progress):
     st.markdown("#### Skill trajectory")
     trajectory = adaptive_learning.build_skill_trajectories(progress, limit=5)
     st.caption(
-        "For registered maths skills, compares the latest three recorded answers "
+        "For registered math skills, compares the latest three recorded answers "
         "with the three immediately before them. Six answers are required before "
         "Vocogni reports a direction of change."
     )
@@ -814,8 +815,8 @@ def _render_recommendations(progress):
 def _render_ai_summary(profile, progress):
     st.markdown(
         "<span class='vc-muted'>A locally generated, rule-based learning summary. "
-        "It follows the AI preferences saved in Settings. No LLM, external provider, "
-        "or network request is used. The summary refreshes when its learning data or preferences change.</span>",
+        "It uses saved learning preferences and activity; it does not use an AI model, "
+        "an external provider, or a network request. The summary refreshes when its learning data or preferences change.</span>",
         unsafe_allow_html=True,
     )
 
@@ -832,7 +833,7 @@ def _render_ai_summary(profile, progress):
     has_summary = bool(st.session_state.get("ai_summary_text"))
     previous_signature = st.session_state.get("ai_summary_signature")
     manual_refresh = st.button(
-        "Generate Summary" if not has_summary else "Refresh Summary",
+        "Generate learning summary" if not has_summary else "Refresh learning summary",
         type="primary",
         key="generate_ai_progress_summary",
     )
