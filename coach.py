@@ -215,7 +215,7 @@ def _render_improvement(progress, course_id, lesson_id):
 def render(progress, show_heading=True):
     if show_heading:
         st.markdown("### Coach")
-    st.caption("Practise a specific lesson with questions from the course. Generated variants are used only when the expected answer is unambiguous.")
+    st.caption("Practice a specific lesson with questions from the course. Generated variants are used only when the expected answer is unambiguous.")
 
     courses = data.all_courses_in_order()
     if not courses:
