@@ -67,6 +67,27 @@ class SettingsPageTests(unittest.TestCase):
         self.assertFalse(settings_model.DEFAULT_SETTINGS["wrong_answer_sound"])
         self.assertFalse(settings_model.DEFAULT_SETTINGS["answer_shake"])
 
+
+    def test_space_grotesk_is_the_default_and_existing_default_is_migrated_once(self):
+        self.assertEqual(settings_model.DEFAULT_SETTINGS["font_family"], "Space Grotesk")
+        self.assertIn("Space Grotesk", settings_model.SETTING_OPTIONS["font_family"])
+
+        migrated = state._merge_settings({"font_family": "Inter"})
+        self.assertEqual(migrated["font_family"], "Space Grotesk")
+        self.assertTrue(migrated["_space_grotesk_default_migrated"])
+
+        selected_font_is_preserved = state._merge_settings({
+            "font_family": "Manrope",
+            "_space_grotesk_default_migrated": True,
+        })
+        self.assertEqual(selected_font_is_preserved["font_family"], "Manrope")
+
+        explicit_inter_is_preserved_after_migration = state._merge_settings({
+            "font_family": "Inter",
+            "_space_grotesk_default_migrated": True,
+        })
+        self.assertEqual(explicit_inter_is_preserved_after_migration["font_family"], "Inter")
+
     def test_state_defaults_match_the_canonical_settings_model(self):
         self.assertEqual(state._default_settings(), settings_model.DEFAULT_SETTINGS)
         self.assertFalse(state._default_settings()["sound"])
@@ -106,7 +127,7 @@ class SettingsPageTests(unittest.TestCase):
         self.assertEqual(settings_model.SETTING_OPTIONS["difficulty"], ["Adaptive", "Easy", "Hard"])
         self.assertFalse(settings_model.safe_value("sound", "false"))
         self.assertTrue(settings_model.safe_value("sound", "true"))
-        self.assertEqual(settings_model.safe_value("font_family", "Not a font"), "Inter")
+        self.assertEqual(settings_model.safe_value("font_family", "Not a font"), "Space Grotesk")
         self.assertEqual(settings_model.safe_value("custom_accent_color", "#aabbcc"), "#AABBCC")
         self.assertEqual(settings_model.safe_value("custom_accent_color", "bad-colour"), "#176B5B")
         self.assertEqual(settings_model.safe_value("custom_accent_color", "#FFF"), "#176B5B")
@@ -138,7 +159,7 @@ class SettingsPageTests(unittest.TestCase):
         self.assertIn("Wrong-answer shake", source)
         self.assertIn("Motion warning:", source)
         self.assertIn("Reading comfort", source)
-        self.assertIn("Interface font", source)
+        self.assertIn("Typography", source)
         self.assertIn("Background tone", source)
         self.assertIn("Corner style", source)
         self.assertIn("st.color_picker(", source)

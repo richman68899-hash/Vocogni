@@ -10,7 +10,7 @@ from string import Template
 
 _CSS_TEMPLATE = Template("""
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Source+Serif+4:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Atkinson+Hyperlegible:wght@400;700&family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Source+Serif+4:wght@400;500;600;700&display=swap');
 
 :root {
     color-scheme: $color_scheme;
@@ -154,18 +154,18 @@ hr, [data-testid="stDivider"] {
     border-radius: 8px;
     color: var(--vc-on-accent);
     display: inline-flex;
-    flex: 0 0 36px;
-    font-size: 1.03rem;
+    flex: 0 0 32px;
+    font-size: 0.94rem;
     font-weight: 700;
-    height: 36px;
+    height: 32px;
     justify-content: center;
     letter-spacing: -0.04em;
-    width: 36px;
+    width: 32px;
 }
 
 .vc-logo-text {
     color: var(--vc-text);
-    font-size: 1.23rem;
+    font-size: 1.12rem;
     font-weight: 700;
     letter-spacing: -0.055em;
     line-height: 1.15;
@@ -1614,6 +1614,78 @@ section[data-testid="stSidebar"] button[data-testid^="stBaseButton-"] {
     }
 }
 
+
+/* ------------------------------------------------------------------
+   GHOST ACTIONS + PRECISE ICON CONTROLS
+   Secondary actions stay discoverable through readable labels, focus,
+   and hover states without persistent white button rectangles.
+   ------------------------------------------------------------------ */
+.stApp .stButton > button[kind="secondary"],
+.stApp .stFormSubmitButton > button[kind="secondary"],
+.stApp button[data-testid="stBaseButton-secondary"] {
+    background: transparent !important;
+    border-color: transparent !important;
+    color: var(--vc-text) !important;
+    box-shadow: none !important;
+}
+.stApp .stButton > button[kind="secondary"]:hover,
+.stApp .stFormSubmitButton > button[kind="secondary"]:hover,
+.stApp button[data-testid="stBaseButton-secondary"]:hover {
+    background: var(--vc-surface-alt) !important;
+    border-color: transparent !important;
+    color: var(--vc-text) !important;
+}
+.stApp .stButton > button[kind="secondary"]:active,
+.stApp .stFormSubmitButton > button[kind="secondary"]:active,
+.stApp button[data-testid="stBaseButton-secondary"]:active {
+    background: var(--vc-nav-active-bg) !important;
+}
+.stApp .stButton > button[kind="secondary"]:disabled,
+.stApp .stFormSubmitButton > button[kind="secondary"]:disabled,
+.stApp button[data-testid="stBaseButton-secondary"]:disabled {
+    background: transparent !important;
+    color: var(--vc-subtext) !important;
+    opacity: 0.62 !important;
+}
+.stApp .stButton > button [data-testid="stIconMaterial"],
+.stApp .stFormSubmitButton > button [data-testid="stIconMaterial"],
+.stApp .stButton > button svg,
+.stApp .stFormSubmitButton > button svg {
+    display: inline-flex;
+    flex: 0 0 1.1em;
+    width: 1.1em;
+    height: 1.1em;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    pointer-events: none;
+    vertical-align: middle;
+}
+/* The Study Guide close control is icon-only: keep its click target
+   square, centred on the glyph, and large enough for touch input. */
+.stApp .st-key-vocogni_assistant_close button {
+    box-sizing: border-box !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 2.5rem !important;
+    min-width: 2.5rem !important;
+    max-width: 2.5rem !important;
+    height: 2.5rem !important;
+    min-height: 2.5rem !important;
+    padding: 0 !important;
+    line-height: 1 !important;
+    border: 1px solid transparent !important;
+    background: transparent !important;
+}
+.stApp .st-key-vocogni_assistant_close button:hover {
+    background: var(--vc-surface-alt) !important;
+}
+.stApp .st-key-vocogni_assistant_close button:focus-visible {
+    outline: 2px solid var(--vc-accent) !important;
+    outline-offset: 2px !important;
+}
+
 </style>
 """)
 
@@ -1712,12 +1784,13 @@ def build_css(settings: dict) -> str:
     line_height = 1.82 if settings.get("high_readability") else 1.62
     no_motion = (not settings.get("animations", True)) or settings.get("reduced_motion", False)
     font_choices = {
+        "Space Grotesk": "'Space Grotesk', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
         "Inter": "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
         "Manrope": "'Manrope', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
         "Atkinson Hyperlegible": "'Atkinson Hyperlegible', 'Inter', sans-serif",
         "Source Serif 4": "'Source Serif 4', Georgia, serif",
     }
-    font_family = font_choices.get(settings.get("font_family", "Inter"), font_choices["Inter"])
+    font_family = font_choices.get(settings.get("font_family", "Space Grotesk"), font_choices["Space Grotesk"])
     background_tone = settings.get("background_tone", "Neutral")
     corner_style = settings.get("corner_style", "Standard")
     radius_choices = {

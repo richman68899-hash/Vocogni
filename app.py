@@ -73,8 +73,8 @@ def _render_login() -> None:
     with hero:
         st.markdown(
             "<div class='vc-login-hero'>"
-            "<h1>Vocogni is a prototype.</h1>"
-            "<p class='vc-page-intro'>An early version of our learning platform is being tested and improved.</p>"
+            "<h1>Make every learning session count.</h1>"
+            "<p class='vc-page-intro'>Explore clear explanations, focused practice, and progress you can track. Vocogni is a prototype, currently available in a limited preview for invited testers.</p>"
             "</div>",
             unsafe_allow_html=True,
         )
@@ -106,7 +106,7 @@ def _render_logo() -> None:
         "vocogni_logo.png",
     )
     if os.path.exists(logo_path):
-        st.sidebar.image(logo_path, width=188)
+        st.sidebar.image(logo_path, width=132)
     else:
         st.sidebar.markdown(
             "<div class='vc-logo-wrap'>"
@@ -116,7 +116,7 @@ def _render_logo() -> None:
             unsafe_allow_html=True,
         )
     st.sidebar.markdown(
-        "<div class='vc-sidebar-tagline'>Understand <span>·</span> Practise <span>·</span> Apply</div>",
+        "<div class='vc-sidebar-tagline'>Understand <span>·</span> Practise <span>·</span> Progress</div>",
         unsafe_allow_html=True,
     )
     st.sidebar.markdown("<hr class='vc-sidebar-divider'>", unsafe_allow_html=True)
@@ -535,6 +535,10 @@ def main() -> None:
     state.init_session_state()
     if not _load_persistent_state_safely():
         return
+
+    # Restore the last active lesson after a full browser refresh. The lesson
+    # pointer and answer drafts are durable; the live Streamlit flow is not.
+    state.restore_active_lesson_session()
 
     # Apply the learner's saved theme before rendering any authenticated UI.
     # This avoids a late style injection after the page content has appeared.
