@@ -1472,7 +1472,7 @@ def _render_intro(
 # ===========================================================================
 
 def _render_diagnostic(lesson, course_id) -> None:
-    """Collect and save the one-time baseline diagnostic for a configured lesson."""
+    """Collect a one-time baseline diagnostic while autosaving unfinished inputs."""
     config = lesson.get("diagnostic", {})
     errors = diagnostics.validate_diagnostic_config(config)
     if errors:
@@ -1489,47 +1489,72 @@ def _render_diagnostic(lesson, course_id) -> None:
     )
     answers = {}
     confidence = {}
-    with st.form(f"lesson_diagnostic_{lesson['id']}", clear_on_submit=False):
-        for index, question in enumerate(config["questions"], start=1):
-            st.markdown(f"**Question {index} of {len(config['questions'])}**")
-            st.markdown(f"#### {question['prompt']}")
-            st.caption(f"Skill checked: {question['skill_tag']}")
-            key = f"diagnostic_answer_{lesson['id']}_{question['id']}"
-            if question["type"] == "mc":
-                answers[question["id"]] = st.radio(
-                    "Choose one answer", question.get("options", []),
-                    index=None, key=key,
-                )
-            elif question["type"] == "open_ended":
-                answers[question["id"]] = st.text_area(
-                    "Write your answer and working", key=key, height=110
-                )
-            else:
-                raw = st.text_input("Your answer", key=key)
-                if raw.strip():
-                    try:
-                        number = float(raw.strip())
-                        answers[question["id"]] = (
-                            int(number) if question.get("whole_number") and number.is_integer() else number
-                        )
-                    except ValueError:
-                        answers[question["id"]] = raw
-                else:
-                    answers[question["id"]] = None
-            confidence[question["id"]] = st.selectbox(
-                "Confidence (optional)",
-                options=[None, "guessing", "somewhat_sure", "very_sure"],
-                index=0,
-                format_func=lambda value: (
-                    "Not recorded" if value is None
-                    else diagnostics.CONFIDENCE_LABELS[value]
-                ),
-                key=f"diagnostic_confidence_{lesson['id']}_{question['id']}",
+
+    def restore_widget(key, draft_id):
+        draft = state.get_lesson_input_draft(
+            st.session_state.progress, course_id, lesson["id"], draft_id
+        )
+        if key not in st.session_state and "value" in draft:
+            st.session_state[key] = draft["value"]
+
+    # Deliberately not wrapped in st.form: form widgets do not emit changes
+    # until submission, which prevents autosaving unfinished diagnostic work.
+    for index, question in enumerate(config["questions"], start=1):
+        qid = str(question["id"])
+        st.markdown(f"**Question {index} of {len(config['questions'])}**")
+        st.markdown(f"#### {question['prompt']}")
+        st.caption(f"Skill checked: {question['skill_tag']}")
+        key = f"diagnostic_answer_{lesson['id']}_{qid}"
+        draft_id = f"diagnostic:{qid}:answer"
+        restore_widget(key, draft_id)
+        callback_args = (course_id, lesson["id"], draft_id, key, question["type"])
+        if question["type"] == "mc":
+            answers[question["id"]] = st.radio(
+                "Choose one answer", question.get("options", []),
+                index=None, key=key,
+                on_change=state.save_lesson_input_draft, args=callback_args,
             )
-        submitted = st.form_submit_button(
-            "Submit diagnostic", type="primary", use_container_width=True
+        elif question["type"] == "open_ended":
+            answers[question["id"]] = st.text_area(
+                "Write your answer and working", key=key, height=110,
+                on_change=state.save_lesson_input_draft, args=callback_args,
+            )
+        else:
+            raw = st.text_input(
+                "Your answer", key=key,
+                on_change=state.save_lesson_input_draft, args=callback_args,
+            )
+            if raw.strip():
+                try:
+                    number = float(raw.strip())
+                    answers[question["id"]] = (
+                        int(number) if question.get("whole_number") and number.is_integer() else number
+                    )
+                except ValueError:
+                    answers[question["id"]] = raw
+            else:
+                answers[question["id"]] = None
+
+        confidence_key = f"diagnostic_confidence_{lesson['id']}_{qid}"
+        confidence_draft_id = f"diagnostic:{qid}:confidence"
+        restore_widget(confidence_key, confidence_draft_id)
+        confidence[question["id"]] = st.selectbox(
+            "Confidence (optional)",
+            options=[None, "guessing", "somewhat_sure", "very_sure"],
+            index=0,
+            format_func=lambda value: (
+                "Not recorded" if value is None
+                else diagnostics.CONFIDENCE_LABELS[value]
+            ),
+            key=confidence_key,
+            on_change=state.save_lesson_input_draft,
+            args=(course_id, lesson["id"], confidence_draft_id, confidence_key, "select"),
         )
 
+    submitted = st.button(
+        "Submit diagnostic", type="primary", use_container_width=True,
+        key=f"submit_diagnostic_{lesson['id']}",
+    )
     if not submitted:
         return
 
@@ -1549,9 +1574,7 @@ def _render_diagnostic(lesson, course_id) -> None:
         return
 
     try:
-        result = diagnostics.evaluate_diagnostic(
-            config, answers, confidence=confidence
-        )
+        result = diagnostics.evaluate_diagnostic(config, answers, confidence=confidence)
     except (TypeError, ValueError) as exc:
         st.error(f"Diagnostic could not be scored: {exc}")
         return
@@ -1569,20 +1592,23 @@ def _render_diagnostic(lesson, course_id) -> None:
                 "marking_points": item.get("marking_points", []),
             }
         learning_memory.record_attempt(
-            st.session_state.progress,
-            course_id,
-            lesson["id"],
-            lesson.get("title", lesson["id"]),
-            question,
-            bool(item.get("correct")),
-            marking,
-            source="diagnostic",
+            st.session_state.progress, course_id, lesson["id"],
+            lesson.get("title", lesson["id"]), question,
+            bool(item.get("correct")), marking, source="diagnostic",
         )
 
     records[lesson["id"]] = result
     prog["started"] = True
     state.mark_persistent_dirty()
     if state.flush_persistent_save():
+        # Remove only this diagnostic's drafts after the scored result is durable.
+        drafts = prog.get("lesson_drafts", {}).get(lesson["id"], {})
+        for question in config["questions"]:
+            qid = str(question["id"])
+            drafts.pop(f"diagnostic:{qid}:answer", None)
+            drafts.pop(f"diagnostic:{qid}:confidence", None)
+        state.mark_persistent_dirty()
+        state.flush_persistent_save()
         st.rerun()
     else:
         st.error(
@@ -1590,7 +1616,6 @@ def _render_diagnostic(lesson, course_id) -> None:
             "before refreshing or leaving this lesson; otherwise the one-time result "
             "may not be preserved across sessions."
         )
-
 
 def _render_diagnostic_result(lesson, course_id, result) -> None:
     """Show score, flagged weaknesses, placement rationale, and the route entry."""
@@ -1842,6 +1867,13 @@ def _render_question(
     answer_key = (
         f"answer_{lesson['id']}_{flow.get('attempt_number', 1)}_{question['id']}"
     )
+    # Restore a server-saved unfinished response before creating the widget.
+    draft_id = f"{question['id']}:{flow.get('attempt_number', 1)}"
+    saved_draft = state.get_lesson_input_draft(
+        st.session_state.progress, course_id, lesson["id"], draft_id
+    )
+    if answer_key not in st.session_state and "value" in saved_draft:
+        st.session_state[answer_key] = saved_draft["value"]
 
     # -----------------------------------------------------------------------
     # Answer input
@@ -1854,6 +1886,8 @@ def _render_question(
             question["options"],
             index=None,
             key=answer_key,
+            on_change=state.save_lesson_input_draft,
+            args=(course_id, lesson["id"], draft_id, answer_key, "single_choice"),
         )
 
         user_answer = choice
@@ -1872,6 +1906,8 @@ def _render_question(
             key=answer_key,
             height=160,
             placeholder="Write your answer, including reasoning and units where relevant.",
+            on_change=state.save_lesson_input_draft,
+            args=(course_id, lesson["id"], draft_id, answer_key, "text"),
         )
         can_submit = bool(user_answer and user_answer.strip())
 
@@ -1926,6 +1962,8 @@ def _render_question(
             step=step,
             format=fmt,
             key=answer_key,
+            on_change=state.save_lesson_input_draft,
+            args=(course_id, lesson["id"], draft_id, answer_key, "numeric"),
         )
 
         can_submit = True
@@ -2012,6 +2050,11 @@ def _render_question(
                 }
             )
 
+        lesson_drafts = (
+            st.session_state.progress.get(course_id, {})
+            .get("lesson_drafts", {}).get(lesson["id"], {})
+        )
+        lesson_drafts.pop(draft_id, None)
         state.mark_persistent_dirty()
 
         # ---------------------------------------------------------------

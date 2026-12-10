@@ -606,6 +606,41 @@ def build_learner_data_export_json() -> str:
 # DIRTY-STATE MANAGEMENT
 # ===========================================================================
 
+def save_lesson_input_draft(course_id: str, lesson_id: str, input_id: str, widget_key: str, input_type: str) -> None:
+    """Capture a learner's unfinished answer in the existing per-learner progress record.
+
+    This is server-side autosave: Streamlit must first receive the widget event.
+    Browser-local crash recovery is a separate layer and is not implied here.
+    """
+    if not all(isinstance(value, str) and value.strip() for value in (
+        course_id, lesson_id, input_id, widget_key, input_type
+    )):
+        return
+    value = st.session_state.get(widget_key)
+    if isinstance(value, str) and len(value) > 20000:
+        value = value[:20000]
+    if isinstance(value, (list, tuple)) and len(value) > 100:
+        value = list(value)[:100]
+    course_progress = get_course_progress(course_id)
+    drafts = course_progress.setdefault("lesson_drafts", {})
+    lesson_drafts = drafts.setdefault(lesson_id, {})
+    lesson_drafts[input_id] = {
+        "value": deepcopy(value),
+        "input_type": input_type,
+        "updated_at": datetime.now(timezone.utc).isoformat(),
+    }
+    mark_persistent_dirty()
+
+
+def get_lesson_input_draft(progress: dict[str, Any], course_id: str, lesson_id: str, input_id: str) -> dict[str, Any]:
+    """Return a defensive copy of one saved unfinished lesson input."""
+    course_progress = progress.get(course_id, {}) if isinstance(progress, dict) else {}
+    drafts = course_progress.get("lesson_drafts", {}) if isinstance(course_progress, dict) else {}
+    lesson_drafts = drafts.get(lesson_id, {}) if isinstance(drafts, dict) else {}
+    draft = lesson_drafts.get(input_id, {}) if isinstance(lesson_drafts, dict) else {}
+    return deepcopy(draft) if isinstance(draft, dict) else {}
+
+
 def mark_persistent_dirty() -> None:
     """
     Mark durable learner state as changed.
