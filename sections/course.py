@@ -313,7 +313,7 @@ def render_course_detail() -> None:
                 "It helps choose a suitable starting point; it is not a graded school test."
             )
         else:
-            st.caption("Your next unfinished lesson is ready. You can also choose any unlocked lesson below.")
+            st.caption("Pick up where you left off, or choose another available lesson below.")
         if st.button(
             quick_label,
             key=f"course_quick_continue_{course_id}",
@@ -1900,7 +1900,7 @@ def _render_question(
     if question["type"] == "mc":
 
         choice = st.radio(
-            "Your answer:",
+            "Choose your answer:",
             question["options"],
             index=None,
             key=answer_key,
@@ -1916,17 +1916,17 @@ def _render_question(
 
         st.caption(
             f"Mark allocation: {question.get('max_marks', 1)} marks. "
-            "Show the relevant formula, reasoning, equation, or calculation. "
-            "A terminology warning will not change your answer automatically."
+            "Show your method and reasoning. Include equations and units where relevant."
         )
         user_answer = st.text_area(
-            "Your answer and working:",
+            "Your answer and reasoning:",
             key=answer_key,
             height=160,
-            placeholder="Write your answer, including reasoning and units where relevant.",
+            placeholder="Explain your approach. Include equations, reasoning, and units where relevant.",
             on_change=state.save_lesson_input_draft,
             args=(course_id, lesson["id"], draft_id, answer_key, "text"),
         )
+        st.caption("Your draft is saved automatically as you work.")
         can_submit = bool(user_answer and user_answer.strip())
 
     else:
@@ -1991,7 +1991,7 @@ def _render_question(
     # -----------------------------------------------------------------------
 
     if st.button(
-        "Submit Answer",
+        "Check answer",
         type="primary",
         disabled=not can_submit,
         key=f"submit_answer_{lesson['id']}_{flow.get('attempt_number', 1)}_{question['id']}",
