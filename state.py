@@ -518,6 +518,15 @@ def _merge_settings(
     if isinstance(saved_settings, dict):
         settings.update(saved_settings)
 
+    # One-time migration: Inter was the previous product default. Move only
+    # records that have not yet been migrated and still use that old default;
+    # preserve later, explicit typography choices.
+    font_migration_key = "_space_grotesk_default_migrated"
+    if not settings.get(font_migration_key):
+        if settings.get("font_family") == "Inter":
+            settings["font_family"] = "Space Grotesk"
+        settings[font_migration_key] = True
+
     # Persisted records may contain older string booleans or malformed values.
     # Normalize known fields before UI code consumes them, while preserving
     # unknown keys for forward compatibility.
