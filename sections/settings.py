@@ -47,7 +47,7 @@ def _ensure_widget_state(settings: dict[str, Any]) -> None:
             st.session_state[widget_key] = valid_value
             continue
 
-        # Normalize malformed saved/widget values (notably custom hex colours),
+        # Normalize malformed saved/widget values (notably custom hex colors),
         # while preserving valid choices already made in the current rerun.
         normalized = _safe_value(setting_key, current_value)
         if normalized != current_value:
@@ -185,16 +185,13 @@ def render() -> None:
 
     sections = [
         ("General", "Quick setups and guided tour"),
-        ("Appearance", "Theme, typography and colours"),
+        ("Appearance", "Theme, typography and colors"),
         ("Learning", "Feedback and hint preferences"),
         ("Focus & sound", "Motion and answer sounds"),
         ("Reading comfort", "Text and spacing"),
-        ("Notifications", "Notification preferences"),
         ("Account", "Account and sign-in options"),
         ("Privacy & safety", "Privacy notices and AI safety"),
-        ("Socials", "Community links and social channels"),
         ("AI", "AI learning support and provider information"),
-        ("Upgrade", "Plans and premium features"),
         ("Misc", "About Vocogni and other options"),
     ]
     active_section = st.session_state.get("settings_active_section", "General")
@@ -203,14 +200,14 @@ def render() -> None:
         st.session_state.settings_active_section = active_section
 
     # Group the settings destinations by task so the page is scannable
-    # without presenting twelve equally weighted buttons in one grid.
+    # without presenting every available destination as an equally weighted button.
     st.markdown("### Settings categories")
     st.caption(f"Currently viewing **{active_section}**")
     category_groups = [
-        ("Personalize", [("General", "Quick setups and guided tour"), ("Appearance", "Theme, typography and colours"), ("Focus & sound", "Motion and answer sounds"), ("Reading comfort", "Text and spacing")]),
+        ("Personalize", [("General", "Quick setups and guided tour"), ("Appearance", "Theme, typography and colors"), ("Focus & sound", "Motion and answer sounds"), ("Reading comfort", "Text and spacing")]),
         ("Learning", [("Learning", "Feedback and hint preferences"), ("AI", "AI learning support and provider preferences")]),
         ("Account & privacy", [("Account", "Account and sign-in options"), ("Privacy & safety", "Privacy notices and AI safety")]),
-        ("More", [("Notifications", "Notification preferences"), ("Socials", "Community links and social channels"), ("Upgrade", "Plans and premium features"), ("Misc", "About Vocogni and other options")]),
+        ("More", [("Misc", "About Vocogni and other options")]),
     ]
     group_cols = st.columns(2, gap="medium")
     for group_index, (group_name, destinations) in enumerate(category_groups):
@@ -289,7 +286,7 @@ def render() -> None:
         # half-width column. Group the controls by what they change.
         with st.container(border=True):
             st.subheader("Appearance")
-            st.caption("Personalize the typeface, colour mood, and shape of your workspace.")
+            st.caption("Personalize the typeface, color mood, and shape of your workspace.")
             theme_col, style_col, accent_col = st.columns([1, 1, 1.05], gap="large")
 
             with theme_col:
@@ -338,19 +335,19 @@ def render() -> None:
 
             with accent_col:
                 st.toggle(
-                    "Use a custom accent colour",
+                    "Use a custom accent color",
                     key=SETTING_WIDGET_KEYS["use_custom_accent"],
                     on_change=_persist_setting_widget,
                     args=("use_custom_accent",),
                     help="Customize buttons, links, progress indicators, and active navigation.",
                 )
                 st.color_picker(
-                    "Accent colour",
+                    "Accent color",
                     key=SETTING_WIDGET_KEYS["custom_accent_color"],
                     on_change=_persist_setting_widget,
                     args=("custom_accent_color",),
                     disabled=not st.session_state[SETTING_WIDGET_KEYS["use_custom_accent"]],
-                    help="Low-contrast colours are adjusted automatically to keep controls readable.",
+                    help="Low-contrast colors are adjusted automatically to keep controls readable.",
                 )
 
             st.caption("Your choices apply across Vocogni and save automatically.")
@@ -487,7 +484,7 @@ def render() -> None:
                     args=("high_readability",),
                     help="Increases line spacing to make longer text blocks easier to track.",
                 )
-                st.caption("These options change display and motion only, not lesson content. Typography, colour, and card shape are controlled above.")
+                st.caption("These options change display and motion only, not lesson content. Typography, color, and card shape are controlled above.")
 
 
 
@@ -503,12 +500,6 @@ def render() -> None:
             )
         with info_col:
             st.caption("Your preferences save automatically. A brief confirmation appears after a successful save; any save error stays visible in the sidebar.")
-
-    if active_section == "Notifications":
-        with st.container(border=True):
-            st.subheader("Notifications")
-            st.caption("Notification controls will be added here in a future update.")
-            st.info("No notification preferences are available yet.")
 
     if active_section == "Account":
         with st.container(border=True):
@@ -542,12 +533,6 @@ def render() -> None:
                 "Full account deletion and external-provider data requests "
                 "are not yet available in this prototype."
             )
-
-    if active_section == "Socials":
-        with st.container(border=True):
-            st.subheader("Vocogni Socials")
-            st.caption("Official community and social channels will appear here.")
-            st.info("Social links are not configured yet. Only verified official links will be listed.")
 
     if active_section == "AI":
         st.subheader("AI preferences")
@@ -787,18 +772,12 @@ def render() -> None:
             "hosted-model capabilities are stored for future use but have no effect on this offline summary."
         )
 
-    if active_section == "Upgrade":
-        with st.container(border=True):
-            st.subheader("Upgrade Vocogni")
-            st.caption("Plan information and premium feature comparisons will be shown here.")
-            st.info("No paid plans or upgrade actions are currently available.")
-
     if active_section == "Misc":
         with st.container(border=True):
-            st.subheader("More")
-            st.caption("Additional product information and small utilities.")
+            st.subheader("About Vocogni")
+            st.caption("Vocogni is a learning prototype. Some planned services are not available in this preview.")
             st.markdown(f"**Vocogni version:** {APP_VERSION}")
-            st.caption("Thanks for learning with Vocogni.")
+            st.caption("Notifications, community channels, and paid plans will appear here only when they are ready.")
 
     ai_preferences = {
         key: st.session_state.get(key, default)

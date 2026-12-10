@@ -21,6 +21,17 @@ class LocalizationTests(unittest.TestCase):
         source = "New experimental interface notice"
         self.assertEqual(i18n.translate_text(source, "Bahasa Indonesia"), source)
 
+    def test_new_ui_copy_has_indonesian_translations(self):
+        self.assertEqual(i18n.translate_text("Learning summary", "id"), "Ringkasan pembelajaran")
+        self.assertEqual(i18n.translate_text("Generate learning summary", "id"), "Buat ringkasan pembelajaran")
+        self.assertEqual(
+            i18n.translate_text(
+                "Your draft saves automatically after each change reaches Vocogni. Wait for the saved confirmation before refreshing or closing this page.",
+                "id",
+            ),
+            "Draf jawaban disimpan otomatis setelah perubahan diterima oleh Vocogni. Tunggu konfirmasi bahwa data telah tersimpan sebelum memuat ulang atau menutup halaman ini.",
+        )
+
     def test_markdown_and_html_structure_is_preserved(self):
         source = "<h4>Your results</h4>"
         self.assertEqual(

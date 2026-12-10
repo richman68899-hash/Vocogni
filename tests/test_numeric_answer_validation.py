@@ -1,5 +1,6 @@
-"""Regression tests for the framework-free answer checker."""
+"""Regression tests for numeric checking and the learner numeric-input UI."""
 import unittest
+from pathlib import Path
 
 import logic
 
@@ -12,6 +13,15 @@ class NumericAnswerValidationTests(unittest.TestCase):
             "answer": 1,
             "tolerance": 0.01,
         }
+
+    def test_numeric_question_starts_blank_and_requires_an_explicit_value(self):
+        source = (Path(__file__).resolve().parents[1] / "sections" / "course.py").read_text(encoding="utf-8")
+        start = source.index('user_answer = st.number_input(', source.index('def _render_question'))
+        end = source.index('can_submit = user_answer is not None', start)
+        widget_block = source[start:end]
+        self.assertIn("value=None", widget_block)
+        self.assertIn('placeholder="Enter a number"', widget_block)
+        self.assertIn("can_submit = user_answer is not None", source)
 
     def test_accepts_valid_numeric_values(self):
         self.assertTrue(logic.check_answer(self.question, 1))

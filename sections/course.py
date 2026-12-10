@@ -1926,7 +1926,7 @@ def _render_question(
             on_change=state.save_lesson_input_draft,
             args=(course_id, lesson["id"], draft_id, answer_key, "text"),
         )
-        st.caption("Your draft is saved automatically as you work.")
+        st.caption("Your draft saves automatically after each change reaches Vocogni. Wait for the saved confirmation before refreshing or closing this page.")
         can_submit = bool(user_answer and user_answer.strip())
 
     else:
@@ -1977,6 +1977,8 @@ def _render_question(
 
         user_answer = st.number_input(
             "Your answer:",
+            value=None,
+            placeholder="Enter a number",
             step=step,
             format=fmt,
             key=answer_key,
@@ -1984,7 +1986,8 @@ def _render_question(
             args=(course_id, lesson["id"], draft_id, answer_key, "numeric"),
         )
 
-        can_submit = True
+        # Zero is valid, so use None—not 0—to represent an empty input.
+        can_submit = user_answer is not None
 
     # -----------------------------------------------------------------------
     # Submit answer
