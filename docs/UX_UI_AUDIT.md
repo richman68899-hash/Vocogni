@@ -4,15 +4,15 @@
 
 ## Confirmed implementation defects
 
-1. **Numeric questions can begin with zero and submit without an answer.** In `sections/course.py`, the numeric `st.number_input` used Streamlit's default zero and set `can_submit = True`. A learner could submit an untouched field as zero. Fix with a blank `None` value and enable submission only after an explicit numeric value exists. Zero must remain a valid answer.
+1. **Numeric questions can begin with zero and submit without an answer.** In `sections/course.py`, the numeric `st.number_input` used Streamlit's default zero and set `can_submit = True`. A learner could submit an untouched field as zero. **Implemented in this branch:** initialize the field with a blank `None` value and enable submission only after an explicit numeric value exists. An intentional zero remains valid.
 
-2. **A deterministic local summary is labelled as AI.** The Progress panel is titled “AI progress summary”, but its renderer explicitly says it is locally generated, rule-based, and makes no LLM, provider, or network request. Rename it “Learning summary” and describe its actual mechanism.
+2. **A deterministic local summary is labelled as AI.** The Progress panel is titled “AI progress summary”, but its renderer explicitly says it is locally generated, rule-based, and makes no LLM, provider, or network request. **Implemented in this branch:** rename it “Learning summary” and describe its actual local, rule-based mechanism.
 
-3. **The Profile page contains a dead-end shop button.** The shopping-bag button opens a panel that says the shop is being prepared and earning/spending are not enabled. Remove the false interactive affordance; keep the balance read-only and explain that the shop is unavailable in this preview.
+3. **The Profile page contains a dead-end shop button.** The shopping-bag button opens a panel that says the shop is being prepared and earning/spending are not enabled. **Implemented in this branch:** remove the false interactive affordance, keep the balance read-only, and explain that the shop is unavailable in this preview.
 
-4. **The autosave caption overpromises.** Server-side Streamlit callbacks can persist a change only after the browser sends it to the server. A refresh or disconnection before that event is received can lose the latest edit. Explain the save boundary and tell learners to wait for the saved confirmation. This is not browser-local crash recovery or offline persistence.
+4. **The autosave caption overpromises.** Server-side Streamlit callbacks can persist a change only after the browser sends it to the server. A refresh or disconnection before that event is received can lose the latest edit. **Implemented in this branch:** clarify the server-receipt boundary and tell learners to wait for the saved confirmation. This is not browser-local crash recovery or offline persistence.
 
-5. **The Progress page hides the next-action panel by default.** The Overview is open, but Recommended next steps is collapsed. New layouts should put the next action immediately after the overview and show it initially. Existing saved expander preferences should continue to be respected.
+5. **The Progress page hides the next-action panel by default.** The Overview is open, but Recommended next steps is collapsed. **Implemented in this branch:** place Recommended next steps immediately after Overview and open it by default for new layouts. Existing saved section preferences are retained.
 
 6. **Interface English mixes US and UK spelling.** The learner-facing shell and controls mix “Practice” with “Practise”, “Personalize” with “Personalised”, and “color” with “colour”. Standardize the application interface on US English. Keep established Cambridge course content unchanged where British English is appropriate.
 
@@ -20,7 +20,7 @@
 
 7. **Profile data minimization.** The profile editor offers optional fields such as age, gender, and country alongside learning-related preferences. Review the purpose and necessity of every field before learner release; remove any field with no clear product purpose. This is a privacy-by-design recommendation, not a conclusion that the current code violates a law.
 
-8. **Future-facing Settings destinations.** Settings lists Notifications, Socials, Upgrade, and Misc alongside operational settings. Some destinations explicitly state that controls or paid plans are not available. Mark planned functionality as “Coming later”, disable unavailable actions, or remove empty destinations until they have real functionality.
+8. **Future-facing Settings destinations.** The baseline exposed Notifications, Socials, and Upgrade destinations even though these screens contained only placeholder messages. **Implemented in this branch:** remove those empty destinations from navigation and mention them as planned services in About Vocogni. Reintroduce them when the corresponding features are functional.
 
 9. **Save behavior is not fully consistent.** Settings and some learning flows autosave, while Profile edits require an explicit Save Profile action. Either model can work, but every edit surface should communicate its save behavior consistently and use the same visible save-status vocabulary.
 
