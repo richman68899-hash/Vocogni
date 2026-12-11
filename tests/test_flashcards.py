@@ -19,6 +19,7 @@ class FlashcardDomainTests(unittest.TestCase):
         )
         card = self.library["cards"][card_id]
         self.assertEqual(card["panels"][0]["type"], "explanation")
+        self.assertEqual(self.library["decks"][0]["card_ids"], [card_id])
         self.assertEqual(card["question_variants"][0]["answer"], "4")
 
     def test_rejects_invalid_deck_and_mcq(self):
@@ -58,7 +59,7 @@ class FlashcardDomainTests(unittest.TestCase):
         flashcards.create_card(self.library, other_deck, "Q3", "A3")
         session = flashcard_scheduler.build_session(self.library, deck_id=self.deck_id, limit=1)
         self.assertEqual(len(session), 1)
-        self.assertIn(session[0]["card_id"], {first, next(iter(self.library["cards"]))})
+        self.assertEqual(session[0]["card_id"], first)
 
     def test_normalization_drops_orphaned_and_malformed_records(self):
         raw = {
@@ -80,6 +81,7 @@ class FlashcardDomainTests(unittest.TestCase):
         self.assertNotIn(card_id, self.library["cards"])
         self.assertNotIn(card_id, self.library["review_state"])
         self.assertFalse(self.library["review_events"])
+        self.assertNotIn(card_id, self.library["decks"][0]["card_ids"])
 
 
 if __name__ == "__main__":
