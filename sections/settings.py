@@ -522,7 +522,7 @@ def render() -> None:
                     use_container_width=True,
                 )
             st.caption(
-                "Includes your saved profile, learning progress, notes, "
+                "Includes your saved profile, learning progress, flashcard decks and review history, notes, "
                 "whiteboards, folders, milestones, streak-garden state, and "
                 "settings. The snapshot may include unsaved changes."
             )
