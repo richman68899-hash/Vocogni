@@ -106,7 +106,7 @@ def save_synthetic_learner_backup(snapshot: dict[str, Any]) -> None:
         raise TypeError("The learner backup must be a dictionary.")
 
     required_keys = {
-        "profile", "progress", "notes", "whiteboards", "note_folders",
+        "profile", "progress", "flashcard_library", "notes", "whiteboards", "note_folders",
         "next_note_folder_id", "milestones", "next_milestone_id",
         "settings", "streak_garden", "next_note_id",
     }
