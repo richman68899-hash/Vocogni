@@ -181,7 +181,7 @@ def create_deck(library: dict, title: str, subject_id: str = "mathematics", cour
     deck_id = "deck_" + uuid4().hex
     library["decks"].append({
         "deck_id": deck_id, "title": title, "subject_id": str(subject_id)[:80],
-        "course_id": course_id, "created_at": _now_iso(), "updated_at": _now_iso(),
+        "course_id": course_id, "card_ids": [], "created_at": _now_iso(), "updated_at": _now_iso(),
     })
     return deck_id
 
@@ -209,6 +209,9 @@ def create_card(library: dict, deck_id: str, front: str, back: str, *, panels=No
     if variant:
         add_mcq_variant(card, **variant)
     library["cards"][card_id] = card
+    deck = next(item for item in library["decks"] if item["deck_id"] == deck_id)
+    deck.setdefault("card_ids", []).append(card_id)
+    deck["updated_at"] = _now_iso()
     return card_id
 
 
