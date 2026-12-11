@@ -261,6 +261,9 @@ def update_card(library: dict, card_id: str, *, front: str, back: str, panels: l
             add_panel(card, panel.get("type"), panel.get("title"), panel.get("content"))
     card["card_version"] += 1
     card["updated_at"] = _now_iso()
+    # A content change invalidates the previous due schedule; historical
+    # events remain available with their original card_version.
+    library["review_state"].pop(card_id, None)
 
 
 def delete_card(library: dict, card_id: str) -> None:
