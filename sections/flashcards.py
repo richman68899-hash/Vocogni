@@ -202,6 +202,7 @@ def _render_create(library: dict) -> None:
         panel_type = st.selectbox("Panel type", ["explanation", "worked_example", "hint", "visual", "common_mistake", "related_concept"])
         panel_title = st.text_input("Panel title")
         panel_content = st.text_area("Panel content", max_chars=fc.MAX_TEXT)
+        additional_panels_raw = st.text_area("Additional panels (one per line: type | title | content)", help="Supported types: explanation, worked_example, hint, visual, common_mistake, related_concept. Use | between the three fields.")
         st.markdown("**Optional multiple-choice variant**")
         mcq_prompt = st.text_input("MCQ prompt")
         options_text = st.text_area("Options (one per line; leave blank to skip)")
@@ -213,6 +214,11 @@ def _render_create(library: dict) -> None:
             panels = []
             if panel_title.strip() or panel_content.strip():
                 panels.append({"type": panel_type, "title": panel_title, "content": panel_content})
+            for line in additional_panels_raw.splitlines():
+                parts = [part.strip() for part in line.split("|", 2)]
+                if len(parts) != 3:
+                    raise ValueError("Each additional panel must use: type | title | content")
+                panels.append({"type": parts[0], "title": parts[1], "content": parts[2]})
             variant = None
             if mcq_prompt.strip() or options_text.strip() or correct_option.strip():
                 options = [line.strip() for line in options_text.splitlines() if line.strip()]
