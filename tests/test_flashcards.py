@@ -61,6 +61,16 @@ class FlashcardDomainTests(unittest.TestCase):
         self.assertEqual(len(session), 1)
         self.assertEqual(session[0]["card_id"], first)
 
+    def test_mcq_session_excludes_cards_without_question_variants(self):
+        flashcards.create_card(self.library, self.deck_id, "Recall only", "Answer")
+        flashcards.create_card(
+            self.library, self.deck_id, "Has quiz", "Answer",
+            variant={"prompt": "Pick", "options": ["A", "B"], "answer": "A"},
+        )
+        session = flashcard_scheduler.build_session(self.library, activity="mcq")
+        self.assertEqual(len(session), 1)
+        self.assertEqual(session[0]["front"], "Has quiz")
+
     def test_normalization_drops_orphaned_and_malformed_records(self):
         raw = {
             "decks": [{"deck_id": "d", "title": "Deck"}],
