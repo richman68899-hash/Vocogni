@@ -683,6 +683,7 @@ def _build_default_persistent_state() -> dict[str, Any]:
     return {
         "profile": _default_profile(),
         "progress": _default_progress(),
+        "flashcard_library": flashcard_logic.empty_library(),
         "notes": [],
         "whiteboards": [],
         "note_folders": [],
@@ -1083,6 +1084,7 @@ def load_saved_learner_state(*, force_reload: bool = False) -> None:
         "settings",
         "next_note_id",
         "streak_garden",
+        "flashcard_library",
     }
 
     looks_like_full_state = any(
