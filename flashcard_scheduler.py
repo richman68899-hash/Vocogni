@@ -19,6 +19,8 @@ def build_session(library: dict[str, Any], *, deck_id: str | None = None, activi
     candidates = get_due_cards(library, activity, now)
     if deck_id:
         candidates = [card for card in candidates if card["deck_id"] == deck_id]
+    if activity == "mcq":
+        candidates = [card for card in candidates if card.get("question_variants")]
     return candidates[:limit]
 
 
