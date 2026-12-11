@@ -154,6 +154,18 @@ def _render_decks(library: dict) -> None:
                             st.markdown(f"**{panel['title']}**")
                             st.markdown(panel["content"])
                         st.caption(f"Version {card['card_version']}")
+                        with st.form(f"fc_edit_form_{card['card_id']}"):
+                            edited_front = st.text_area("Edit front / question", value=card["front"], key=f"fc_edit_front_{card['card_id']}", max_chars=fc.MAX_TEXT)
+                            edited_back = st.text_area("Edit back / answer", value=card["back"], key=f"fc_edit_back_{card['card_id']}", max_chars=fc.MAX_TEXT)
+                            edited = st.form_submit_button("Save card changes")
+                        if edited:
+                            try:
+                                fc.update_card(library, card["card_id"], front=edited_front, back=edited_back)
+                                _save()
+                                st.success("Card updated. Its content version has been incremented.")
+                                st.rerun()
+                            except ValueError as exc:
+                                st.error(str(exc))
                         if st.button("Delete card", key=f"fc_delete_{card['card_id']}"):
                             fc.delete_card(library, card["card_id"])
                             _save()
