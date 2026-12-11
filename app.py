@@ -22,6 +22,7 @@ from vocogni_ai import render_assistant
 from legal_notices import render_legal_notices
 
 from sections import browse as browse_section
+from sections import flashcards as flashcards_section
 from sections import notes as notes_section
 from sections import profile as profile_section
 from sections import progress as progress_section
@@ -32,6 +33,7 @@ NAV_ITEMS = [
     # Put the primary learner action first; supporting areas follow the learning loop.
     ("Learn", "Browse"),
     ("Progress", "Progress"),
+    ("Flashcards", "Flashcards"),
     ("Notes", "Notes"),
     ("Profile", "Profile"),
     ("Settings", "Settings"),
@@ -40,6 +42,7 @@ NAV_ITEMS = [
 SECTION_RENDERERS = {
     "Profile": profile_section.render,
     "Progress": progress_section.render,
+    "Flashcards": flashcards_section.render,
     "Browse": browse_section.render,
     "Notes": notes_section.render,
     "Settings": settings_section.render,
@@ -301,6 +304,7 @@ def _request_uses_loopback_host() -> bool:
 _LOCAL_PERSISTENT_STATE_KEYS = {
     "profile",
     "progress",
+    "flashcard_library",
     "notes",
     "whiteboards",
     "note_folders",
