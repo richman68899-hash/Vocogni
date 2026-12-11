@@ -198,6 +198,7 @@ def build_synthetic_learner_state() -> dict[str, Any]:
 
     return {
         "profile": profile,
+        "flashcard_library": __import__("flashcards").empty_library(),
         "progress": progress,
         "notes": [{
             "id": 1,
