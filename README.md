@@ -93,6 +93,8 @@ The session opt-in is not persisted. Local account-data commands do not need an 
 - `logic.py` — answer checking, progress aggregation, and rule-based learning logic.
 - `state.py` — learner session state and durable persistence coordination.
 - `sections/*.py` — learner-facing app sections.
+- `flashcards.py` / `flashcard_scheduler.py` — private learner-owned flashcard content, personal review events, and deterministic due-card selection; personal-card results are excluded from verified mastery evidence.
+- `sections/flashcards.py` — Flashcards dashboard, deck management, multi-panel card creation, recall and MCQ study flows.
 
 ## Important system boundaries
 
@@ -254,3 +256,7 @@ skill trends, the intervention timeline, Mastery Receipt, and other adaptive
 features. Loading the sample replaces the existing local learner bundle.
 External AI tutoring remains subject to its separate provider configuration,
 operator gate, and in-session opt-in; local Study Guide commands work without it.
+
+## Flashcards (initial release)
+
+The private Flashcards section supports learner-owned Mathematics decks, front/back cards with supporting panels, single-answer MCQ variants, recall ratings, separate MCQ review scheduling, and basic activity analytics. It stores data in the existing learner-state JSON bundle. Personal card outcomes do not update verified course assessments or Mastery Receipts. AI generation, public sharing, image upload, matching/ordering, and written-answer grading are deferred. See [Flashcards v1 implementation notes](docs/features/flashcards-v1.md).
