@@ -75,6 +75,7 @@ import data
 import milestones as milestone_logic
 import whiteboard_data
 import persistence
+import flashcards as flashcard_logic
 from settings_model import DEFAULT_SETTINGS as SETTINGS_DEFAULTS, safe_value as safe_setting_value
 from streak_garden.models import default_garden_state, sanitize_garden_state
 
@@ -177,6 +178,7 @@ def init_session_state() -> None:
         # ------------------------------------------------------------------
         "profile": _default_profile(),
         "progress": _default_progress(),
+        "flashcard_library": flashcard_logic.empty_library(),
         "notes": [],
         "note_folders": [],
         "whiteboards": [],
@@ -710,6 +712,9 @@ def _build_persistent_state() -> dict[str, Any]:
         "progress": deepcopy(
             st.session_state.progress
         ),
+        "flashcard_library": deepcopy(
+            flashcard_logic.normalize_library(st.session_state.get("flashcard_library"))
+        ),
         "notes": deepcopy(
             st.session_state.notes
         ),
@@ -1178,6 +1183,11 @@ def load_saved_learner_state(*, force_reload: bool = False) -> None:
         # an empty garden without changing their existing learner progress.
         st.session_state.streak_garden = sanitize_garden_state(
             saved.get("streak_garden")
+        )
+        # Flashcards are additive: accounts created before this feature receive
+        # an empty library, while malformed records are safely normalized.
+        st.session_state.flashcard_library = flashcard_logic.normalize_library(
+            saved.get("flashcard_library")
         )
 
         # -----------------------------------------------------------
