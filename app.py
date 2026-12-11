@@ -322,6 +322,9 @@ def _apply_local_learner_snapshot(snapshot: dict) -> None:
     if not isinstance(snapshot, dict) or not _LOCAL_PERSISTENT_STATE_KEYS.issubset(snapshot):
         raise ValueError("The learner snapshot is incomplete and cannot be restored safely.")
 
+    snapshot = dict(snapshot)
+    # Backups created before Flashcards remain restorable.
+    snapshot.setdefault("flashcard_library", __import__("flashcards").empty_library())
     for key in _LOCAL_PERSISTENT_STATE_KEYS:
         st.session_state[key] = snapshot[key]
 
