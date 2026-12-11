@@ -24,6 +24,14 @@ PANEL_TYPES = {
 RATINGS = {"again", "hard", "good", "easy"}
 
 
+def _safe_int(value: Any, default: int = 0, minimum: int = 0, maximum: int = 1000000) -> int:
+    try:
+        parsed = int(value)
+    except (TypeError, ValueError, OverflowError):
+        return default
+    return max(minimum, min(maximum, parsed))
+
+
 def _now_iso() -> str:
     return datetime.now(timezone.utc).isoformat()
 
@@ -111,7 +119,7 @@ def normalize_library(raw: Any) -> dict[str, Any]:
                 })
         cards[card_id] = {
             "card_id": card_id,
-            "card_version": max(1, int(item.get("card_version", 1) or 1)),
+            "card_version": _safe_int(item.get("card_version", 1), 1, 1, 1000000),
             "deck_id": item["deck_id"],
             "skill_id": str(item.get("skill_id") or "")[:160] or None,
             "front": front[:MAX_TEXT],
@@ -125,10 +133,6 @@ def normalize_library(raw: Any) -> dict[str, Any]:
 
     valid_card_ids = set(cards)
     for deck in decks:
-        deck["card_ids"] = [
-            cid for cid in (raw_cards.get(cid, {}).get("card_id") for cid in [])
-            if cid in valid_card_ids
-        ]
         deck["card_ids"] = [cid for cid, card in cards.items() if card["deck_id"] == deck["deck_id"]]
 
     review_state = {}
@@ -142,16 +146,16 @@ def normalize_library(raw: Any) -> dict[str, Any]:
             "recall": {
                 "due_at": recall.get("due_at"),
                 "last_reviewed_at": recall.get("last_reviewed_at"),
-                "interval_days": max(0, min(3650, int(recall.get("interval_days", 0) or 0))),
-                "repetitions": max(0, int(recall.get("repetitions", 0) or 0)),
-                "lapses": max(0, int(recall.get("lapses", 0) or 0)),
+                "interval_days": _safe_int(recall.get("interval_days", 0), 0, 0, 3650),
+                "repetitions": _safe_int(recall.get("repetitions", 0)),
+                "lapses": _safe_int(recall.get("lapses", 0)),
                 "last_rating": recall.get("last_rating"),
             },
             "mcq": {
                 "due_at": mcq.get("due_at"),
-                "attempts": max(0, int(mcq.get("attempts", 0) or 0)),
-                "correct": max(0, int(mcq.get("correct", 0) or 0)),
-                "incorrect": max(0, int(mcq.get("incorrect", 0) or 0)),
+                "attempts": _safe_int(mcq.get("attempts", 0)),
+                "correct": _safe_int(mcq.get("correct", 0)),
+                "incorrect": _safe_int(mcq.get("incorrect", 0)),
             },
         }
     events = raw.get("review_events") if isinstance(raw.get("review_events"), list) else []
