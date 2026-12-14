@@ -8,11 +8,15 @@
   const state = {
     board:null, pageId:null, tool:"select", color:"#273142", width:4, zoom:100, selected:null,
     drawing:null, dragging:null, handStart:null, history:[], future:[],
-    pending:null, pendingRev:0, ack_event_id:null, initialized:false, language:"en"
+    pending:null, pendingRev:0, ack_event_id:null, initialized:false, language:"en", theme:"light"
   };
 
   const UI_TEXT_ID = window.VOCOGNI_WHITEBOARD_TEXT_ID || {};
   const t = (value) => state.language === "id" ? (UI_TEXT_ID[value] || value) : value;
+  function applyTheme() {
+    document.documentElement.dataset.theme = state.theme;
+  }
+
   function applyStaticLocalization() {
     document.documentElement.lang = state.language === "id" ? "id" : "en";
     document.title = t("Vocogni Whiteboard");
@@ -278,6 +282,8 @@
     const msg=event.data;if(!msg||msg.type!=="streamlit:render"||!msg.args)return;
     const args=msg.args;
     state.language = args.language === "id" ? "id" : "en";
+    state.theme = args.appearance === "Dark" ? "dark" : "light";
+    applyTheme();
     applyStaticLocalization();
     if(state.pending && args.ack_event_id===state.pending.event_id){state.pending=null;state.board=clone(args.board);state.pageId=args.page_id;state.ack_event_id=args.ack_event_id;status("Saved to Vocogni");}
     else if(!state.pending){state.board=clone(args.board);state.pageId=args.page_id;state.ack_event_id=args.ack_event_id||null;}

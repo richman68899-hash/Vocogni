@@ -184,7 +184,7 @@ def render() -> None:
     st.markdown(f"<div class='vc-muted'>{_current_summary(_current_widget_values(settings))}</div>", unsafe_allow_html=True)
 
     sections = [
-        ("General", "Quick setups and guided tour"),
+        ("General", "Language, quick setups, and guided tour"),
         ("Appearance", "Theme, typography and colors"),
         ("Learning", "Feedback and hint preferences"),
         ("Focus & sound", "Motion and answer sounds"),
@@ -192,9 +192,12 @@ def render() -> None:
         ("Account", "Account and sign-in options"),
         ("Privacy & safety", "Privacy notices and AI safety"),
         ("AI", "AI learning support and provider information"),
-        ("Misc", "About Vocogni and other options"),
+        ("About", "Vocogni version and product information"),
     ]
     active_section = st.session_state.get("settings_active_section", "General")
+    if active_section == "Misc":
+        active_section = "About"
+        st.session_state.settings_active_section = active_section
     if active_section not in {item[0] for item in sections}:
         active_section = "General"
         st.session_state.settings_active_section = active_section
@@ -204,14 +207,13 @@ def render() -> None:
     st.markdown("### Settings categories")
     st.caption(f"Currently viewing **{active_section}**")
     category_groups = [
-        ("Personalize", [("General", "Quick setups and guided tour"), ("Appearance", "Theme, typography and colors"), ("Focus & sound", "Motion and answer sounds"), ("Reading comfort", "Text and spacing")]),
-        ("Learning", [("Learning", "Feedback and hint preferences"), ("AI", "AI learning support and provider preferences")]),
-        ("Account & privacy", [("Account", "Account and sign-in options"), ("Privacy & safety", "Privacy notices and AI safety")]),
-        ("More", [("Misc", "About Vocogni and other options")]),
+        ("Personalize", [("General", "Language, quick setups, and guided tour"), ("Appearance", "Theme, typography and colors"), ("Focus & sound", "Motion and answer sounds"), ("Reading comfort", "Text and spacing")]),
+        ("Learning", [("Learning", "Feedback and hint preferences"), ("AI", "Learning-summary preferences and future AI options")]),
+        ("Account & privacy", [("Account", "Learner data and account options"), ("Privacy & safety", "Privacy notices and AI safety"), ("About", "Vocogni version and product information")]),
     ]
-    group_cols = st.columns(2, gap="medium")
+    group_cols = st.columns(3, gap="medium")
     for group_index, (group_name, destinations) in enumerate(category_groups):
-        with group_cols[group_index % 2]:
+        with group_cols[group_index % 3]:
             with st.container(border=True):
                 st.markdown(f"**{group_name}**")
                 button_cols = st.columns(2, gap="small")
@@ -772,7 +774,7 @@ def render() -> None:
             "hosted-model capabilities are stored for future use but have no effect on this offline summary."
         )
 
-    if active_section == "Misc":
+    if active_section == "About":
         with st.container(border=True):
             st.subheader("About Vocogni")
             st.caption("Vocogni is a learning prototype. Some planned services are not available in this preview.")

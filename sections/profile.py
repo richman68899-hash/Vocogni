@@ -423,8 +423,7 @@ def render() -> None:
             "<div class='vc-profile-page-heading'>"
             "<div class='vc-eyebrow'>YOUR SPACE</div>"
             "<h1>Your learning profile</h1>"
-            "<p class='vc-page-intro'>Click Edit section to change only the details you need. "
-            "Save Profile turns green when your changes are ready to save. Every field is optional.</p>"
+            "<p class='vc-page-intro'>Edit only the sections you want to update, then select Save Profile. All fields are optional.</p>"
             "</div>",
             unsafe_allow_html=True,
         )
@@ -473,16 +472,16 @@ def render() -> None:
             unsafe_allow_html=True,
         )
 
-    # Handle the save action before drawing the identity card and sections,
-    # so the new name and values are visible in the very same run.
     _render_identity_card(profile)
+
+    # Keep the save action near the top; profile sections can be long on mobile.
+    save_col, _spacer = st.columns([1.5, 5])
+    with save_col:
+        _render_save_control(profile)
 
     for section in _SECTIONS:
         _render_profile_section(section, profile)
 
     st.divider()
-    save_col, _spacer = st.columns([1.5, 5])
-    with save_col:
-        _render_save_control(profile)
-    st.caption("Save Profile is grey when there are no unsaved edits and green when a change is detected.")
+    st.caption("Save Profile is available when a change is detected.")
     learning_rhythm.render(st.session_state.progress, profile)

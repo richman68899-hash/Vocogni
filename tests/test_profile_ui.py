@@ -13,10 +13,10 @@ class ProfileUiTests(unittest.TestCase):
         description = source[source.index('"id": "description"'):]
         self.assertIn('("description", "About me", "textarea", None)', description)
 
-    def test_save_profile_control_is_after_profile_sections(self):
+    def test_save_profile_control_is_before_profile_sections(self):
         source = (ROOT / "sections" / "profile.py").read_text(encoding="utf-8")
         render = source[source.index("def render()"):]
-        self.assertLess(render.index("for section in _SECTIONS:"), render.index("_render_save_control(profile)"))
+        self.assertLess(render.index("_render_save_control(profile)"), render.index("for section in _SECTIONS:"))
 
     def test_avatar_is_clickable_and_uses_processed_profile_image(self):
         source = (ROOT / "sections" / "profile.py").read_text(encoding="utf-8")
@@ -37,6 +37,11 @@ class ProfileUiTests(unittest.TestCase):
         self.assertIn("Rewards shop is not available in this preview yet.", source)
         self.assertNotIn("profile_shop_button", source)
         self.assertNotIn("profile_shop_open", source)
+
+    def test_profile_save_intro_explains_the_shorter_save_path(self):
+        source = (ROOT / "sections" / "profile.py").read_text(encoding="utf-8")
+        self.assertIn("Edit only the sections you want to update", source)
+        self.assertIn("Save Profile is available when a change is detected.", source)
 
     def test_description_is_in_default_durable_profile_schema(self):
         source = (ROOT / "state.py").read_text(encoding="utf-8")

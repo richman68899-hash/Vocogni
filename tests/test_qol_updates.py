@@ -74,7 +74,9 @@ class BrowseFilterQolTests(unittest.TestCase):
         ):
             self.assertIn(f'"{key}"', source)
         self.assertIn('key="browse_clear_filters"', source)
-        self.assertIn('st.caption(f"Showing {len(filtered)} of {len(courses)} courses")', source)
+        self.assertIn("translate_text('Showing')", source)
+        self.assertIn("translate_text('out of')", source)
+        self.assertIn("translate_text('Courses').lower()", source)
         self.assertIn("st.session_state.browse_search = \"\"", source)
 
 
