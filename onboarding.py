@@ -74,8 +74,8 @@ TUTORIAL_STEPS: tuple[dict[str, str], ...] = (
         "short_title": "Notes",
         "title": "Keep the ideas worth revisiting.",
         "body": (
-            "Create notes, organise them into folders, and use milestones with "
-            "checklists to keep a learning goal manageable."
+            "Create notes, organize them, and break larger learning goals into "
+            "manageable steps with milestone checklists."
         ),
         "detail": (
             "Notes and milestones are saved with your learner data. You can return "
@@ -116,8 +116,8 @@ TUTORIAL_STEPS: tuple[dict[str, str], ...] = (
         "short_title": "Settings",
         "title": "Make the workspace work for you.",
         "body": (
-            "Settings lets you adjust appearance, text size, interface font, "
-            "color, feedback timing, hint assistance, and motion preferences."
+            "Use Settings to personalize the interface and adjust text size, fonts, "
+            "colors, feedback, hints, and motion."
         ),
         "detail": (
             "You can replay this guided tour from Settings at any time, including "
