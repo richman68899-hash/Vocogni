@@ -53,3 +53,13 @@
 - Automated checks pass, followed by manual desktop/mobile review using synthetic learner data.
 
 **Release boundary:** This audit is not legal approval, security certification, educational validation, or permission to use real learner data. Existing release gates remain in force.
+
+
+## Follow-up findings — 14 December 2026
+
+A second source inspection found two additional implementation defects not covered by the broader draft remediation in [PR #217](https://github.com/richman68899-hash/Vocogni/pull/217):
+
+1. **Duplicate Word Problems diagnostic row.** The course-detail renderer called the diagnostic-row renderer once in a Word Problems special case and again in its generic diagnostic branch. This follow-up removes the special case so each configured course-entry diagnostic is rendered once.
+2. **Conflicting effective content widths and undersized shared controls.** Historical CSS layers set the main content width to 1,160px, 1,120px, and finally 1,320px. The effective desktop width was therefore determined by a late override rather than a single layout rule. Several common controls also resolved to approximately 39px high. This follow-up adds a final 1,200px reading-canvas rule, 44px minimum targets for shared controls, 44px input heights, explicit focus treatment, and mobile column reflow.
+
+The stylesheet still contains historical override layers. This change makes the final effective geometry deterministic; it does not claim to have completed a full stylesheet refactor. Manual browser verification remains required at phone, tablet, desktop, and 200% zoom sizes.
