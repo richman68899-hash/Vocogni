@@ -1,55 +1,47 @@
 # Vocogni UI, UX, and Language Audit
 
-**Scope:** Source-code review of the current `main` branch on December 10, 2026. This is not a pixel-level inspection of every rendered screen or device. Findings are separated into confirmed implementation defects and items requiring manual visual validation.
+**Re-audit date:** 14 December 2026  
+**Repository:** `richman68899-hash/Vocogni`  
+**Scope:** Source review of the current `main` branch plus targeted fixes on `ux-language-layout-quality`. This is not a pixel-level inspection of every rendered screen or device.
 
-## Confirmed implementation defects
+## Confirmed findings addressed in this branch
 
-1. **Numeric questions can begin with zero and submit without an answer.** In `sections/course.py`, the numeric `st.number_input` used Streamlit's default zero and set `can_submit = True`. A learner could submit an untouched field as zero. **Implemented in this branch:** initialize the field with a blank `None` value and enable submission only after an explicit numeric value exists. An intentional zero remains valid.
+1. **Word Problems displayed its course-entry diagnostic twice.** `render_course_detail()` had a Word Problems special case and then a second generic diagnostic render. Removed the redundant special case; the diagnostic now has one render call.
+2. **Interface copy mixed US and UK English.** The shell used US forms such as “Practice” and “Personalize” alongside “Practise”, “Personalised”, “colour”, “organise”, and “maths” in interface strings. Standardized interface and product-control copy on US English. British English remains in authored Cambridge-style lesson explanations where appropriate.
+3. **Localization keys did not consistently match source copy.** The interface catalogue contained obsolete UK-spelling keys alongside current US-spelling keys, so some current settings copy could fall back to English in Bahasa Indonesia. Removed obsolete variants, aligned settings/onboarding source strings with the catalogue, and added translations for dynamic interface phrases.
+4. **The effective CSS layout width was contradictory.** Earlier style layers set the main content width to 1,160px and 1,120px, while later rules changed it to 1,320px. Added one final responsive layout contract with a 1,200px maximum reading canvas, consistent gutters, and mobile reflow.
+5. **Touch targets were smaller than intended.** Several button rules resolved to approximately 39px high and the Study Guide close control to 40px. The final style contract sets standard controls and the close control to 44px, while preserving visible keyboard focus.
+6. **Secondary-button visibility depended too heavily on theme surfaces.** The final style contract keeps secondary actions visually quiet and transparent, with a clear hover surface and keyboard focus indicator.
 
-2. **A deterministic local summary is labelled as AI.** The Progress panel is titled “AI progress summary”, but its renderer explicitly says it is locally generated, rule-based, and makes no LLM, provider, or network request. **Implemented in this branch:** rename it “Learning summary” and describe its actual local, rule-based mechanism.
+## Confirmed issues that remain outside this implementation
 
-3. **The Profile page contains a dead-end shop button.** The shopping-bag button opens a panel that says the shop is being prepared and earning/spending are not enabled. **Implemented in this branch:** remove the false interactive affordance, keep the balance read-only, and explain that the shop is unavailable in this preview.
+1. **The CSS architecture is still oversized and layered.** `styles.py` contains historical overrides and repeated component declarations. The final contract resolves effective layout and control geometry, but a full token/component refactor should be a separate change with screenshot regression coverage.
+2. **Translation completeness is not proven by catalogue size.** The interface catalogue contains hundreds of entries and the course catalogue contains over a thousand. Dynamic errors, generated explanations, and third-party widget-owned labels still need a systematic screen-by-screen bilingual review.
+3. **The UI is built on Streamlit/BaseWeb DOM selectors.** Some selectors depend on framework-generated test IDs and structure. A Streamlit upgrade may change these selectors; keep browser smoke tests in the release process.
+4. **Autosave is server-receipt based.** A browser can only save a change after the widget event reaches the server. A refresh or disconnection before receipt can still lose the latest keystroke. Do not describe this as offline or browser-local crash recovery.
+5. **Profile and learner-data fields need product-purpose review.** Keep only fields necessary for the learning experience and review child-data minimization before any real learner pilot.
+6. **Manual responsive and accessibility validation remains required.** Test at 360px and 390px phone widths, phone landscape, tablet, 1280px/1440px desktop, and 200% browser zoom. Verify keyboard navigation, focus visibility, screen-reader names, no clipped text, no horizontal overflow, and target sizes.
 
-4. **The autosave caption overpromises.** Server-side Streamlit callbacks can persist a change only after the browser sends it to the server. A refresh or disconnection before that event is received can lose the latest edit. **Implemented in this branch:** clarify the server-receipt boundary and tell learners to wait for the saved confirmation. This is not browser-local crash recovery or offline persistence.
+## Design rules for future UI work
 
-5. **The Progress page hides the next-action panel by default.** The Overview is open, but Recommended next steps is collapsed. **Implemented in this branch:** place Recommended next steps immediately after Overview and open it by default for new layouts. Existing saved section preferences are retained.
+- One clear primary action per screen; secondary actions should remain discoverable but visually quiet.
+- Use consistent page headings, short explanatory introductions, and predictable spacing.
+- Prefer readable line lengths (roughly 60–75 characters for instructional prose) over stretching lesson text across the full desktop canvas.
+- Do not rely on color alone for correctness, progress, locked state, or errors.
+- Keep labels action-oriented and specific; avoid vague “Submit” where “Check answer” or “Save note” is clearer.
+- Use the same save-state vocabulary everywhere: saving, saved, and save failed. A success state must only appear after persistence confirms success.
+- Keep English interface copy in US English. Preserve the language variety of established course-source material when pedagogically appropriate.
+- Do not label deterministic summaries as AI-generated, or present unavailable features as active controls.
+- Do not imply that recorded exposures, practice scores, or short-term trends prove understanding, mastery, or learning gains.
 
-6. **Interface English mixes US and UK spelling.** The learner-facing shell and controls mix “Practice” with “Practise”, “Personalize” with “Personalised”, and “color” with “colour”. Standardize the application interface on US English. Keep established Cambridge course content unchanged where British English is appropriate.
+## Acceptance criteria before visual sign-off
 
-## Issues requiring further product or device review
+- Word Problems shows one course-entry diagnostic row.
+- Interface strings use consistent US English; Bahasa Indonesia translations match the exact current source strings.
+- No horizontal overflow, clipped labels, overlapping controls, or unreadable surfaces at target viewport sizes.
+- Standard buttons and icon controls have usable hit areas and visible keyboard focus.
+- Light and dark themes maintain readable contrast for body text, labels, status, and controls.
+- Save messages reflect actual persistence results and do not promise offline recovery.
+- Manual desktop/mobile review is completed using synthetic learner data.
 
-7. **Profile data minimization.** The profile editor offers optional fields such as age, gender, and country alongside learning-related preferences. Review the purpose and necessity of every field before learner release; remove any field with no clear product purpose. This is a privacy-by-design recommendation, not a conclusion that the current code violates a law.
-
-8. **Future-facing Settings destinations.** The baseline exposed Notifications, Socials, and Upgrade destinations even though these screens contained only placeholder messages. **Implemented in this branch:** remove those empty destinations from navigation and mention them as planned services in About Vocogni. Reintroduce them when the corresponding features are functional.
-
-9. **Save behavior is not fully consistent.** Settings and some learning flows autosave, while Profile edits require an explicit Save Profile action. Either model can work, but every edit surface should communicate its save behavior consistently and use the same visible save-status vocabulary.
-
-10. **Responsive behavior needs live browser verification.** Browse uses three course columns and four filter columns; Profile and Settings use two- and three-column layouts. The CSS contains several breakpoints, but source inspection alone cannot prove that Streamlit/BaseWeb renders cleanly at phone widths, landscape, or browser zoom. Manually test 360px and 390px phones, landscape, desktop 1280px/1440px, and 200% zoom.
-
-11. **The CSS is difficult to maintain.** `styles.py` is large and uses many `!important` rules and selectors tied to Streamlit-generated DOM. That raises regression risk during framework upgrades. Refactor in stages into tokens, typography, layout, widgets, navigation, learning components, and responsive rules; prefer stable app-owned classes where possible.
-
-12. **Translation catalogue size is not translation completeness.** The app correctly loads separate interface and course catalogues, and unknown text falls back to English. Dynamic messages, error states, component-owned strings, generated text, and third-party controls still require screen-by-screen English and Indonesian QA.
-
-## Positive controls already present
-
-- Space Grotesk is the default after the merged UI polish change.
-- The sidebar logo has been reduced.
-- Secondary buttons use transparent/ghost styling and visible focus treatment.
-- The visual system includes light/dark themes, custom-accent contrast handling, text-size settings, and reduced-motion support.
-- Answer drafts are separate from scored attempts.
-- The localization layer preserves internal IDs and grading values.
-
-## Acceptance criteria before a visual sign-off
-
-- Empty numeric inputs cannot be submitted as zero; a real zero remains valid.
-- Progress labels accurately describe the local summary.
-- Unavailable features are not presented as active buttons.
-- Autosave copy matches actual persistence guarantees.
-- The first Progress view exposes a useful next action.
-- Interface terminology is consistently US English; Cambridge course content retains its intended variety.
-- English and Indonesian views have no unintended mixed-language strings across supported flows.
-- No horizontal overflow, clipped labels, overlapping controls, or inaccessible hit targets at target viewports.
-- Keyboard focus and accessible names are present and visible.
-- Automated checks pass, followed by manual desktop/mobile review using synthetic learner data.
-
-**Release boundary:** This audit is not legal approval, security certification, educational validation, or permission to use real learner data. Existing release gates remain in force.
+**Release boundary:** This audit is not legal approval, security certification, educational validation, or permission to use real learner data. Existing privacy, consent, safeguarding, provider-review, and launch-readiness gates remain in force.
