@@ -1686,6 +1686,93 @@ section[data-testid="stSidebar"] button[data-testid^="stBaseButton-"] {
     outline-offset: 2px !important;
 }
 
+/* ---------------------------------------------------------------
+   FINAL RESPONSIVE LAYOUT AND CONTROL CONTRACT
+   This is the authoritative last layer for page width and interaction
+   geometry. Earlier theme/component rules remain in place for colors.
+   --------------------------------------------------------------- */
+:root { --vc-content-max-width: 1200px; }
+[data-testid="stAppViewContainer"] .main .block-container,
+[data-testid="stMainBlockContainer"] {
+    width: 100% !important;
+    max-width: var(--vc-content-max-width) !important;
+    margin-inline: auto !important;
+    padding: 1.65rem clamp(1rem, 3vw, 2.1rem) 3rem !important;
+    box-sizing: border-box !important;
+}
+.stApp .stButton > button,
+.stApp .stFormSubmitButton > button,
+.stApp [data-testid="stDownloadButton"] > button,
+.stApp [data-testid="stLinkButton"] > a {
+    box-sizing: border-box !important;
+    min-height: 2.75rem !important;
+    max-width: 100%;
+    padding: 0.55rem 0.9rem !important;
+    line-height: 1.35 !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+}
+.stApp [data-testid="stTextInput"] input,
+.stApp [data-testid="stTextArea"] textarea,
+.stApp [data-testid="stNumberInput"] input,
+.stApp [data-testid="stSelectbox"] [data-baseweb="select"] > div,
+.stApp [data-testid="stMultiSelect"] [data-baseweb="select"] > div {
+    min-height: 2.75rem !important;
+    box-sizing: border-box !important;
+}
+.stApp [data-testid="stCheckbox"] label,
+.stApp [data-testid="stRadio"] label,
+.stApp [data-testid="stToggle"] label {
+    display: flex;
+    min-height: 2.75rem;
+    align-items: center;
+}
+.stApp .st-key-vocogni_assistant_close button {
+    width: 2.75rem !important;
+    min-width: 2.75rem !important;
+    max-width: 2.75rem !important;
+    height: 2.75rem !important;
+    min-height: 2.75rem !important;
+    padding: 0 !important;
+}
+.stApp [data-testid="stHorizontalBlock"],
+.stApp [data-testid="column"],
+.stApp [data-testid="stVerticalBlockBorderWrapper"] {
+    min-width: 0 !important;
+    max-width: 100%;
+}
+.vc-page-intro { max-width: 68ch; text-wrap: pretty; }
+[data-testid="stMarkdownContainer"] p,
+[data-testid="stMarkdownContainer"] li { overflow-wrap: anywhere; }
+.stApp button:focus-visible,
+.stApp a:focus-visible,
+.stApp input:focus-visible,
+.stApp textarea:focus-visible,
+.stApp [role="combobox"]:focus-visible {
+    outline: 2px solid var(--vc-accent) !important;
+    outline-offset: 2px !important;
+}
+@media (max-width: 760px) {
+    [data-testid="stAppViewContainer"] .main .block-container,
+    [data-testid="stMainBlockContainer"] {
+        padding: 1rem 0.85rem 2.25rem !important;
+    }
+    .stApp [data-testid="stHorizontalBlock"] {
+        flex-wrap: wrap !important;
+        align-items: stretch !important;
+        gap: 0.75rem !important;
+    }
+    .stApp [data-testid="stHorizontalBlock"] > [data-testid="column"] {
+        min-width: min(100%, 15rem) !important;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .stApp *, .stApp *::before, .stApp *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
 </style>
 """)
 
