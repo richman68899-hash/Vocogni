@@ -31,7 +31,7 @@ class UIQualityRegressionTests(unittest.TestCase):
         keys = [key for key, _ in pairs]
         self.assertEqual(len(keys), len(set(keys)), "Duplicate translation keys found")
         british_ui = re.compile(
-            r"\\b(personalised|personalise|colour|colours|practise|practising|"
+            r"\b(personalised|personalise|colour|colours|practise|practising|"
             r"organise|organised|favourite|centre|behaviour|optimise|analyse|maths)\\b",
             re.IGNORECASE,
         )
@@ -62,6 +62,7 @@ class UIQualityRegressionTests(unittest.TestCase):
         self.assertIn("min-height: 2.75rem !important;", css)
         self.assertIn("@media (max-width: 760px)", css)
         self.assertIn("outline: 2px solid var(--vc-accent) !important;", css)
+        self.assertIn("display: flex;", css)
         self.assertNotIn("$", css)
 
 
