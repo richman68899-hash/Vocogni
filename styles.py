@@ -1746,6 +1746,7 @@ section[data-testid="stSidebar"] button[data-testid^="stBaseButton-"] {
 .stApp [data-testid="stCheckbox"] label,
 .stApp [data-testid="stRadio"] label,
 .stApp [data-testid="stToggle"] label {
+    display: flex;
     min-height: 2.75rem;
     align-items: center;
 }
