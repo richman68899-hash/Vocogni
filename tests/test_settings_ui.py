@@ -143,7 +143,7 @@ class SettingsPageTests(unittest.TestCase):
 
     def test_settings_navigation_does_not_expose_unavailable_destinations(self):
         source = (ROOT / "sections" / "settings.py").read_text(encoding="utf-8")
-        for section in ("AI", "Misc"):
+        for section in ("AI", "About"):
             self.assertIn(f'("{section}",', source)
             self.assertIn(f'if active_section == "{section}":', source)
         for unavailable in ("Notifications", "Socials", "Upgrade"):
@@ -181,6 +181,7 @@ class SettingsPageTests(unittest.TestCase):
             "Reading comfort",
             "Account",
             "Privacy & safety",
+            "About",
         ):
             with self.subTest(section=section):
                 self.assertIn('("' + section + '",', source)
@@ -231,7 +232,10 @@ class SettingsPageTests(unittest.TestCase):
         self.assertIn('("Personalize",', source)
         self.assertIn('("Learning",', source)
         self.assertIn('("Account & privacy",', source)
-        self.assertIn('("More",', source)
+        self.assertIn('("Account & privacy",', source)
+        self.assertIn('("About",', source)
+        self.assertNotIn('("More",', source)
+        self.assertIn('group_cols = st.columns(3, gap="medium")', source)
         for label in (
             "01 · Teaching approach",
             "02 · Adaptation & challenge",

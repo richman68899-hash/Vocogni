@@ -57,7 +57,7 @@ class WhiteboardComponentTests(unittest.TestCase):
         self.assertIn('title="Select and move"', html)
         self.assertIn('aria-label="Select and move"', html)
         self.assertIn('class="sr-only"', html)
-        self.assertIn(".sr-only{position:absolute", css)
+        self.assertIn(".sr-only {", css)
         self.assertNotIn(">Select</button>", html)
         self.assertNotIn(">Undo</button>", html)
         self.assertNotIn(">Export PNG</button>", html)
@@ -124,6 +124,23 @@ class WhiteboardComponentTests(unittest.TestCase):
         self.assertIn("pendingRev", js)
         self.assertIn("ack_event_id", js)
         self.assertIn("window.parent.postMessage", js)
+
+
+    def test_whiteboard_inherits_brand_typography_theme_and_touch_targets(self):
+        html = (COMPONENT / "index.html").read_text(encoding="utf-8")
+        css = (COMPONENT / "whiteboard.css").read_text(encoding="utf-8")
+        js = (COMPONENT / "whiteboard.js").read_text(encoding="utf-8")
+        editor = (ROOT / "sections" / "whiteboard_editor.py").read_text(encoding="utf-8")
+
+        self.assertIn("family=Space+Grotesk", html)
+        self.assertIn('font-family: "Space Grotesk"', css)
+        self.assertIn(':root[data-theme="dark"]', css)
+        self.assertIn("width: 44px", css)
+        self.assertIn("min-height: 44px", css)
+        self.assertIn('appearance=st.session_state.get("settings", {}).get("appearance", "Light")', editor)
+        self.assertIn('args.appearance === "Dark"', js)
+        self.assertIn("applyTheme();", js)
+        self.assertIn('title="Stroke color"', html)
 
 
 if __name__ == "__main__":

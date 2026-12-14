@@ -331,7 +331,7 @@ LESSONS = [
             "<p>After the first pass, repeat a short mixed check after <strong>1 day, 3 days, and 7 days</strong>. "
             "Hide the diagram first. Reconstruct the two hand roles, read unfamiliar clock positions, explain the "
             "hour hand's location, and solve one schedule problem. If an error returns, identify the exact step "
-            "that failed and practise that step with a new time. Do not just repeat the same answer.</p>"
+            "that failed and practice that step with a new time. Do not just repeat the same answer.</p>"
         ),
         (
             "This is a cumulative assessment. Use the method from the lessons, but do not open the worked examples "
