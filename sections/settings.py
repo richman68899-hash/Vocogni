@@ -286,7 +286,7 @@ def render() -> None:
         # half-width column. Group the controls by what they change.
         with st.container(border=True):
             st.subheader("Appearance")
-            st.caption("Personalize the typeface, color mood, and shape of your workspace.")
+            st.caption("Choose your font, color palette, and interface style.")
             theme_col, style_col, accent_col = st.columns([1, 1, 1.05], gap="large")
 
             with theme_col:
@@ -484,7 +484,7 @@ def render() -> None:
                     args=("high_readability",),
                     help="Increases line spacing to make longer text blocks easier to track.",
                 )
-                st.caption("These options change display and motion only, not lesson content. Typography, color, and card shape are controlled above.")
+                st.caption("These settings affect the interface, not lesson content. Change fonts, colors, and card corners in Appearance.")
 
 
 
